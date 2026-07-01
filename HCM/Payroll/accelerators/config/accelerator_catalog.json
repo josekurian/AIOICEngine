@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-06-17T23:55:47.090468Z",
+  "engine": "AIOICEngine-HCM-Payroll",
+  "runtimeEndpoint": "/agent/hcm/payroll/accelerator/run",
+  "items": [
+    {
+      "code": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "type": "recipe",
+      "name": "Payroll Pre-Run Validation Recipe",
+      "packageName": "PKG_HCM_PAY_PRE_RUN_VALIDATION",
+      "riskLevel": "read-only",
+      "purpose": "Readiness checks before Calculate Payroll: tax cards, payroll relationships, time cards, absences, element entries, open flows.",
+      "integrations": [
+        "HCM_PAY_VALIDATE_READY|01.00.0000",
+        "HCM_PAY_GET_TIME_STATUS|01.00.0000",
+        "HCM_PAY_GET_CALC_CARDS|01.00.0000"
+      ],
+      "tools": [
+        "GetPayrollRelationships",
+        "GetCalculationCards",
+        "GetElementEntries",
+        "GetTimeCards",
+        "SearchPayrollPolicyKB"
+      ],
+      "tests": [
+        "pre_run_validation"
+      ]
+    },
+    {
+      "code": "PAYROLL_RECONCILIATION_RECIPE",
+      "type": "recipe",
+      "name": "Payroll Reconciliation Recipe",
+      "packageName": "PKG_HCM_PAY_RECONCILIATION",
+      "riskLevel": "read-only",
+      "purpose": "Reconcile payroll run output against prior run, GL/costing extracts, payments, and control totals.",
+      "integrations": [
+        "HCM_PAY_RUN_RECON|01.00.0000",
+        "HCM_PAY_GET_EXTRACT|01.00.0000"
+      ],
+      "tools": [
+        "RunHCMExtract",
+        "CompareControlTotals",
+        "SearchReconRulesKB",
+        "CreateReconReport"
+      ],
+      "tests": [
+        "payroll_reconciliation"
+      ]
+    },
+    {
+      "code": "PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE",
+      "type": "recipe",
+      "name": "Payroll HDL Load and Error Triage Recipe",
+      "packageName": "PKG_HCM_PAY_HDL_TRIAGE",
+      "riskLevel": "write-risk",
+      "purpose": "Validate/load payroll HDL files, monitor import status, classify load errors, and recommend fixes.",
+      "integrations": [
+        "HCM_PAY_HDL_VALIDATE|01.00.0000",
+        "HCM_PAY_HDL_LOAD|01.00.0000",
+        "HCM_PAY_HDL_STATUS|01.00.0000"
+      ],
+      "tools": [
+        "ValidateHDLFile",
+        "UploadToUCM",
+        "SubmitHDL",
+        "MonitorHDL",
+        "CreateExceptionReport"
+      ],
+      "tests": [
+        "hdl_load_error_triage"
+      ]
+    },
+    {
+      "code": "PAYROLL_KNOWLEDGEBASE_RAG_RECIPE",
+      "type": "recipe",
+      "name": "Payroll Knowledge Base RAG Recipe",
+      "packageName": "PKG_HCM_PAY_RAG_KB",
+      "riskLevel": "read-only",
+      "purpose": "Ingest payroll SOPs, policies, calendars, and country localization rules into RAG; run semantic, text, and hybrid queries.",
+      "integrations": [
+        "HCM_PAY_KB_INGEST|01.00.0000",
+        "HCM_PAY_KB_SEARCH|01.00.0000"
+      ],
+      "tools": [
+        "ObjectStoreIngest",
+        "KnowledgeBaseSearch",
+        "SemanticSearchQuery",
+        "TextSearchQuery"
+      ],
+      "tests": [
+        "rag_policy_search"
+      ]
+    },
+    {
+      "code": "HIRE_TO_PAYROLL_ACCELERATOR",
+      "type": "accelerator",
+      "name": "Hire to Payroll Accelerator",
+      "packageName": "PKG_HCM_HIRE_TO_PAYROLL_AI",
+      "riskLevel": "mixed",
+      "purpose": "End-to-end new hire to payroll readiness flow from HCM Atom events to payroll relationship, tax card, payment method, salary and time readiness checks.",
+      "integrations": [
+        "HCM_PAY_HIRE_EVENT_PROCESS|01.00.0000",
+        "HCM_PAY_NEW_HIRE_READY|01.00.0000"
+      ],
+      "tools": [
+        "HCMAtomFeedPoller",
+        "GetWorker",
+        "GetPayrollRelationship",
+        "ValidateTaxCard",
+        "ValidatePaymentMethod",
+        "CreateHumanReviewTask"
+      ],
+      "tests": [
+        "hire_to_payroll"
+      ]
+    },
+    {
+      "code": "PAYROLL_FAULT_REMEDIATION_ACCELERATOR",
+      "type": "technical-accelerator",
+      "name": "Payroll OIC Fault Remediation Accelerator",
+      "packageName": "PKG_HCM_PAY_FAULT_REMEDIATE_AI",
+      "riskLevel": "mixed",
+      "purpose": "Detect integration faults, search KG/RAG, recommend fixes, optionally retry or reprocess after human approval.",
+      "integrations": [
+        "HCM_PAY_MONITOR_FAULTS|01.00.0000",
+        "HCM_PAY_FAULT_FIX|01.00.0000",
+        "HCM_PAY_RETRY|01.00.0000"
+      ],
+      "tools": [
+        "GetOICErrors",
+        "KnowledgeGraphSearch",
+        "RecommendFix",
+        "RetryIntegration",
+        "HumanApproval"
+      ],
+      "tests": [
+        "fault_remediation"
+      ]
+    },
+    {
+      "code": "PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR",
+      "type": "business-accelerator",
+      "name": "Payroll Executive Control Accelerator",
+      "packageName": "PKG_HCM_PAY_EXEC_CONTROL_AI",
+      "riskLevel": "read-only",
+      "purpose": "Generate executive payroll status summaries from validation, reconciliation, audit, compliance, and monitoring signals.",
+      "integrations": [
+        "HCM_PAY_EXEC_SUMMARY|01.00.0000",
+        "HCM_PAY_CONTROL_DASHBOARD|01.00.0000"
+      ],
+      "tools": [
+        "CollectPayrollMetrics",
+        "SummarizeControls",
+        "GenerateExecutiveBrief",
+        "SendNotification"
+      ],
+      "tests": [
+        "executive_summary"
+      ]
+    }
+  ]
+}

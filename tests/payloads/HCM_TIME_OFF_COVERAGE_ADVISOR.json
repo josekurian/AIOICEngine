@@ -1,0 +1,27 @@
+{
+  "requestId": "HCM_TIME_OFF_COVERAGE_ADVISOR-REQ-1001",
+  "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-HCM-005",
+    "domain": "HCM",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Absence Request",
+      "Absence Balance",
+      "Work Schedule",
+      "Worker Assignment"
+    ],
+    "requestedOutcome": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "HR operations and frontline managers",
+      "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE"
+    }
+  }
+}

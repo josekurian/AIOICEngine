@@ -1,0 +1,29 @@
+[
+  {
+    "useCase": "HCM Extract Bulk Receive",
+    "query": {
+      "SemanticSearchQuery": "How should Oracle Integration receive HCM Extract bulk output delivered to WebCenter Content using lastProcessedDocumentId and stage file segmentation?",
+      "TextSearchQuery": "HCM Adapter extract bulk data lastProcessedDocumentId WebCenter Content Stage File",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  },
+  {
+    "useCase": "BIP Fast Formula performance",
+    "query": {
+      "SemanticSearchQuery": "When should Fast Formula calculations be moved to BI Publisher template or stylesheet for HCM Extract summary calculations?",
+      "TextSearchQuery": "HCM Extract Fast Formula BI Publisher template count average performance",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  },
+  {
+    "useCase": "Inbound HDL",
+    "query": {
+      "SemanticSearchQuery": "How to automate HCM Data Loader inbound file upload Import and Load execution and error monitoring from OIC?",
+      "TextSearchQuery": "OIC HCM Data Loader UCM Import and Load monitor errors",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+]

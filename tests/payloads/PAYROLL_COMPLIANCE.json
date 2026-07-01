@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0007",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "PAYROLL_COMPLIANCE",
+  "capabilityName": "Payroll Compliance",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Payroll",
+  "userprompt": "Execute Payroll Compliance in ANALYZE_ONLY mode for sample AIOICEngine testing. Check payroll operations against policies, cutoffs, jurisdiction rules, and approvals.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ComplianceAgent",
+    "expectedTools": [
+      "SearchPayrollKnowledgeBaseTool",
+      "CreateComplianceFindingTool"
+    ]
+  }
+}

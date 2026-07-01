@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0001",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "DISCOVERY_WORKFLOW",
+  "capabilityName": "Discovery Workflow",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Discovery Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Discover OIC projects, integrations, packages, connections, lookups, schedules, and Fusion metadata.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedTools": [
+      "DiscoverOICMetadataTool",
+      "DiscoverFusionMetadataTool"
+    ]
+  }
+}

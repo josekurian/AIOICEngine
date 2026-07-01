@@ -1,0 +1,21 @@
+{
+  "agent_name": "ERP_GRANT_MANAGEMENT_AGENT",
+  "application": "ERP",
+  "group": "Project Management",
+  "module": "Grant Management",
+  "endpoint": "/agent/fusion/erp/grant_management/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

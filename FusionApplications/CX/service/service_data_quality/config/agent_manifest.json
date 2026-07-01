@@ -1,0 +1,21 @@
+{
+  "agent_name": "CX_SERVICE_DATA_QUALITY_AGENT",
+  "application": "CX",
+  "group": "Service",
+  "module": "Service Data Quality",
+  "endpoint": "/agent/fusion/cx/service_data_quality/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

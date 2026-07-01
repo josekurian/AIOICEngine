@@ -1,0 +1,36 @@
+openapi: 3.0.1
+info:
+  title: Payroll AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Payroll AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [PAYROLL]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - PAYROLL_PRE_RUN_AUDIT
+                    - PAYROLL_FLOW_SUBMIT
+                    - PAYROLL_RECONCILIATION
+                    - PAYROLL_VARIANCE_ANALYSIS
+                    - PAYROLL_FAULT_REMEDIATION
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

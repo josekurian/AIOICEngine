@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "COMP_CYCLE_READINESS",
+      "query": {
+        "SemanticSearchQuery": "Validate eligibility, budgets, performance ratings, manager hierarchy, and approval chain readiness. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "COMPENSATION COMP_CYCLE_READINESS Compensation Cycle Readiness",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "COMP_SALARY_CHANGE_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Validate approved salary changes and prepare payroll-effective handoff. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "COMPENSATION COMP_SALARY_CHANGE_SYNC Salary Change Integration",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "COMP_BONUS_RECON",
+      "query": {
+        "SemanticSearchQuery": "Reconcile approved bonuses to payroll element entries and GL cost centers. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "COMPENSATION COMP_BONUS_RECON Bonus Allocation Reconciliation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "COMP_PAY_EQUITY_REVIEW",
+      "query": {
+        "SemanticSearchQuery": "Use AI-assisted analytics to flag anomalies and route sensitive findings for human review. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "COMPENSATION COMP_PAY_EQUITY_REVIEW Pay Equity Exception Review",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

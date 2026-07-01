@@ -1,0 +1,21 @@
+{
+  "recordCount": 2,
+  "employees": [
+    {
+      "PersonNumber": "100001",
+      "AssignmentNumber": "E100001",
+      "PayrollName": "US Biweekly Payroll",
+      "EffectiveDate": "2026-06-15",
+      "ChangeType": "UPDATE",
+      "RegularEarnings": "2500.00"
+    },
+    {
+      "PersonNumber": "100002",
+      "AssignmentNumber": "E100002",
+      "PayrollName": "US Biweekly Payroll",
+      "EffectiveDate": "2026-06-15",
+      "ChangeType": "NEW",
+      "RegularEarnings": "3100.00"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "requestId": "TEST-AIOIC_PAY_BIP_REPORT_OUTBOUND",
+  "conversationId": "HCM-INTEGRATION-FACTORY-TEST",
+  "action": "DESIGN_OR_RUN_INTEGRATION",
+  "integrationCode": "AIOIC_PAY_BIP_REPORT_OUTBOUND",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "integrationCode": "AIOIC_PAY_BIP_REPORT_OUTBOUND",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_BIP_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Run BI Publisher report, download output, use BIP templates for totals/formatting, deliver to target.",
+    "risk": "MEDIUM",
+    "aiAgent": "BIP Report Agent"
+  }
+}

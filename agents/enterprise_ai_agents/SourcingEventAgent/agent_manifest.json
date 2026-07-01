@@ -1,0 +1,35 @@
+{
+  "agentName": "SourcingEventAgent",
+  "capabilityCode": "SOURCING_EVENT_ANALYSIS",
+  "name": "Sourcing Event Analysis",
+  "endpoint": "/agent/aioic/sourcing_event/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Sourcing event intake, scoring, and supplier response analysis",
+  "description": "Analyze sourcing events, supplier responses, commercial differences, and award recommendations.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "SOURCING_EVENT_ANALYSIS-REQ-1001",
+    "capabilityCode": "SOURCING_EVENT_ANALYSIS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Analyze sourcing events, supplier responses, commercial differences, and award recommendations.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Sourcing Event Analysis completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "SourcingEventAgent"
+  }
+}

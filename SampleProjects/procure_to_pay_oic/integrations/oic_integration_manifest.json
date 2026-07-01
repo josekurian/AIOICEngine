@@ -1,0 +1,141 @@
+{
+  "projectCode": "P2P_OIC_SAMPLE",
+  "name": "Procure-to-Pay OIC Sample Flow",
+  "version": "1.0",
+  "mode": "DRY_RUN",
+  "integrations": [
+    {
+      "id": "P2P-INT-001",
+      "name": "Requisition Intake and Validation",
+      "step": "REQUISITION_CREATION",
+      "source": "Requester Portal or ERP",
+      "target": "Oracle Fusion Self-Service Procurement",
+      "adapterPattern": "REST_TRIGGER_WRAPPER",
+      "canonicalObject": "CanonicalRequisition",
+      "businessIdentifiers": [
+        "requisitionNumber",
+        "businessUnit",
+        "requester"
+      ],
+      "faultPolicy": "GLOBAL_FAULT_HANDLER"
+    },
+    {
+      "id": "P2P-INT-002",
+      "name": "Approval Routing",
+      "step": "APPROVAL_WORKFLOW",
+      "source": "Oracle Fusion BPM",
+      "target": "AIOICEngine Approval Gate",
+      "adapterPattern": "APPROVAL_GATE",
+      "canonicalObject": "ApprovalDecision",
+      "businessIdentifiers": [
+        "requisitionNumber",
+        "approvalRuleId"
+      ],
+      "faultPolicy": "GLOBAL_FAULT_HANDLER"
+    },
+    {
+      "id": "P2P-INT-003",
+      "name": "Purchase Order Generation",
+      "step": "PURCHASE_ORDER_CREATION",
+      "source": "Oracle Fusion Procurement",
+      "target": "Oracle Fusion Purchasing",
+      "adapterPattern": "FUSION_SAAS_ADAPTER",
+      "canonicalObject": "CanonicalPurchaseOrder",
+      "businessIdentifiers": [
+        "requisitionNumber",
+        "purchaseOrderNumber",
+        "supplierNumber"
+      ],
+      "faultPolicy": "GLOBAL_FAULT_HANDLER"
+    },
+    {
+      "id": "P2P-INT-004",
+      "name": "Supplier PO Dispatch and Acknowledgment",
+      "step": "SUPPLIER_ACKNOWLEDGMENT",
+      "source": "Oracle Integration Cloud",
+      "target": "Supplier Portal or B2B Gateway",
+      "adapterPattern": "REST_OR_B2B_ADAPTER",
+      "canonicalObject": "SupplierAcknowledgment",
+      "supportedFormats": [
+        "JSON",
+        "cXML",
+        "EDI_850",
+        "EDI_855"
+      ],
+      "businessIdentifiers": [
+        "purchaseOrderNumber",
+        "supplierNumber",
+        "acknowledgmentNumber"
+      ],
+      "faultPolicy": "RETRY_THEN_DEAD_LETTER"
+    },
+    {
+      "id": "P2P-INT-005",
+      "name": "Receiving Receipt Import",
+      "step": "GOODS_SERVICE_RECEIPT",
+      "source": "Warehouse, requester, or service approver",
+      "target": "Oracle Fusion Receiving",
+      "adapterPattern": "FUSION_SAAS_ADAPTER",
+      "canonicalObject": "CanonicalReceipt",
+      "businessIdentifiers": [
+        "purchaseOrderNumber",
+        "receiptNumber"
+      ],
+      "faultPolicy": "GLOBAL_FAULT_HANDLER"
+    },
+    {
+      "id": "P2P-INT-006",
+      "name": "Supplier Invoice Intake and Matching",
+      "step": "INVOICE_VALIDATION",
+      "source": "Supplier Invoice Channel",
+      "target": "Oracle Fusion Payables",
+      "adapterPattern": "REST_TRIGGER_WRAPPER",
+      "canonicalObject": "CanonicalInvoice",
+      "supportedFormats": [
+        "JSON",
+        "UBL",
+        "EDI_810"
+      ],
+      "businessIdentifiers": [
+        "invoiceNumber",
+        "purchaseOrderNumber",
+        "receiptNumber"
+      ],
+      "faultPolicy": "MATCH_EXCEPTION_TO_ERROR_TABLE"
+    },
+    {
+      "id": "P2P-INT-007",
+      "name": "Payment Dispatch",
+      "step": "PAYMENT_PROCESSING",
+      "source": "Oracle Fusion Payments",
+      "target": "Bank Gateway",
+      "adapterPattern": "REST_OR_FILE_ADAPTER",
+      "canonicalObject": "PaymentInstruction",
+      "supportedFormats": [
+        "ISO20022_PAIN_001",
+        "NACHA"
+      ],
+      "businessIdentifiers": [
+        "invoiceNumber",
+        "paymentReference",
+        "bankBatchId"
+      ],
+      "faultPolicy": "RETRY_THEN_DEAD_LETTER"
+    },
+    {
+      "id": "P2P-INT-008",
+      "name": "GL Accounting and Closure",
+      "step": "ACCOUNTING_CLOSURE",
+      "source": "Oracle Fusion Subledger Accounting",
+      "target": "Oracle Fusion General Ledger",
+      "adapterPattern": "FUSION_SAAS_ADAPTER",
+      "canonicalObject": "AccountingEvent",
+      "businessIdentifiers": [
+        "invoiceNumber",
+        "paymentReference",
+        "journalBatch"
+      ],
+      "faultPolicy": "GLOBAL_FAULT_HANDLER"
+    }
+  ]
+}

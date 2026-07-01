@@ -1,0 +1,28 @@
+{
+  "requestId": "CX-PHASE1-INGESTION-REQ-0001",
+  "conversationId": "CX-PHASE1-CONV-0001",
+  "capabilityCode": "METADATA_INGESTION",
+  "capabilityName": "CX Phase 1 Metadata Ingestion",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Integration Cloud",
+  "targetSystem": "AIOICEngine Knowledge Layer",
+  "businessObject": "CX Metadata",
+  "userprompt": "Normalize the CX Phase 1 discovery baseline into JSONL metadata, knowledge graph seed relationships, and RAG-ready corpus documents.",
+  "payload": {
+    "scope": "cx_phase1",
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedArtifacts": [
+      "metadata/oic/cx_phase1_discovery.json",
+      "metadata/normalized/cx_phase1_metadata.jsonl",
+      "kg/data/cx_phase1_relationships.jsonl",
+      "rag/corpus/cx/cx_phase1_knowledge_seed.md"
+    ],
+    "expectedTools": [
+      "NormalizeMetadataTool",
+      "IngestMetadataTool",
+      "KnowledgeGraphSearchTool"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "source": "Oracle Formula Execution Errors + AIOICEngine remediation guidance",
+  "errors": [
+    {
+      "error": "Uninitialized Variable",
+      "likelyCause": "Variable or context may not be assigned on every execution path.",
+      "remediation": "Initialize local variables; add DEFAULT for DBIs; ensure IF/ELSE branches assign values before RETURN."
+    },
+    {
+      "error": "Divide by Zero",
+      "likelyCause": "Denominator is zero or defaulted to zero.",
+      "remediation": "Guard all divisions with denominator checks; define fallback output."
+    },
+    {
+      "error": "No Data Found",
+      "likelyCause": "Non-array DBI returned no rows and no DEFAULT was provided.",
+      "remediation": "Add DEFAULT FOR DBI statements or handle missing data logic."
+    },
+    {
+      "error": "Too Many Rows",
+      "likelyCause": "A DBI or function expected one row but returned multiple rows.",
+      "remediation": "Review context, assignment/effective date filters, or switch to array-aware logic where supported."
+    },
+    {
+      "error": "NULL Data Found",
+      "likelyCause": "DBI unexpectedly returned null.",
+      "remediation": "Provide default values and null-safe logic."
+    },
+    {
+      "error": "Value Exceeded Allowable Range",
+      "likelyCause": "String/number/date result exceeds allowed range or length.",
+      "remediation": "Limit output length; validate numeric boundaries; ensure return variable size meets target field."
+    },
+    {
+      "error": "Invalid Number",
+      "likelyCause": "TO_NUMBER attempted on nonnumeric text.",
+      "remediation": "Check numeric pattern before conversion; remove currency symbols/commas; default invalid input."
+    },
+    {
+      "error": "Function Returned NULL Value",
+      "likelyCause": "Called function returned null unexpectedly.",
+      "remediation": "Wrap function usage in defaulting and error handling; validate function inputs."
+    },
+    {
+      "error": "Too Many Iterations",
+      "likelyCause": "WHILE loop lacks a reliable termination condition.",
+      "remediation": "Add loop counter and exit criteria; cap iterations."
+    },
+    {
+      "error": "Array Data Value Not Set",
+      "likelyCause": "Formula accessed an array index without a value.",
+      "remediation": "Check index existence before access; initialize arrays."
+    },
+    {
+      "error": "Called Formula Not Found",
+      "likelyCause": "Formula reference is incorrect or formula is missing in environment.",
+      "remediation": "Validate called formula name, effective date, and migration package."
+    },
+    {
+      "error": "Recursive Formula Call",
+      "likelyCause": "Formula directly or indirectly calls itself.",
+      "remediation": "Remove recursion; refactor shared logic into non-recursive formula."
+    },
+    {
+      "error": "Input Data Has Different Types in Called and Calling Formulas",
+      "likelyCause": "Calling formula and called formula input signatures differ.",
+      "remediation": "Align input types and names across both formulas."
+    },
+    {
+      "error": "Output Has Different Types In Called and Calling Formulas",
+      "likelyCause": "Calling formula expects output type different from called formula.",
+      "remediation": "Align output variable types and return order."
+    },
+    {
+      "error": "Too Many Formula Calls",
+      "likelyCause": "Formula call hierarchy exceeds permitted depth.",
+      "remediation": "Flatten nested formula calls and reduce call chain depth."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "requestId": "AIOIC-REQ-0030",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "SELF_HEALING_OPERATIONS",
+  "capabilityName": "Self-Healing Operations",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Self-Healing Operations in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Combine monitoring, RCA, approved remediation, retry, and reporting.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ExceptionAgent",
+    "expectedTools": [
+      "ApplyRemediationTool",
+      "RetryIntegrationTool",
+      "CreateClosureReportTool"
+    ]
+  }
+}

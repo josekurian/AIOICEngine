@@ -1,0 +1,11 @@
+{
+  "requestId": "POLICY_CHANGE_IMPACT_ANALYSIS-REQ-1001",
+  "capabilityCode": "POLICY_CHANGE_IMPACT_ANALYSIS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Assess downstream impact of policy, configuration, approval, and process changes.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

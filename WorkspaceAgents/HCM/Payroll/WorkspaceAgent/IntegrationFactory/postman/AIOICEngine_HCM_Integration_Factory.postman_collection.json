@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "AIOICEngine HCM Integration Factory",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "4341310e-27bd-452e-817a-26227e72a9a6"
+  },
+  "item": [
+    {
+      "name": "AIOIC_PAY_EXTRACT_SUBMIT_MONITOR",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_EXTRACT_SUBMIT_MONITOR\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_EXTRACT_SUBMIT_MONITOR\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_EXTRACT_SUBMIT_MONITOR\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Submit HCM Extract, monitor flow, capture document metadata and persist run state.\",\n    \"risk\": \"MEDIUM\",\n    \"aiAgent\": \"Extract Runtime Monitor Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_EXTRACT_BULK_RECEIVE\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_EXTRACT_BULK_RECEIVE\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_EXTRACT_BULK_RECEIVE\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"HCM Adapter Receive Files, map lastProcessedDocumentId, Stage File read in segments, transform and route.\",\n    \"risk\": \"MEDIUM\",\n    \"aiAgent\": \"Extract Validation Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_EXTRACT_TO_SFTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_EXTRACT_TO_SFTP\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_EXTRACT_TO_SFTP\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_EXTRACT_TO_SFTP\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Validate payroll extract, PGP encrypt, deliver to SFTP, receive ack and reconcile.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Reconciliation Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_EXTRACT_TO_REST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_EXTRACT_TO_REST\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_EXTRACT_TO_REST\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_EXTRACT_TO_REST\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Transform HCM Extract output to target JSON and post to external REST with retry and replay.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Exception Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_BIP_REPORT_OUTBOUND",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_BIP_REPORT_OUTBOUND\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_BIP_REPORT_OUTBOUND\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_BIP_REPORT_OUTBOUND\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_BIP_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Run BI Publisher report, download output, use BIP templates for totals/formatting, deliver to target.\",\n    \"risk\": \"MEDIUM\",\n    \"aiAgent\": \"BIP Report Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_FF_HDL_DEPLOY",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_FF_HDL_DEPLOY\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_FF_HDL_DEPLOY\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_FF_HDL_DEPLOY\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_INBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_FF_DEPLOYMENT_PKG\",\n    \"type\": \"App Driven Orchestration\",\n    \"direction\": \"Inbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Package Fast Formula as HDL, upload to UCM, run Import and Load, monitor and summarize errors.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Fast Formula Author Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_ADJUSTMENT_HDL_INBOUND\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_ADJUSTMENT_HDL_INBOUND\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_ADJUSTMENT_HDL_INBOUND\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_INBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_INBOUND_HDL_PKG\",\n    \"type\": \"App Driven Orchestration\",\n    \"direction\": \"Inbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Accept approved payroll adjustment payloads, generate HDL ElementEntry.dat, load and reconcile.\",\n    \"risk\": \"CRITICAL\",\n    \"aiAgent\": \"Validation and Approval Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_PAY_INBOUND_ACK_RETRY",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_PAY_INBOUND_ACK_RETRY\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_PAY_INBOUND_ACK_RETRY\",\n  \"module\": \"Payroll\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_PAY_INBOUND_ACK_RETRY\",\n    \"projectCode\": \"AIOIC_HCM_PAYROLL_INBOUND_PROJECT\",\n    \"package\": \"AIOIC_PAYROLL_ACK_RETRY_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Inbound\",\n    \"module\": \"Payroll\",\n    \"pattern\": \"Receive target acknowledgements, classify rejects, create retry payloads and route approvals.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Exception Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND\",\n  \"module\": \"Benefits\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND\",\n    \"projectCode\": \"AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Benefits\",\n    \"pattern\": \"Run benefits carrier extract, validate enrollment records, transform to carrier file, deliver securely.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Benefits Carrier Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_BEN_BIP_ENROLLMENT_REPORT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_BEN_BIP_ENROLLMENT_REPORT\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_BEN_BIP_ENROLLMENT_REPORT\",\n  \"module\": \"Benefits\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_BEN_BIP_ENROLLMENT_REPORT\",\n    \"projectCode\": \"AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT\",\n    \"package\": \"AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG\",\n    \"type\": \"Scheduled Orchestration\",\n    \"direction\": \"Outbound\",\n    \"module\": \"Benefits\",\n    \"pattern\": \"Run benefits enrollment BIP report for audit and reconcile with carrier extract output.\",\n    \"risk\": \"MEDIUM\",\n    \"aiAgent\": \"Benefits Audit Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_BEN_CARRIER_ACK_INBOUND",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_BEN_CARRIER_ACK_INBOUND\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_BEN_CARRIER_ACK_INBOUND\",\n  \"module\": \"Benefits\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_BEN_CARRIER_ACK_INBOUND\",\n    \"projectCode\": \"AIOIC_HCM_BENEFITS_INBOUND_PROJECT\",\n    \"package\": \"AIOIC_BENEFITS_INBOUND_ACK_PKG\",\n    \"type\": \"App Driven Orchestration\",\n    \"direction\": \"Inbound\",\n    \"module\": \"Benefits\",\n    \"pattern\": \"Process carrier acknowledgement/error files, classify errors and route correction tasks.\",\n    \"risk\": \"HIGH\",\n    \"aiAgent\": \"Benefits Exception Agent\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "AIOIC_HCM_AI_WORKSPACE_RUNNER",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AI_AGENT_RUNTIME_URL}}",
+          "host": [
+            "{{AI_AGENT_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AIOIC_HCM_AI_WORKSPACE_RUNNER\",\n  \"conversationId\": \"HCM-FACTORY-DEMO\",\n  \"action\": \"DESIGN_OR_RUN_INTEGRATION\",\n  \"integrationCode\": \"AIOIC_HCM_AI_WORKSPACE_RUNNER\",\n  \"module\": \"Shared\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"integrationCode\": \"AIOIC_HCM_AI_WORKSPACE_RUNNER\",\n    \"projectCode\": \"AIOIC_HCM_AI_AUTOMATION_PROJECT\",\n    \"package\": \"AIOIC_HCM_AI_AGENT_TOOLS_PKG\",\n    \"type\": \"REST Trigger\",\n    \"direction\": \"Shared\",\n    \"module\": \"Shared\",\n    \"pattern\": \"Unified AI endpoint for design, validation, test, audit, troubleshooting, remediation and monitoring.\",\n    \"risk\": \"MEDIUM\",\n    \"aiAgent\": \"Workspace Orchestrator Agent\"\n  }\n}"
+        }
+      }
+    }
+  ]
+}

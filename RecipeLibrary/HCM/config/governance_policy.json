@@ -1,0 +1,27 @@
+{
+  "policyName": "AIOIC_HCM_AI_GOVERNANCE_POLICY",
+  "dataControls": [
+    "mask SSN and national identifiers",
+    "mask bank and tax details",
+    "do not expose salary values in broad summaries",
+    "log prompt template version",
+    "log RAG source references",
+    "store all tool calls in audit trail"
+  ],
+  "agentControls": [
+    "structured output required",
+    "tool allow-list per recipe",
+    "human approval for high-risk actions",
+    "OpenAI sidecar is advisory only",
+    "OIC remains system of action"
+  ],
+  "evaluationCriteria": [
+    "schemaValidity",
+    "toolSelectionAccuracy",
+    "policyCompliance",
+    "ragCitationQuality",
+    "piiMasking",
+    "approvalRouting",
+    "retrySafety"
+  ]
+}

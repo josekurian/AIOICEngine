@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "policySet": "MARKETPLACE_AI_AGENT_GOVERNANCE",
+  "generatedOn": "2026-06-29",
+  "defaultDecision": "ALLOW_DRAFT_ONLY",
+  "modePolicy": {
+    "ANALYZE_ONLY": {
+      "approvalRequired": false,
+      "writebackAllowed": false,
+      "externalCommunicationAllowed": false
+    },
+    "CREATE_DRAFT": {
+      "approvalRequired": false,
+      "writebackAllowed": false,
+      "externalCommunicationAllowed": false
+    },
+    "SUBMIT_WITH_APPROVAL": {
+      "approvalRequired": true,
+      "writebackAllowed": false,
+      "externalCommunicationAllowed": false
+    },
+    "APPROVED_EXECUTE": {
+      "approvalRequired": true,
+      "writebackAllowed": true,
+      "externalCommunicationAllowed": true
+    }
+  },
+  "riskRules": [
+    {
+      "riskLevel": "READ_ONLY",
+      "decision": "ALLOW",
+      "approvalRequired": false,
+      "allowedModes": [
+        "ANALYZE_ONLY",
+        "CREATE_DRAFT"
+      ]
+    },
+    {
+      "riskLevel": "DRAFT",
+      "decision": "ALLOW_DRAFT_ONLY",
+      "approvalRequired": false,
+      "allowedModes": [
+        "ANALYZE_ONLY",
+        "CREATE_DRAFT"
+      ]
+    },
+    {
+      "riskLevel": "WRITE_RISK",
+      "decision": "APPROVAL_REQUIRED",
+      "approvalRequired": true,
+      "allowedModes": [
+        "ANALYZE_ONLY",
+        "CREATE_DRAFT",
+        "SUBMIT_WITH_APPROVAL",
+        "APPROVED_EXECUTE"
+      ]
+    },
+    {
+      "riskLevel": "CRITICAL",
+      "decision": "APPROVAL_REQUIRED",
+      "approvalRequired": true,
+      "allowedModes": [
+        "ANALYZE_ONLY",
+        "CREATE_DRAFT",
+        "SUBMIT_WITH_APPROVAL"
+      ],
+      "requiresNamedApprover": true
+    }
+  ],
+  "domainControls": [
+    {
+      "domain": "HCM",
+      "sensitiveData": [
+        "candidate feedback",
+        "performance ratings",
+        "compensation",
+        "employee documents",
+        "absence records"
+      ],
+      "requiredControls": [
+        "PII minimization",
+        "manager or HR approval for employee-facing content",
+        "candidate communication approval",
+        "bias and unsupported-language check"
+      ]
+    },
+    {
+      "domain": "SCM",
+      "sensitiveData": [
+        "supplier pricing",
+        "negotiation terms",
+        "contract obligations",
+        "procurement policy exceptions"
+      ],
+      "requiredControls": [
+        "supplier-safe summary boundary",
+        "contract clause grounding",
+        "approval for PO, supplier, or contract writeback",
+        "maverick spend policy check"
+      ]
+    },
+    {
+      "domain": "ERP",
+      "sensitiveData": [
+        "financial reports",
+        "ledger balances",
+        "pricing recommendations",
+        "reconciliation adjustments"
+      ],
+      "requiredControls": [
+        "read-only narrative by default",
+        "controller approval for adjustments",
+        "pricing governance approval",
+        "SOX audit evidence capture"
+      ]
+    },
+    {
+      "domain": "CX",
+      "sensitiveData": [
+        "customer history",
+        "service interactions",
+        "case resolutions",
+        "field service schedules",
+        "customer references"
+      ],
+      "requiredControls": [
+        "customer PII redaction for generated content",
+        "knowledge manager approval for article publication",
+        "dispatcher approval for route updates",
+        "marketing approval for success stories"
+      ]
+    }
+  ],
+  "blockedActionsWithoutApproval": [
+    "write to Fusion source object",
+    "send candidate-facing message",
+    "send supplier-facing communication",
+    "publish knowledge article",
+    "change price list or discount policy",
+    "create accounting adjustment",
+    "change field service technician route",
+    "book or reschedule employee orientation"
+  ],
+  "requiredEvidence": [
+    "marketplaceListingId",
+    "capabilityCode",
+    "domain",
+    "riskLevel",
+    "mode",
+    "fusionObjectIds",
+    "oicIntegrationPattern",
+    "policyDecision",
+    "approvalId",
+    "correlationId"
+  ]
+}

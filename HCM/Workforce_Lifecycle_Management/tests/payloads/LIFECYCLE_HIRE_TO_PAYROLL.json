@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LIFECYCLE_HIRE_TO_PAYROLL-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_LIFECYCLE",
+  "useCaseCode": "LIFECYCLE_HIRE_TO_PAYROLL",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Hire-to-Payroll Readiness for Workforce Lifecycle Management. Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations.",
+  "payload": {
+    "moduleName": "Workforce Lifecycle Management",
+    "sampleObject": "Hires",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_HIRE_TO_PAYROLL Hire-to-Payroll Readiness",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

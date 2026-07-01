@@ -1,0 +1,98 @@
+{
+  "connections": [
+    {
+      "name": "OIC_REST_SELF_CONNECTION",
+      "role": "invoke",
+      "type": "REST",
+      "requiredFor": [
+        "all"
+      ],
+      "properties": {
+        "connectionUrl": "${OIC_BASE_URL}"
+      }
+    },
+    {
+      "name": "HCM_CLOUD_CONNECTION",
+      "role": "invoke",
+      "type": "Oracle HCM Cloud Adapter",
+      "requiredFor": [
+        "payroll tools"
+      ],
+      "properties": {
+        "hcmBaseUrl": "${HCM_BASE_URL}",
+        "securityPolicy": "Username Password Token or OAuth"
+      }
+    },
+    {
+      "name": "PAYROLL_KB_REST_CONNECTION",
+      "role": "invoke",
+      "type": "REST",
+      "requiredFor": [
+        "RAG search"
+      ],
+      "properties": {
+        "connectionUrl": "${PAYROLL_KB_BASE_URL}"
+      }
+    },
+    {
+      "name": "OBJECT_STORAGE_REST_CONNECTION",
+      "role": "invoke",
+      "type": "REST",
+      "requiredFor": [
+        "RAG ingestion",
+        "reports"
+      ],
+      "properties": {
+        "connectionUrl": "${OCI_OBJECT_STORAGE_URL}"
+      }
+    }
+  ],
+  "lookups": [
+    {
+      "name": "HCM_PAYROLL_COUNTRY_RULES_LKP",
+      "purpose": "Country and LDG-specific routing and validation rules."
+    },
+    {
+      "name": "HCM_PAYROLL_ELEMENT_MAPPING_LKP",
+      "purpose": "External code to Oracle payroll element mapping."
+    },
+    {
+      "name": "HCM_PAYROLL_FAULT_REMEDIATION_LKP",
+      "purpose": "Known OIC error pattern to recommended remediation mapping."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "AIOIC_PAYROLL_COMMON_LIB",
+      "purpose": "JSON schema validation, correlation ID, control totals, masking utilities."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "PAYROLL_FILE_PGP_PUBLIC_KEY",
+      "purpose": "Encrypt outbound payroll extracts or HDL files."
+    },
+    {
+      "name": "PAYROLL_FILE_PGP_PRIVATE_KEY",
+      "purpose": "Decrypt inbound payroll files."
+    }
+  ],
+  "integrationProperties": [
+    {
+      "name": "PAYROLL_LDG",
+      "sampleValue": "US Legislative Data Group"
+    },
+    {
+      "name": "PAYROLL_NAME",
+      "sampleValue": "US Biweekly Payroll"
+    },
+    {
+      "name": "PAYROLL_CUTOFF_DAYS",
+      "sampleValue": "2"
+    },
+    {
+      "name": "ENABLE_AUTO_REMEDIATION",
+      "sampleValue": "false"
+    }
+  ]
+}

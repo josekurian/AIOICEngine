@@ -1,0 +1,19 @@
+{
+  "module": "Supply Chain Collaboration",
+  "application": "SCM",
+  "entities": [
+    "Supply Chain CollaborationBusinessObject",
+    "FusionUser",
+    "OICIntegration",
+    "Approval",
+    "AuditEvent",
+    "KnowledgeArticle"
+  ],
+  "relationships": [
+    "MODULE_HAS_BUSINESS_OBJECT",
+    "BUSINESS_OBJECT_USED_BY_INTEGRATION",
+    "ACTION_REQUIRES_APPROVAL",
+    "AGENT_LOGS_AUDIT_EVENT",
+    "MODULE_DEPENDS_ON_MODULE"
+  ]
+}

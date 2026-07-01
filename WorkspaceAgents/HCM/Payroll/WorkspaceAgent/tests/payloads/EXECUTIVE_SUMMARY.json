@@ -1,0 +1,15 @@
+{
+  "requestId": "REQ-EXECUTIVE_SUMMARY-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "EXECUTIVE_SUMMARY",
+  "mode": "ANALYZE_ONLY",
+  "environment": "TEST",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Generate an executive summary for this week's HCM Extract and Fast Formula automation activities.",
+  "payload": {
+    "period": "2026-W26",
+    "includeRisks": true,
+    "includeKPIs": true
+  },
+  "artifactType": "WORKSPACE"
+}

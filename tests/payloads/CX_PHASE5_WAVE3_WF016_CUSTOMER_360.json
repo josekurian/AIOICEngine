@@ -1,0 +1,26 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-016",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Customer 360",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "AIOICEngine",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "Customer360",
+  "userprompt": "Dry-run customer 360 briefing.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-016",
+    "sourceObjectId": "ACCT-WAVE3-016",
+    "customerId": "ACCT-WAVE3-016",
+    "requestedAction": "Assemble customer 360 summary",
+    "correlationId": "CX-CORR-PHASE5-WF016",
+    "integrationPayload": {
+      "customerId": "ACCT-WAVE3-016",
+      "requestingRole": "AccountExecutive",
+      "orderNumber": "ORDER-WAVE3-016",
+      "accountNumber": "ACCT-WAVE3-016"
+    }
+  }
+}

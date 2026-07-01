@@ -1,0 +1,27 @@
+{
+  "requestId": "SCM_PURCHASE_ORDER_SYNOPSIS-REQ-1001",
+  "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "userprompt": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-SCM-001",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Purchase Order",
+      "Supplier",
+      "PO Schedule",
+      "Procurement Contract"
+    ],
+    "requestedOutcome": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+    "approvalRequired": false,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Procurement buyers and supplier collaboration teams",
+      "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL"
+    }
+  }
+}

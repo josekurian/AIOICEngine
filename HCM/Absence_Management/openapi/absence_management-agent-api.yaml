@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Absence Management AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Absence Management AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [ABSENCE_MANAGEMENT]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - ABSENCE_ACCRUAL_AUDIT
+                    - ABSENCE_PAYROLL_IMPACT
+                    - ABSENCE_POLICY_QA
+                    - ABSENCE_EXCEPTION_REMEDIATION
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

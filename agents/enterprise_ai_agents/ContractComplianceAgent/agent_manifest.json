@@ -1,0 +1,35 @@
+{
+  "agentName": "ContractComplianceAgent",
+  "capabilityCode": "CONTRACT_COMPLIANCE_VALIDATION",
+  "name": "Contract Compliance Validation",
+  "endpoint": "/agent/aioic/contract_compliance/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Contract, rate card, and commercial terms validation",
+  "description": "Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "CONTRACT_COMPLIANCE_VALIDATION-REQ-1001",
+    "capabilityCode": "CONTRACT_COMPLIANCE_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Contract Compliance Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ContractComplianceAgent"
+  }
+}

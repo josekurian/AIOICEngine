@@ -1,0 +1,463 @@
+{
+  "tools": [
+    {
+      "toolName": "GetPayrollRelationshipsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYROLLRELATIONSHIPS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayrollRelationshipsTool"
+    },
+    {
+      "toolName": "GetCalculationCardsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETCALCULATIONCARDS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetCalculationCardsTool"
+    },
+    {
+      "toolName": "GetElementEntriesTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETELEMENTENTRIES",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetElementEntriesTool"
+    },
+    {
+      "toolName": "GetTimeCardsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETTIMECARDS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetTimeCardsTool"
+    },
+    {
+      "toolName": "GetAbsencesTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETABSENCES",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetAbsencesTool"
+    },
+    {
+      "toolName": "SearchPayrollKnowledgeBaseTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLKNOWLEDGEBASE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollKnowledgeBaseTool"
+    },
+    {
+      "toolName": "CreatePayrollExceptionTaskTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEPAYROLLEXCEPTIONTASK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreatePayrollExceptionTaskTool"
+    },
+    {
+      "toolName": "MonitorPayrollFlowTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "MONITORPAYROLLFLOW",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: MonitorPayrollFlowTool"
+    },
+    {
+      "toolName": "GetPayrollFlowChecklistTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYROLLFLOWCHECKLIST",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayrollFlowChecklistTool"
+    },
+    {
+      "toolName": "SearchPayrollErrorCatalogTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLERRORCATALOG",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollErrorCatalogTool"
+    },
+    {
+      "toolName": "CreatePayrollExceptionReportTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEPAYROLLEXCEPTIONREPORT",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreatePayrollExceptionReportTool"
+    },
+    {
+      "toolName": "RunHCMExtractTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "RUNHCMEXTRACT",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: RunHCMExtractTool"
+    },
+    {
+      "toolName": "GetPayslipSummaryTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYSLIPSUMMARY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayslipSummaryTool"
+    },
+    {
+      "toolName": "GetPayrollCostingResultsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYROLLCOSTINGRESULTS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayrollCostingResultsTool"
+    },
+    {
+      "toolName": "ComparePayrollTotalsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "COMPAREPAYROLLTOTALS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ComparePayrollTotalsTool"
+    },
+    {
+      "toolName": "ValidateHDLFileTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "VALIDATEHDLFILE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ValidateHDLFileTool"
+    },
+    {
+      "toolName": "LoadHDLFileTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "LOADHDLFILE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: LoadHDLFileTool"
+    },
+    {
+      "toolName": "MonitorHDLDataSetTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "MONITORHDLDATASET",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: MonitorHDLDataSetTool"
+    },
+    {
+      "toolName": "ClassifyHDLErrorTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CLASSIFYHDLERROR",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ClassifyHDLErrorTool"
+    },
+    {
+      "toolName": "GetWorkerDetailsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETWORKERDETAILS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetWorkerDetailsTool"
+    },
+    {
+      "toolName": "GetPayrollRelationshipTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYROLLRELATIONSHIP",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayrollRelationshipTool"
+    },
+    {
+      "toolName": "SearchRetroPayPolicyTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHRETROPAYPOLICY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchRetroPayPolicyTool"
+    },
+    {
+      "toolName": "CreateHumanReviewTaskTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEHUMANREVIEWTASK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreateHumanReviewTaskTool"
+    },
+    {
+      "toolName": "SearchPayrollTaxPolicyTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLTAXPOLICY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollTaxPolicyTool"
+    },
+    {
+      "toolName": "ValidateElementEligibilityTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "VALIDATEELEMENTELIGIBILITY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ValidateElementEligibilityTool"
+    },
+    {
+      "toolName": "SearchPayrollPolicyTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLPOLICY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollPolicyTool"
+    },
+    {
+      "toolName": "GetPayrollCostingErrorsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETPAYROLLCOSTINGERRORS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetPayrollCostingErrorsTool"
+    },
+    {
+      "toolName": "GetCostCenterMappingTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETCOSTCENTERMAPPING",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetCostCenterMappingTool"
+    },
+    {
+      "toolName": "SearchCostingRunbookTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHCOSTINGRUNBOOK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchCostingRunbookTool"
+    },
+    {
+      "toolName": "ComparePayslipsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "COMPAREPAYSLIPS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ComparePayslipsTool"
+    },
+    {
+      "toolName": "RunPayrollControlExtractTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "RUNPAYROLLCONTROLEXTRACT",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: RunPayrollControlExtractTool"
+    },
+    {
+      "toolName": "SearchPayrollRunbookTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLRUNBOOK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollRunbookTool"
+    },
+    {
+      "toolName": "GenerateExecutiveSummaryTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GENERATEEXECUTIVESUMMARY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GenerateExecutiveSummaryTool"
+    },
+    {
+      "toolName": "SendPayrollNotificationTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SENDPAYROLLNOTIFICATION",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SendPayrollNotificationTool"
+    },
+    {
+      "toolName": "GetBenefitProgramsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETBENEFITPROGRAMS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetBenefitProgramsTool"
+    },
+    {
+      "toolName": "GetBenefitPlansTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETBENEFITPLANS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetBenefitPlansTool"
+    },
+    {
+      "toolName": "GetEligibilityProfilesTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETELIGIBILITYPROFILES",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetEligibilityProfilesTool"
+    },
+    {
+      "toolName": "SearchBenefitsKnowledgeBaseTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHBENEFITSKNOWLEDGEBASE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchBenefitsKnowledgeBaseTool"
+    },
+    {
+      "toolName": "CreateBenefitsExceptionTaskTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEBENEFITSEXCEPTIONTASK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreateBenefitsExceptionTaskTool"
+    },
+    {
+      "toolName": "GetBenefitsEnrollmentsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETBENEFITSENROLLMENTS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetBenefitsEnrollmentsTool"
+    },
+    {
+      "toolName": "ReadCarrierFileTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "READCARRIERFILE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ReadCarrierFileTool"
+    },
+    {
+      "toolName": "CompareCarrierEnrollmentTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "COMPARECARRIERENROLLMENT",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CompareCarrierEnrollmentTool"
+    },
+    {
+      "toolName": "GetLifeEventsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "GETLIFEEVENTS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: GetLifeEventsTool"
+    },
+    {
+      "toolName": "ValidateLifeEventDocumentsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "VALIDATELIFEEVENTDOCUMENTS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: ValidateLifeEventDocumentsTool"
+    },
+    {
+      "toolName": "SearchBenefitsComplianceTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHBENEFITSCOMPLIANCE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchBenefitsComplianceTool"
+    },
+    {
+      "toolName": "CompareDeductionSetupTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "COMPAREDEDUCTIONSETUP",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CompareDeductionSetupTool"
+    },
+    {
+      "toolName": "SearchPayrollBenefitsPolicyTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHPAYROLLBENEFITSPOLICY",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchPayrollBenefitsPolicyTool"
+    },
+    {
+      "toolName": "CreateExceptionTaskTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEEXCEPTIONTASK",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreateExceptionTaskTool"
+    },
+    {
+      "toolName": "SearchBenefitsPlanDocumentsTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "SEARCHBENEFITSPLANDOCUMENTS",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: SearchBenefitsPlanDocumentsTool"
+    },
+    {
+      "toolName": "MaskSensitiveDataTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "MASKSENSITIVEDATA",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: MaskSensitiveDataTool"
+    },
+    {
+      "toolName": "CreateHRHelpDeskCaseTool",
+      "toolType": "OIC_INTEGRATION_TOOL",
+      "integrationCode": "CREATEHRHELPDESKCASE",
+      "security": "OAuth_ServiceInvoker",
+      "inputContract": "JSON",
+      "outputContract": "JSON",
+      "description": "OIC tool wrapper used by HCM recipe automation: CreateHRHelpDeskCaseTool"
+    }
+  ]
+}

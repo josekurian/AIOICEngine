@@ -1,0 +1,14 @@
+{
+  "requestId": "PAY-ACC-003",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE",
+  "mode": "CREATE_DRAFT",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Validate payroll element HDL file and classify likely load errors.",
+  "payload": {
+    "fileName": "PayrollElementEntries_20260615.zip",
+    "loadType": "ElementEntry",
+    "validateOnly": true
+  }
+}

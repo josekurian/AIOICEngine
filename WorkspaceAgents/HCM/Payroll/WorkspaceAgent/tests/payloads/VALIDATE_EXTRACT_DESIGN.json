@@ -1,0 +1,14 @@
+{
+  "requestId": "REQ-VALIDATE_EXTRACT_DESIGN-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "VALIDATE_EXTRACT_DESIGN",
+  "mode": "ANALYZE_ONLY",
+  "environment": "DEV",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Validate the extract design for data group hierarchy, parameters, changes-only design, performance and security.",
+  "payload": {
+    "specFile": "samples/extract_specs/AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT.json"
+  },
+  "artifactType": "HCM_EXTRACT",
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT"
+}

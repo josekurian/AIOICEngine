@@ -1,0 +1,50 @@
+{
+  "recipeCode": "BENEFITS_EMPLOYEE_COPILOT_RECIPE",
+  "packageName": "AIOIC_HCM_BENEFITS_EMPLOYEE_COPILOT",
+  "version": "01.00.0000",
+  "module": "HCM Benefits",
+  "domain": "Benefits",
+  "description": "Answer employee benefits questions using plan documents and enrollment data",
+  "riskLevel": "MEDIUM",
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApproval": false,
+  "entryEndpoint": "/agent/hcm/benefits/run",
+  "oicTools": [
+    "GetBenefitsEnrollmentsTool",
+    "SearchBenefitsPlanDocumentsTool",
+    "MaskSensitiveDataTool",
+    "CreateHRHelpDeskCaseTool"
+  ],
+  "requiredPayloadFields": [
+    "personNumber",
+    "question"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "file_search",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Benefits/AIOIC_HCM_BENEFITS_EMPLOYEE_COPILOT.par",
+    "promptTemplateId": "BENEFITS_EMPLOYEE_COPILOT|01.00.0000",
+    "openApiOperationId": "runBenefitsRecipe"
+  }
+}

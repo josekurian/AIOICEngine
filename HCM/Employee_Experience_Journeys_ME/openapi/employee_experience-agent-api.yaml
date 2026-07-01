@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Employee Experience (Journeys / ME) AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Employee Experience (Journeys / ME) AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [EMPLOYEE_EXPERIENCE]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - EXP_ONBOARDING_JOURNEY
+                    - EXP_OFFBOARDING_JOURNEY
+                    - EXP_EMPLOYEE_COPILOT
+                    - EXP_JOURNEY_ANALYTICS
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

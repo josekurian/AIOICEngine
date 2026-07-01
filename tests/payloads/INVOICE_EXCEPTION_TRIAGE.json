@@ -1,0 +1,11 @@
+{
+  "requestId": "INVOICE_EXCEPTION_TRIAGE-REQ-1001",
+  "capabilityCode": "INVOICE_EXCEPTION_TRIAGE",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

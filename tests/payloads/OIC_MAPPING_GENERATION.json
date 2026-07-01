@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0009",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "OIC_MAPPING_GENERATION",
+  "capabilityName": "OIC Mapping Generation",
+  "riskLevel": "DRAFT",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute OIC Mapping Generation in CREATE_DRAFT mode for sample AIOICEngine testing. Generate mapping recommendations and transformation logic from source/target schemas.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MappingAgent",
+    "expectedTools": [
+      "GetSchemaMetadataTool",
+      "GenerateMappingSpecTool"
+    ]
+  }
+}

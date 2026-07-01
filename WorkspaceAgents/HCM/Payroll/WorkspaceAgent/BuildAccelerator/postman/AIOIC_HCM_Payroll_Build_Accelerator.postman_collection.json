@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "AIOIC HCM Payroll Build Accelerator"
+  },
+  "item": [
+    {
+      "name": "Submit HCM Extract"
+    },
+    {
+      "name": "Monitor HCM Extract Run"
+    },
+    {
+      "name": "Download HCM Extract Output"
+    },
+    {
+      "name": "Transform HCM Extract Output"
+    },
+    {
+      "name": "Deliver HCM Extract Output"
+    },
+    {
+      "name": "Reconcile HCM Extract Run"
+    },
+    {
+      "name": "Retry Failed HCM Extract Run"
+    }
+  ]
+}

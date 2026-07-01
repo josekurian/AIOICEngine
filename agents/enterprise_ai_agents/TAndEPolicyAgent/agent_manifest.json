@@ -1,0 +1,35 @@
+{
+  "agentName": "TAndEPolicyAgent",
+  "capabilityCode": "TRAVEL_EXPENSE_POLICY_VALIDATION",
+  "name": "Travel Expense Policy Validation",
+  "endpoint": "/agent/aioic/t_and_e_policy/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Travel and expense policy validation and exception routing",
+  "description": "Validate travel and expense reports against policy, per diem, receipt, and approval rules.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "TRAVEL_EXPENSE_POLICY_VALIDATION-REQ-1001",
+    "capabilityCode": "TRAVEL_EXPENSE_POLICY_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate travel and expense reports against policy, per diem, receipt, and approval rules.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Travel Expense Policy Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "TAndEPolicyAgent"
+  }
+}

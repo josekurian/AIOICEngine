@@ -1,0 +1,101 @@
+{
+  "agents": [
+    {
+      "name": "AIOIC Payroll Recipe Agent",
+      "domain": "Payroll",
+      "responsibilities": [
+        "validation",
+        "monitoring",
+        "reconciliation",
+        "compliance",
+        "fault triage",
+        "executive summary"
+      ],
+      "tools": [
+        "ClassifyHDLErrorTool",
+        "ComparePayrollTotalsTool",
+        "ComparePayslipsTool",
+        "CreateHumanReviewTaskTool",
+        "CreatePayrollExceptionReportTool",
+        "CreatePayrollExceptionTaskTool",
+        "GenerateExecutiveSummaryTool",
+        "GetAbsencesTool",
+        "GetCalculationCardsTool",
+        "GetCostCenterMappingTool",
+        "GetElementEntriesTool",
+        "GetPayrollCostingErrorsTool",
+        "GetPayrollCostingResultsTool",
+        "GetPayrollFlowChecklistTool",
+        "GetPayrollRelationshipTool",
+        "GetPayrollRelationshipsTool",
+        "GetPayslipSummaryTool",
+        "GetTimeCardsTool",
+        "GetWorkerDetailsTool",
+        "LoadHDLFileTool",
+        "MonitorHDLDataSetTool",
+        "MonitorPayrollFlowTool",
+        "RunHCMExtractTool",
+        "RunPayrollControlExtractTool",
+        "SearchCostingRunbookTool",
+        "SearchPayrollErrorCatalogTool",
+        "SearchPayrollKnowledgeBaseTool",
+        "SearchPayrollPolicyTool",
+        "SearchPayrollRunbookTool",
+        "SearchPayrollTaxPolicyTool",
+        "SearchRetroPayPolicyTool",
+        "SendPayrollNotificationTool",
+        "ValidateElementEligibilityTool",
+        "ValidateHDLFileTool"
+      ]
+    },
+    {
+      "name": "AIOIC Benefits Recipe Agent",
+      "domain": "Benefits",
+      "responsibilities": [
+        "open enrollment readiness",
+        "carrier reconciliation",
+        "life event audit",
+        "deduction sync",
+        "employee copilot"
+      ],
+      "tools": [
+        "CompareCarrierEnrollmentTool",
+        "CompareDeductionSetupTool",
+        "CreateBenefitsExceptionTaskTool",
+        "CreateExceptionTaskTool",
+        "CreateHRHelpDeskCaseTool",
+        "CreateHumanReviewTaskTool",
+        "GetBenefitPlansTool",
+        "GetBenefitProgramsTool",
+        "GetBenefitsEnrollmentsTool",
+        "GetElementEntriesTool",
+        "GetEligibilityProfilesTool",
+        "GetLifeEventsTool",
+        "MaskSensitiveDataTool",
+        "ReadCarrierFileTool",
+        "SearchBenefitsComplianceTool",
+        "SearchBenefitsKnowledgeBaseTool",
+        "SearchBenefitsPlanDocumentsTool",
+        "SearchPayrollBenefitsPolicyTool",
+        "ValidateLifeEventDocumentsTool"
+      ]
+    },
+    {
+      "name": "AIOIC Governance Agent",
+      "domain": "Cross-HCM",
+      "responsibilities": [
+        "human approval enforcement",
+        "policy compliance",
+        "PII masking",
+        "audit evidence",
+        "agent evaluation"
+      ],
+      "tools": [
+        "ApprovalPolicyTool",
+        "AuditLogTool",
+        "OpenAIEvaluatorTool",
+        "RAGCitationCheckTool"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "AIOICEngine Fusion Applications Expansion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8105"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "body": {}
+      }
+    },
+    {
+      "name": "GET /fusion/apps",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/fusion/apps",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "fusion",
+            "apps"
+          ]
+        },
+        "body": {}
+      }
+    },
+    {
+      "name": "GET /fusion/modules",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/fusion/modules",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "fusion",
+            "modules"
+          ]
+        },
+        "body": {}
+      }
+    },
+    {
+      "name": "GET /fusion/modules/ERP",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/fusion/modules/ERP",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "fusion",
+            "modules",
+            "ERP"
+          ]
+        },
+        "body": {}
+      }
+    },
+    {
+      "name": "POST /agent/fusion/ERP/accounting/run",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/fusion/ERP/accounting/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "fusion",
+            "ERP",
+            "accounting",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /fusion/regression/run-all",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/fusion/regression/run-all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "fusion",
+            "regression",
+            "run-all"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}

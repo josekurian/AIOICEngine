@@ -1,0 +1,15 @@
+{
+  "requestId": "PAY-ACC-002",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_RECONCILIATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Reconcile current payroll run against prior payroll and control totals.",
+  "payload": {
+    "currentFlowInstance": "US_BIWEEKLY_CALC_20260615",
+    "priorFlowInstance": "US_BIWEEKLY_CALC_20260531",
+    "varianceThresholdPercent": 5,
+    "varianceThresholdAmount": 1000
+  }
+}

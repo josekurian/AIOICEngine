@@ -1,0 +1,21 @@
+{
+  "module": "Observability and Root Cause",
+  "application": "Common",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "Common_OBSERVABILITY_AND_ROOT_CAUSE_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/common/observability_and_root_cause/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0012",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "EVENT_PROCESSING",
+  "capabilityName": "Event Processing",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Event Processing in ANALYZE_ONLY mode for sample AIOICEngine testing. Process Fusion/OIC events and trigger AI workflows.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MonitoringAgent",
+    "expectedTools": [
+      "ReceiveEventTool",
+      "ClassifyEventTool"
+    ]
+  }
+}

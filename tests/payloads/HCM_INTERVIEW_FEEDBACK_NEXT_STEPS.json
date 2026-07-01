@@ -1,0 +1,27 @@
+{
+  "requestId": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS-REQ-1001",
+  "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-HCM-002",
+    "domain": "HCM",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Candidate",
+      "Interview",
+      "Job Requisition",
+      "Offer"
+    ],
+    "requestedOutcome": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Recruiting operations and hiring managers",
+      "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE"
+    }
+  }
+}

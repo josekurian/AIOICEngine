@@ -1,0 +1,21 @@
+{
+  "requestId": "AIOIC-REQ-0006",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "PAYROLL_RECONCILIATION",
+  "capabilityName": "Payroll Reconciliation",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Payroll",
+  "userprompt": "Execute Payroll Reconciliation in ANALYZE_ONLY mode for sample AIOICEngine testing. Compare payroll results against source inputs, prior periods, and ERP postings.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ReconciliationAgent",
+    "expectedTools": [
+      "RunHCMExtractTool",
+      "GetERPPostingTool",
+      "CreateVarianceReportTool"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "InvoicePostingReadinessAgent",
+  "capabilityCode": "INVOICE_POSTING_READINESS",
+  "name": "Invoice Posting Readiness",
+  "endpoint": "/agent/aioic/invoice_posting_readiness/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "AP invoice accounting and posting readiness validation",
+  "description": "Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "INVOICE_POSTING_READINESS-REQ-1001",
+    "capabilityCode": "INVOICE_POSTING_READINESS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Invoice Posting Readiness completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "InvoicePostingReadinessAgent"
+  }
+}

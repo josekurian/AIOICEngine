@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-PAYROLL_RECONCILIATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "PAYROLL",
+  "useCaseCode": "PAYROLL_RECONCILIATION",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Payroll-to-GL Reconciliation for Payroll. Reconcile payroll results, costing, payments, and GL posting extracts.",
+  "payload": {
+    "moduleName": "Payroll",
+    "sampleObject": "Payroll Flows",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Reconcile payroll results, costing, payments, and GL posting extracts. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "PAYROLL PAYROLL_RECONCILIATION Payroll-to-GL Reconciliation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

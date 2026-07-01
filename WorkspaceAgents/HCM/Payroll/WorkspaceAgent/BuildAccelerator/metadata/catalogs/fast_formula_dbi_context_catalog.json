@@ -1,0 +1,26 @@
+{
+  "dbiCatalogVersion": "01.00.0000",
+  "dbis": [
+    {
+      "name": "PER_PER_PERSON_NUMBER",
+      "dataType": "TEXT",
+      "contexts": [
+        "PERSON_ID",
+        "EFFECTIVE_DATE"
+      ]
+    },
+    {
+      "name": "PER_ASG_ASSIGNMENT_NUMBER",
+      "dataType": "TEXT",
+      "contexts": [
+        "HR_ASSIGNMENT_ID",
+        "EFFECTIVE_DATE"
+      ]
+    }
+  ],
+  "contexts": [
+    "EFFECTIVE_DATE",
+    "HR_ASSIGNMENT_ID",
+    "PERSON_ID"
+  ]
+}

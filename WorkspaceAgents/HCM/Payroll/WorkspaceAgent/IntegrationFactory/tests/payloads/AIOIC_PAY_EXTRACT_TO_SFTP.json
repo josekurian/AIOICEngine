@@ -1,0 +1,18 @@
+{
+  "requestId": "TEST-AIOIC_PAY_EXTRACT_TO_SFTP",
+  "conversationId": "HCM-INTEGRATION-FACTORY-TEST",
+  "action": "DESIGN_OR_RUN_INTEGRATION",
+  "integrationCode": "AIOIC_PAY_EXTRACT_TO_SFTP",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "integrationCode": "AIOIC_PAY_EXTRACT_TO_SFTP",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Validate payroll extract, PGP encrypt, deliver to SFTP, receive ack and reconcile.",
+    "risk": "HIGH",
+    "aiAgent": "Reconciliation Agent"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent_name": "HCM_PAYROLL_FOR_CANADA_CHINA_FRANCE_GCC_INDIA_IRELAND_MEXICO_UK_US_AGENT",
+  "application": "HCM",
+  "group": "Oracle Payroll",
+  "module": "Payroll for Canada China France GCC India Ireland Mexico UK US",
+  "endpoint": "/agent/fusion/hcm/payroll_for_canada_china_france_gcc_india_ireland_mexico_uk_us/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

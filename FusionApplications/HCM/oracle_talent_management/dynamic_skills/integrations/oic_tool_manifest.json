@@ -1,0 +1,21 @@
+{
+  "module": "Dynamic Skills",
+  "application": "HCM",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "HCM_DYNAMIC_SKILLS_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/hcm/dynamic_skills/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

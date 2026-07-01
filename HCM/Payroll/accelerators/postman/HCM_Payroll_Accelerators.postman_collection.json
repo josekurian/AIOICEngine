@@ -1,0 +1,309 @@
+{
+  "info": {
+    "name": "AIOICEngine HCM Payroll Accelerators",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "pre_run_validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-001\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_PRE_RUN_VALIDATION_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Run payroll pre-run validation and summarize blockers.\",\n  \"payload\": {\n    \"checkTaxCards\": true,\n    \"checkTimeCards\": true,\n    \"checkAbsences\": true,\n    \"checkElementEntries\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "payroll_reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-002\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_RECONCILIATION_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Reconcile current payroll run against prior payroll and control totals.\",\n  \"payload\": {\n    \"currentFlowInstance\": \"US_BIWEEKLY_CALC_20260615\",\n    \"priorFlowInstance\": \"US_BIWEEKLY_CALC_20260531\",\n    \"varianceThresholdPercent\": 5,\n    \"varianceThresholdAmount\": 1000\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hdl_load_error_triage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-003\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Validate payroll element HDL file and classify likely load errors.\",\n  \"payload\": {\n    \"fileName\": \"PayrollElementEntries_20260615.zip\",\n    \"loadType\": \"ElementEntry\",\n    \"validateOnly\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "rag_policy_search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-004\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_KNOWLEDGEBASE_RAG_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Search payroll policy knowledge base for late correction cutoff rules.\",\n  \"payload\": {\n    \"SemanticSearchQuery\": \"Can a late payroll correction be included after cutoff if payroll calculation already started?\",\n    \"TextSearchQuery\": \"late payroll correction cutoff\",\n    \"maxResults\": 5,\n    \"augmentResponseWithSurroundingTextChunksCount\": 2\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hire_to_payroll",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-005\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"HIRE_TO_PAYROLL_ACCELERATOR\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Validate payroll readiness for new hires from HCM Atom feed events.\",\n  \"payload\": {\n    \"eventType\": \"NewHire\",\n    \"effectiveDateFrom\": \"2026-06-01\",\n    \"effectiveDateTo\": \"2026-06-15\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fault_remediation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-006\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_FAULT_REMEDIATION_ACCELERATOR\",\n  \"mode\": \"SUGGEST_ACTION\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Analyze a failed payroll integration and recommend remediation.\",\n  \"payload\": {\n    \"integrationId\": \"HCM_PAY_HDL_LOAD|01.00.0000\",\n    \"instanceId\": \"1234567890\",\n    \"errorCode\": \"CONNECTION_TIMEOUT\",\n    \"allowAutoRetry\": false\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "executive_summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{oic_access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{payroll_agent_runtime_url}}",
+          "host": [
+            "{{payroll_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"PAY-ACC-007\",\n  \"conversationId\": \"PAYROLL-ACC-DEMO\",\n  \"acceleratorCode\": \"PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payPeriod\": \"2026-06-01 to 2026-06-15\",\n  \"userprompt\": \"Generate executive summary for payroll status, exceptions, reconciliation and compliance risks.\",\n  \"payload\": {\n    \"includeExceptions\": true,\n    \"maskEmployeeDetails\": true\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has status', function () { pm.expect(pm.response.json()).to.have.property('status'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

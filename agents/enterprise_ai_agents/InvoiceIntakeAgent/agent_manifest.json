@@ -1,0 +1,35 @@
+{
+  "agentName": "InvoiceIntakeAgent",
+  "capabilityCode": "INVOICE_INTAKE_AUTOMATION",
+  "name": "Invoice Intake Automation",
+  "endpoint": "/agent/aioic/invoice_intake/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "AP invoice intake, document capture, and channel normalization",
+  "description": "Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "INVOICE_INTAKE_AUTOMATION-REQ-1001",
+    "capabilityCode": "INVOICE_INTAKE_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Invoice Intake Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "InvoiceIntakeAgent"
+  }
+}

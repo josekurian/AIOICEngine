@@ -1,0 +1,25 @@
+{
+  "moduleCode": "BENEFITS",
+  "agents": [
+    {
+      "name": "Benefits Eligibility Agent",
+      "toolScope": "BENEFITS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Open Enrollment Agent",
+      "toolScope": "BENEFITS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Carrier Reconciliation Agent",
+      "toolScope": "BENEFITS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Life Event Agent",
+      "toolScope": "BENEFITS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "phase": "Phase 2 - Foundation Runtime",
+  "runtimeName": "AIOICEngine CX Automation Wrapper",
+  "entryPoint": "/agent/aioic/run",
+  "defaultMode": "ANALYZE_ONLY",
+  "allowedModes": [
+    "ANALYZE_ONLY",
+    "SUGGEST_ACTION",
+    "CREATE_DRAFT",
+    "SUBMIT_WITH_APPROVAL",
+    "AUTO_EXECUTE_LOW_RISK"
+  ],
+  "requiredRequestFields": [
+    "requestId",
+    "conversationId",
+    "capabilityCode",
+    "mode",
+    "userprompt"
+  ],
+  "cxPayloadFields": {
+    "scope": "cx_phase2_runtime",
+    "workflowId": "CX-WF-###",
+    "agentId": "CX-AGT-###",
+    "businessObject": "Lead | Account | Opportunity | Quote | SalesOrder | ServiceRequest | Entitlement | FieldActivity | Subscription | CommerceCart",
+    "sourceObjectId": "Business record identifier supplied by the caller",
+    "customerId": "Optional customer/account identifier",
+    "requestedAction": "Action requested by the user or upstream workflow"
+  },
+  "responseContract": {
+    "requestId": "Echoes request id",
+    "conversationId": "Echoes conversation id",
+    "capabilityCode": "Echoes capability code",
+    "status": "MOCK_COMPLETED | MOCK_APPROVAL_REQUIRED | MOCK_BLOCKED",
+    "summary": "Human-readable result",
+    "recommendedNextAction": "Next action selected by policy",
+    "approvalRequired": "Boolean governance result",
+    "approvalId": "Present when approvalRequired is true",
+    "route": "Selected supervisor, agent, workflow, and OIC integrations",
+    "policyDecision": "Governance decision and reasons",
+    "evidence": "Catalog, policy, and routing evidence",
+    "agentActions": "Actions performed by the wrapper"
+  },
+  "phase2Artifacts": [
+    "config/cx_governance_policies.json",
+    "approvals/cx_approval_contract.json",
+    "observability/cx_observability_event_schema.json",
+    "observability/events/cx_runtime_events.jsonl",
+    "approvals/queue/cx_approval_requests.jsonl"
+  ]
+}

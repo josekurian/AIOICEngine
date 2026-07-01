@@ -1,0 +1,238 @@
+{
+  "version": "1.0",
+  "phase": "Phase 4 - Service and Field Build Wave 2",
+  "package": "AIOIC_CX_WAVE2_SERVICE_FIELD",
+  "defaultMode": "ANALYZE_ONLY",
+  "status": "DRY_RUN_CONTRACT_READY",
+  "integrations": [
+    {
+      "id": "CX-OIC-007",
+      "name": "Service Request Intake and Classification",
+      "integrationCode": "AIOIC_CX_007_SERVICE_REQUEST_INTAKE_AND_CLASSIFICATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_007_SERVICE_REQUEST_INTAKE_AND_CLASSIFICATION/1.0/run",
+      "sourceSystems": ["Digital Customer Service", "Email", "Portal", "Manual Intake"],
+      "targetSystems": ["Oracle Fusion Service"],
+      "canonicalObject": "ServiceRequest",
+      "operation": "createClassifiedServiceRequest",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["channel", "customerId", "subject", "description", "severity"],
+      "businessIdentifiers": ["requestId", "serviceRequestNumber", "customerId", "assetId", "correlationId"],
+      "mapping": {
+        "channel": "ServiceRequest.Channel",
+        "customerId": "ServiceRequest.Customer.Id",
+        "contactEmail": "ServiceRequest.Contact.Email",
+        "subject": "ServiceRequest.Subject",
+        "description": "ServiceRequest.Description",
+        "severity": "ServiceRequest.Severity",
+        "assetId": "ServiceRequest.Asset.Id",
+        "classification": "ServiceRequest.Classification"
+      },
+      "validations": [
+        "Require customer, subject, description, and severity before service request creation.",
+        "Classify issue type and route queue from subject, description, product, and asset context.",
+        "Detect duplicate open service requests before creating a new case.",
+        "Return a service request draft in dry-run mode."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "ServiceRequest",
+        "recommendedAction": "Prepare classified service request draft and routing evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-008",
+      "name": "Knowledge Recommendation and Response Drafting",
+      "integrationCode": "AIOIC_CX_008_KNOWLEDGE_RECOMMENDATION_AND_RESPONSE_DRAFTING",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_008_KNOWLEDGE_RECOMMENDATION_AND_RESPONSE_DRAFTING/1.0/run",
+      "sourceSystems": ["Oracle Fusion Service", "Knowledge Management", "AIOICEngine RAG"],
+      "targetSystems": ["Oracle Fusion Service", "Digital Customer Service"],
+      "canonicalObject": "KnowledgeRecommendation",
+      "operation": "recommendKnowledgeAndDraftResponse",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["serviceRequestNumber", "issueSummary", "customerId"],
+      "businessIdentifiers": ["requestId", "serviceRequestNumber", "knowledgeArticleId", "customerId", "correlationId"],
+      "mapping": {
+        "serviceRequestNumber": "KnowledgeRecommendation.ServiceRequest.Number",
+        "issueSummary": "KnowledgeRecommendation.Query.IssueSummary",
+        "productCode": "KnowledgeRecommendation.Query.ProductCode",
+        "assetId": "KnowledgeRecommendation.Query.AssetId",
+        "language": "KnowledgeRecommendation.Query.Language",
+        "draftTone": "KnowledgeRecommendation.Response.Tone"
+      },
+      "validations": [
+        "Require service request number, issue summary, and customer id.",
+        "Return article ids, snippets, confidence, and retrieval evidence.",
+        "Draft response must cite retrieved knowledge and remain in human-review mode.",
+        "Escalate when confidence is below threshold or no article is found."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "KnowledgeRecommendation",
+        "recommendedAction": "Return knowledge recommendations and a human-review response draft."
+      }
+    },
+    {
+      "id": "CX-OIC-009",
+      "name": "Entitlement and Warranty Verification",
+      "integrationCode": "AIOIC_CX_009_ENTITLEMENT_AND_WARRANTY_VERIFICATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_009_ENTITLEMENT_AND_WARRANTY_VERIFICATION/1.0/run",
+      "sourceSystems": ["Oracle Fusion Service", "Subscription Management", "ERP Contracts", "Installed Base"],
+      "targetSystems": ["Oracle Fusion Service"],
+      "canonicalObject": "EntitlementCheck",
+      "operation": "verifyEntitlementAndWarranty",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["customerId", "assetId", "serviceRequestNumber"],
+      "businessIdentifiers": ["requestId", "serviceRequestNumber", "customerId", "assetId", "entitlementId", "correlationId"],
+      "mapping": {
+        "customerId": "EntitlementCheck.Customer.Id",
+        "assetId": "EntitlementCheck.Asset.Id",
+        "serviceRequestNumber": "EntitlementCheck.ServiceRequest.Number",
+        "contractNumber": "EntitlementCheck.Contract.Number",
+        "subscriptionNumber": "EntitlementCheck.Subscription.Number",
+        "requestedServiceDate": "EntitlementCheck.RequestedServiceDate"
+      },
+      "validations": [
+        "Require customer, asset, and service request identifiers.",
+        "Validate warranty, active subscription, contract coverage, and SLA.",
+        "Return billable/non-billable routing recommendation.",
+        "Require approval for entitlement overrides."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "EntitlementCheck",
+        "recommendedAction": "Return coverage decision, SLA evidence, and routing recommendation."
+      }
+    },
+    {
+      "id": "CX-OIC-010",
+      "name": "Field Service Dispatch and Work Order Sync",
+      "integrationCode": "AIOIC_CX_010_FIELD_SERVICE_DISPATCH_AND_WORK_ORDER_SYNC",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_010_FIELD_SERVICE_DISPATCH_AND_WORK_ORDER_SYNC/1.0/run",
+      "sourceSystems": ["Oracle Fusion Service"],
+      "targetSystems": ["Oracle Fusion Field Service"],
+      "canonicalObject": "FieldActivity",
+      "operation": "createOrUpdateFieldActivity",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["serviceRequestNumber", "customerId", "address", "activityType", "requestedDate"],
+      "businessIdentifiers": ["requestId", "serviceRequestNumber", "activityId", "technicianId", "correlationId"],
+      "mapping": {
+        "serviceRequestNumber": "FieldActivity.Source.ServiceRequestNumber",
+        "customerId": "FieldActivity.Customer.Id",
+        "address": "FieldActivity.Location.Address",
+        "activityType": "FieldActivity.Type",
+        "requestedDate": "FieldActivity.RequestedDate",
+        "durationMinutes": "FieldActivity.DurationMinutes",
+        "skillRequirements": "FieldActivity.SkillRequirements"
+      },
+      "validations": [
+        "Require service request, customer, address, activity type, and requested date.",
+        "Validate dispatch eligibility and entitlement status before scheduling.",
+        "Preserve service request context for technician mobile view.",
+        "Return draft field activity and scheduling constraints in dry-run mode."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "FieldActivity",
+        "recommendedAction": "Prepare field activity draft and dispatch context."
+      }
+    },
+    {
+      "id": "CX-OIC-011",
+      "name": "Parts Availability and Reservation",
+      "integrationCode": "AIOIC_CX_011_PARTS_AVAILABILITY_AND_RESERVATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_011_PARTS_AVAILABILITY_AND_RESERVATION/1.0/run",
+      "sourceSystems": ["Oracle Fusion Field Service", "Oracle Fusion Service"],
+      "targetSystems": ["SCM Inventory", "Order Management"],
+      "canonicalObject": "ServicePartsReservation",
+      "operation": "checkAndReserveServiceParts",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["activityId", "itemNumber", "quantity", "organizationCode"],
+      "businessIdentifiers": ["requestId", "activityId", "itemNumber", "reservationId", "correlationId"],
+      "mapping": {
+        "activityId": "ServicePartsReservation.Activity.Id",
+        "itemNumber": "ServicePartsReservation.Item.Number",
+        "quantity": "ServicePartsReservation.Quantity",
+        "organizationCode": "ServicePartsReservation.Inventory.OrganizationCode",
+        "needByDate": "ServicePartsReservation.NeedByDate",
+        "technicianId": "ServicePartsReservation.Technician.Id"
+      },
+      "validations": [
+        "Require field activity, item, quantity, and inventory organization.",
+        "Check available-to-reserve quantity and substitute parts.",
+        "Do not reserve parts in dry-run mode.",
+        "Return reservation readiness and fulfillment exception evidence."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "ServicePartsReservation",
+        "recommendedAction": "Return parts availability and reservation readiness."
+      }
+    },
+    {
+      "id": "CX-OIC-012",
+      "name": "Subscription Activation and Renewal",
+      "integrationCode": "AIOIC_CX_012_SUBSCRIPTION_ACTIVATION_AND_RENEWAL",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_012_SUBSCRIPTION_ACTIVATION_AND_RENEWAL/1.0/run",
+      "sourceSystems": ["Oracle CPQ", "ERP Order Management"],
+      "targetSystems": ["Subscription Management", "Receivables", "Oracle Fusion Service"],
+      "canonicalObject": "SubscriptionLifecycle",
+      "operation": "activateOrRenewSubscription",
+      "riskLevel": "WRITE_RISK",
+      "requiredFields": ["subscriptionNumber", "customerId", "startDate", "termMonths", "billingAccount"],
+      "businessIdentifiers": ["requestId", "subscriptionNumber", "customerId", "orderNumber", "correlationId"],
+      "mapping": {
+        "subscriptionNumber": "SubscriptionLifecycle.Subscription.Number",
+        "customerId": "SubscriptionLifecycle.Customer.Id",
+        "startDate": "SubscriptionLifecycle.Term.StartDate",
+        "termMonths": "SubscriptionLifecycle.Term.Months",
+        "billingAccount": "SubscriptionLifecycle.Billing.Account",
+        "orderNumber": "SubscriptionLifecycle.Source.OrderNumber",
+        "renewalRiskScore": "SubscriptionLifecycle.Renewal.RiskScore"
+      },
+      "validations": [
+        "Require subscription number, customer, start date, term, and billing account.",
+        "Validate billing readiness and entitlement impact.",
+        "Require approval for activation, renewal update, or billing-impacting changes.",
+        "Return subscription lifecycle draft in dry-run mode."
+      ],
+      "dryRunResponse": {
+        "status": "APPROVAL_CONTROLLED_READY_FOR_BUILD",
+        "canonicalObject": "SubscriptionLifecycle",
+        "recommendedAction": "Prepare subscription activation or renewal draft with approval evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-013",
+      "name": "Digital Customer Service Deflection",
+      "integrationCode": "AIOIC_CX_013_DIGITAL_CUSTOMER_SERVICE_DEFLECTION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_013_DIGITAL_CUSTOMER_SERVICE_DEFLECTION/1.0/run",
+      "sourceSystems": ["Customer Portal", "Digital Assistant", "Knowledge Management"],
+      "targetSystems": ["Digital Customer Service", "Oracle Fusion Service"],
+      "canonicalObject": "DigitalServiceDeflection",
+      "operation": "deflectOrEscalateDigitalService",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["channel", "customerId", "question", "language"],
+      "businessIdentifiers": ["requestId", "digitalSessionId", "customerId", "serviceRequestNumber", "correlationId"],
+      "mapping": {
+        "channel": "DigitalServiceDeflection.Channel",
+        "digitalSessionId": "DigitalServiceDeflection.Session.Id",
+        "customerId": "DigitalServiceDeflection.Customer.Id",
+        "question": "DigitalServiceDeflection.Question",
+        "language": "DigitalServiceDeflection.Language",
+        "confidenceThreshold": "DigitalServiceDeflection.Policy.ConfidenceThreshold",
+        "escalationReason": "DigitalServiceDeflection.Escalation.Reason"
+      },
+      "validations": [
+        "Require channel, customer, question, and language.",
+        "Deflect only when confidence and policy threshold are met.",
+        "Create service request draft when escalation is required.",
+        "Return customer-safe answer draft with citations."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "DigitalServiceDeflection",
+        "recommendedAction": "Return deflection recommendation or escalation-ready service request draft."
+      }
+    }
+  ]
+}

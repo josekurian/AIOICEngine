@@ -1,0 +1,53 @@
+[
+  {
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "projectName": "AIOIC HCM Payroll Outbound Integrations",
+    "module": "Payroll",
+    "purpose": "Outbound payroll integrations using HCM Extracts, BIP reports, Fast Formulas, UCM/WebCenter, SFTP, REST and reconciliation.",
+    "packages": [
+      "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+      "AIOIC_PAYROLL_BIP_OUTBOUND_PKG",
+      "AIOIC_PAYROLL_FF_DEPLOYMENT_PKG"
+    ]
+  },
+  {
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "projectName": "AIOIC HCM Payroll Inbound Integrations",
+    "module": "Payroll",
+    "purpose": "Inbound payroll adjustments, Fast Formula/HDL deployment, target acknowledgement handling, and error remediation.",
+    "packages": [
+      "AIOIC_PAYROLL_INBOUND_HDL_PKG",
+      "AIOIC_PAYROLL_ACK_RETRY_PKG"
+    ]
+  },
+  {
+    "projectCode": "AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT",
+    "projectName": "AIOIC HCM Benefits Outbound Integrations",
+    "module": "Benefits",
+    "purpose": "Benefits carrier outbound extracts, BIP audit reports, secure file delivery and carrier reconciliation.",
+    "packages": [
+      "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+      "AIOIC_BENEFITS_RECON_PKG"
+    ]
+  },
+  {
+    "projectCode": "AIOIC_HCM_BENEFITS_INBOUND_PROJECT",
+    "projectName": "AIOIC HCM Benefits Inbound Integrations",
+    "module": "Benefits",
+    "purpose": "Benefits carrier acknowledgement/error processing and enrollment correction workflows.",
+    "packages": [
+      "AIOIC_BENEFITS_INBOUND_ACK_PKG",
+      "AIOIC_BENEFITS_CORRECTION_PKG"
+    ]
+  },
+  {
+    "projectCode": "AIOIC_HCM_AI_AUTOMATION_PROJECT",
+    "projectName": "AIOIC HCM AI Automation and Workspace Agents",
+    "module": "Shared",
+    "purpose": "AI agents, RAG retrieval, governance, observability, testing, remediation and release tools.",
+    "packages": [
+      "AIOIC_HCM_AI_AGENT_TOOLS_PKG",
+      "AIOIC_HCM_OBSERVABILITY_PKG"
+    ]
+  }
+]

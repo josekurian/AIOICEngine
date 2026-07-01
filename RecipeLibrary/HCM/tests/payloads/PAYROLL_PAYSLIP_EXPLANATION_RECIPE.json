@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-PAYROLL_PAYSLIP_EXPLANATION_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_PAYSLIP_EXPLANATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "100245",
+  "userprompt": "Explain payslip changes to HR service desk with masked sensitive information",
+  "payload": {
+    "personNumber": "100245",
+    "currentPayPeriod": "2026-06-01 to 2026-06-15",
+    "compareToPayPeriod": "2026-05-16 to 2026-05-31"
+  }
+}

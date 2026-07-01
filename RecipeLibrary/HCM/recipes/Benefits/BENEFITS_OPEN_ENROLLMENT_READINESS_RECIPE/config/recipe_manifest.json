@@ -1,0 +1,51 @@
+{
+  "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+  "packageName": "AIOIC_HCM_BENEFITS_OE_READINESS",
+  "version": "01.00.0000",
+  "module": "HCM Benefits",
+  "domain": "Benefits",
+  "description": "Validate open enrollment setup, eligibility profiles, rates, plans, programs, and communications",
+  "riskLevel": "MEDIUM",
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApproval": false,
+  "entryEndpoint": "/agent/hcm/benefits/run",
+  "oicTools": [
+    "GetBenefitProgramsTool",
+    "GetBenefitPlansTool",
+    "GetEligibilityProfilesTool",
+    "SearchBenefitsKnowledgeBaseTool",
+    "CreateBenefitsExceptionTaskTool"
+  ],
+  "requiredPayloadFields": [
+    "programName",
+    "openEnrollmentPeriod"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "file_search",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Benefits/AIOIC_HCM_BENEFITS_OE_READINESS.par",
+    "promptTemplateId": "BENEFITS_OPEN_ENROLLMENT_READINESS|01.00.0000",
+    "openApiOperationId": "runBenefitsRecipe"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "requestId": "TRAVEL_EXPENSE_POLICY_VALIDATION-REQ-1001",
+  "capabilityCode": "TRAVEL_EXPENSE_POLICY_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate travel and expense reports against policy, per diem, receipt, and approval rules.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaName": "MarketplaceAgentEvent",
+  "version": "1.0",
+  "description": "Standard observability event emitted by Marketplace AI Agents for governance, troubleshooting, and KPI tracking.",
+  "requiredFields": [
+    "eventId",
+    "eventType",
+    "timestamp",
+    "correlationId",
+    "marketplaceListingId",
+    "capabilityCode",
+    "agentName",
+    "domain",
+    "mode",
+    "riskLevel",
+    "status",
+    "policyDecision"
+  ],
+  "properties": {
+    "eventId": "Unique event id.",
+    "eventType": "MARKETPLACE_AGENT_REQUEST_RECEIVED, MARKETPLACE_AGENT_DRAFT_CREATED, MARKETPLACE_AGENT_APPROVAL_REQUIRED, MARKETPLACE_AGENT_EXECUTED, MARKETPLACE_AGENT_BLOCKED, or MARKETPLACE_AGENT_FAILED.",
+    "timestamp": "UTC ISO-8601 timestamp.",
+    "correlationId": "End-to-end trace id shared across OIC, Fusion, approval, and agent events.",
+    "marketplaceListingId": "Marketplace listing id from config/marketplace_ai_agent_gap_analysis.json.",
+    "capabilityCode": "Agent capability code.",
+    "agentName": "Agent manifest name.",
+    "domain": "HCM, SCM, ERP, or CX.",
+    "mode": "ANALYZE_ONLY, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, or APPROVED_EXECUTE.",
+    "riskLevel": "READ_ONLY, DRAFT, WRITE_RISK, or CRITICAL.",
+    "status": "Runtime status for the agent action.",
+    "policyDecision": "ALLOW, ALLOW_DRAFT_ONLY, APPROVAL_REQUIRED, BLOCK.",
+    "approvalId": "Human approval id when required.",
+    "fusionObjectIds": "List of Fusion object identifiers used for grounding.",
+    "oicIntegrationPattern": "Integration pattern used by the Marketplace agent.",
+    "kpiMeasurements": "Optional KPI values emitted by the agent.",
+    "fault": "Optional fault details with code, step, retryable flag, and failed payload reference."
+  },
+  "sampleEvent": {
+    "eventId": "MP-EVT-1001",
+    "eventType": "MARKETPLACE_AGENT_DRAFT_CREATED",
+    "timestamp": "2026-06-29T19:00:00Z",
+    "correlationId": "MP-CORR-1001",
+    "marketplaceListingId": "MP-HCM-001",
+    "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+    "agentName": "PerformanceReviewNarrativeAgent",
+    "domain": "HCM",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "status": "DRAFT_READY",
+    "policyDecision": "ALLOW_DRAFT_ONLY",
+    "approvalId": null,
+    "fusionObjectIds": [
+      "PerformanceDocument:3001001001",
+      "Worker:1001"
+    ],
+    "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT",
+    "kpiMeasurements": {
+      "draftSeconds": 14,
+      "groundingRecordCount": 8
+    }
+  }
+}

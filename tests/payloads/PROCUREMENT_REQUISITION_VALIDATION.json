@@ -1,0 +1,11 @@
+{
+  "requestId": "PROCUREMENT_REQUISITION_VALIDATION-REQ-1001",
+  "capabilityCode": "PROCUREMENT_REQUISITION_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate requisitions for supplier, category, budget, contract, and approval readiness.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

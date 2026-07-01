@@ -1,0 +1,61 @@
+{
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+  "purpose": "Create a changes-only extract for active payroll employees and payroll-relevant assignment attributes.",
+  "rootDataGroup": "Person",
+  "dataGroups": [
+    {
+      "name": "Person",
+      "userEntity": "PER_EXT_PAY_EMPLOYEES_UE",
+      "records": [
+        "PersonRecord"
+      ],
+      "attributes": [
+        "PersonNumber",
+        "PersonName",
+        "EffectiveDate"
+      ]
+    },
+    {
+      "name": "Assignment",
+      "userEntity": "PER_EXT_PAY_ASSIGNMENTS_UE",
+      "parent": "Person",
+      "records": [
+        "AssignmentRecord"
+      ],
+      "attributes": [
+        "AssignmentNumber",
+        "Job",
+        "Department",
+        "PayrollName",
+        "LDG"
+      ]
+    }
+  ],
+  "parameters": [
+    "Effective Date",
+    "Payroll Name",
+    "Legislative Data Group"
+  ],
+  "filters": [
+    "Active employees only",
+    "Payroll assigned"
+  ],
+  "deliveryOptions": [
+    {
+      "type": "UCM",
+      "format": "XML"
+    },
+    {
+      "type": "SFTP",
+      "format": "CSV",
+      "encrypted": true
+    }
+  ],
+  "testPlan": [
+    "Preview extract",
+    "Submit test run",
+    "Validate row counts",
+    "Validate encrypted delivery",
+    "Review diagnostics"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "knowledgeBases": [
+    "HCM_EXTRACTS_ORACLE_DOCS_KB",
+    "FAST_FORMULA_ORACLE_DOCS_KB",
+    "PAYROLL_FAST_FORMULA_COOKBOOK_KB",
+    "HCM_EXTRACT_RUNBOOKS_KB",
+    "HCM_FORMULA_ERROR_CATALOG_KB",
+    "AIOICENGINE_INCIDENT_HISTORY_KB"
+  ],
+  "queries": [
+    {
+      "code": "RAG_EXTRACT_COMPONENTS",
+      "SemanticSearchQuery": "How should I design HCM Extract data groups, extract records, attributes, parameters, delivery options, validation, submission, diagnostics, and run details?",
+      "TextSearchQuery": "HCM Extract data groups records attributes delivery options validate submit review run details diagnostics",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "RAG_ENHANCED_EXTRACT_PERFORMANCE",
+      "SemanticSearchQuery": "Best practices for high-volume HCM Extract performance, chunking, filtering, and delivery.",
+      "TextSearchQuery": "HCM Extract performance data chunking large XML delivery BI Publisher",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "RAG_FAST_FORMULA_BASICS",
+      "SemanticSearchQuery": "Fast Formula syntax, inputs, defaults, DBIs, contexts, formula types, payroll calculation, validation, and extract criteria.",
+      "TextSearchQuery": "Fast Formula DEFAULT INPUTS RETURN DBI CHANGE_CONTEXTS formula type payroll extract validation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "RAG_FORMULA_EXECUTION_ERRORS",
+      "SemanticSearchQuery": "Diagnose uninitialized variable divide by zero no data found too many rows null data invalid number too many iterations recursive formula call input output type mismatch.",
+      "TextSearchQuery": "Formula Execution Errors Uninitialized Variable Divide by Zero No Data Found Too Many Rows NULL Invalid Number Recursive Formula Call",
+      "maxResults": 10,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "RAG_EXTRACT_CRITERIA_FORMULA",
+      "SemanticSearchQuery": "How to write a Fast Formula extract criteria rule to filter active employees by legislation department or assignment status.",
+      "TextSearchQuery": "Extract Rule criteria formula active employees assignment status worker type organization id",
+      "maxResults": 5,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-RPT_ANALYTICS_RECON-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "REPORTING_ANALYTICS",
+  "useCaseCode": "RPT_ANALYTICS_RECON",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Analytics Reconciliation for Reporting and Analytics. Compare report outputs against source REST/API extracts and flag data mismatches.",
+  "payload": {
+    "moduleName": "Reporting and Analytics",
+    "sampleObject": "OTBI Analyses",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Compare report outputs against source REST/API extracts and flag data mismatches. for Reporting and Analytics using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "REPORTING_ANALYTICS RPT_ANALYTICS_RECON Analytics Reconciliation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

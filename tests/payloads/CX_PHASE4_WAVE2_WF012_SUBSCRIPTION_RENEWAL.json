@@ -1,0 +1,29 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-012",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Subscription Renewal",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle CPQ",
+  "targetSystem": "Subscription Management",
+  "businessObject": "Subscription",
+  "userprompt": "Dry-run subscription activation and entitlement update with approval.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-012",
+    "sourceObjectId": "SUB-WAVE2-012",
+    "customerId": "ACCT-WAVE2-012",
+    "requestedAction": "subscription activation",
+    "correlationId": "CX-CORR-PHASE4-WF012",
+    "integrationPayload": {
+      "subscriptionNumber": "SUB-WAVE2-012",
+      "customerId": "ACCT-WAVE2-012",
+      "startDate": "2026-07-01",
+      "termMonths": 36,
+      "billingAccount": "BILL-WAVE2-012",
+      "assetId": "ASSET-WAVE2-012",
+      "serviceRequestNumber": "SR-WAVE2-012"
+    }
+  }
+}

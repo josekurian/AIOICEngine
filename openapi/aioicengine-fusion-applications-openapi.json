@@ -1,0 +1,115 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AIOICEngine Fusion Applications Expansion API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8105"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/fusion/apps": {
+      "get": {
+        "summary": "List Fusion applications",
+        "responses": {
+          "200": {
+            "description": "Applications"
+          }
+        }
+      }
+    },
+    "/fusion/modules": {
+      "get": {
+        "summary": "List Fusion modules",
+        "responses": {
+          "200": {
+            "description": "Modules"
+          }
+        }
+      }
+    },
+    "/fusion/modules/{application}": {
+      "get": {
+        "summary": "List modules for an application",
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Modules"
+          }
+        }
+      }
+    },
+    "/agent/fusion/{application}/{module}/run": {
+      "post": {
+        "summary": "Run Fusion module agent",
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "module",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "action": "VALIDATE_AND_SUMMARIZE",
+                "payload": {
+                  "businessUnit": "Vision Operations"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agent response"
+          }
+        }
+      }
+    },
+    "/fusion/regression/run-all": {
+      "post": {
+        "summary": "Run all Fusion application module smoke tests",
+        "responses": {
+          "200": {
+            "description": "Regression result"
+          }
+        }
+      }
+    }
+  }
+}

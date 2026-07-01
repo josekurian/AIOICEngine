@@ -1,0 +1,33 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-005",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 Quote to Order",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle CPQ",
+  "targetSystem": "ERP Order Management",
+  "businessObject": "Quote",
+  "userprompt": "Dry-run quote to ERP order creation with approval evidence.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-005",
+    "sourceObjectId": "QUOTE-WAVE1-005",
+    "customerId": "ACCT-WAVE1-005",
+    "requestedAction": "order creation from approved quote",
+    "correlationId": "CX-CORR-PHASE3-WF005",
+    "integrationPayload": {
+      "quoteId": "QUOTE-WAVE1-005",
+      "accountNumber": "ACCT-WAVE1-005",
+      "billToSite": "BILL-TO-001",
+      "shipToSite": "SHIP-TO-001",
+      "lineItems": [
+        {
+          "itemNumber": "POWER-SERVICE-001",
+          "quantity": 1,
+          "unitPrice": 1000
+        }
+      ]
+    }
+  }
+}

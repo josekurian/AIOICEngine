@@ -1,0 +1,35 @@
+[
+  {
+    "integrationCode": "AIOIC_PAY_FF_HDL_DEPLOY",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_FF_DEPLOYMENT_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Package Fast Formula as HDL, upload to UCM, run Import and Load, monitor and summarize errors.",
+    "risk": "HIGH",
+    "aiAgent": "Fast Formula Author Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_INBOUND_HDL_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Accept approved payroll adjustment payloads, generate HDL ElementEntry.dat, load and reconcile.",
+    "risk": "CRITICAL",
+    "aiAgent": "Validation and Approval Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_INBOUND_ACK_RETRY",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_ACK_RETRY_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Receive target acknowledgements, classify rejects, create retry payloads and route approvals.",
+    "risk": "HIGH",
+    "aiAgent": "Exception Agent"
+  }
+]

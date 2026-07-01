@@ -1,0 +1,3281 @@
+{
+  "version": "1.0",
+  "sourceVideo": "https://www.youtube.com/watch?v=cV_A2T6NJPU",
+  "sourcePattern": "AI-powered invoice validation and processing using Oracle Integration Cloud, Oracle AI Database/RAG context, validation, exception triage, approval routing, and governed execution.",
+  "totalAgents": 68,
+  "agents": [
+    {
+      "agentName": "InvoiceIntakeAgent",
+      "capabilityCode": "INVOICE_INTAKE_AUTOMATION",
+      "name": "Invoice Intake Automation",
+      "endpoint": "/agent/aioic/invoice_intake/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "AP invoice intake, document capture, and channel normalization",
+      "description": "Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "INVOICE_INTAKE_AUTOMATION-REQ-1001",
+        "capabilityCode": "INVOICE_INTAKE_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Invoice Intake Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "InvoiceIntakeAgent"
+      }
+    },
+    {
+      "agentName": "InvoiceOCRExtractionAgent",
+      "capabilityCode": "INVOICE_OCR_EXTRACTION",
+      "name": "Invoice OCR Extraction",
+      "endpoint": "/agent/aioic/invoice_o_c_r_extraction/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "AI OCR extraction for invoice headers, lines, taxes, and attachments",
+      "description": "Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "INVOICE_OCR_EXTRACTION-REQ-1001",
+        "capabilityCode": "INVOICE_OCR_EXTRACTION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Invoice OCR Extraction completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "InvoiceOCRExtractionAgent"
+      }
+    },
+    {
+      "agentName": "SupplierIdentityValidationAgent",
+      "capabilityCode": "SUPPLIER_IDENTITY_VALIDATION",
+      "name": "Supplier Identity Validation",
+      "endpoint": "/agent/aioic/supplier_identity_validation/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Supplier identity, site, bank, and tax profile validation",
+      "description": "Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "SUPPLIER_IDENTITY_VALIDATION-REQ-1001",
+        "capabilityCode": "SUPPLIER_IDENTITY_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Supplier Identity Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "SupplierIdentityValidationAgent"
+      }
+    },
+    {
+      "agentName": "PurchaseOrderMatchAgent",
+      "capabilityCode": "PURCHASE_ORDER_MATCHING",
+      "name": "Purchase Order Matching",
+      "endpoint": "/agent/aioic/purchase_order_match/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Two-way and three-way purchase order invoice matching",
+      "description": "Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PURCHASE_ORDER_MATCHING-REQ-1001",
+        "capabilityCode": "PURCHASE_ORDER_MATCHING",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Purchase Order Matching completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PurchaseOrderMatchAgent"
+      }
+    },
+    {
+      "agentName": "ReceiptAccrualReconciliationAgent",
+      "capabilityCode": "RECEIPT_ACCRUAL_RECONCILIATION",
+      "name": "Receipt Accrual Reconciliation",
+      "endpoint": "/agent/aioic/receipt_accrual_reconciliation/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Receipt, accrual, and uninvoiced receipt reconciliation",
+      "description": "Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "RECEIPT_ACCRUAL_RECONCILIATION-REQ-1001",
+        "capabilityCode": "RECEIPT_ACCRUAL_RECONCILIATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Receipt Accrual Reconciliation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ReceiptAccrualReconciliationAgent"
+      }
+    },
+    {
+      "agentName": "DuplicateInvoiceDetectionAgent",
+      "capabilityCode": "DUPLICATE_INVOICE_DETECTION",
+      "name": "Duplicate Invoice Detection",
+      "endpoint": "/agent/aioic/duplicate_invoice_detection/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Duplicate invoice and payment risk detection",
+      "description": "Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "DUPLICATE_INVOICE_DETECTION-REQ-1001",
+        "capabilityCode": "DUPLICATE_INVOICE_DETECTION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Duplicate Invoice Detection completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "DuplicateInvoiceDetectionAgent"
+      }
+    },
+    {
+      "agentName": "TaxValidationAgent",
+      "capabilityCode": "TAX_VALIDATION_AUTOMATION",
+      "name": "Tax Validation Automation",
+      "endpoint": "/agent/aioic/tax_validation/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Invoice tax, VAT, GST, withholding, and jurisdiction validation",
+      "description": "Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "TAX_VALIDATION_AUTOMATION-REQ-1001",
+        "capabilityCode": "TAX_VALIDATION_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Tax Validation Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "TaxValidationAgent"
+      }
+    },
+    {
+      "agentName": "PaymentTermsOptimizationAgent",
+      "capabilityCode": "PAYMENT_TERMS_OPTIMIZATION",
+      "name": "Payment Terms Optimization",
+      "endpoint": "/agent/aioic/payment_terms_optimization/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Payment terms, discount, and due-date optimization",
+      "description": "Validate payment terms and identify early-payment discount or working-capital opportunities.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PAYMENT_TERMS_OPTIMIZATION-REQ-1001",
+        "capabilityCode": "PAYMENT_TERMS_OPTIMIZATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate payment terms and identify early-payment discount or working-capital opportunities.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Payment Terms Optimization completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PaymentTermsOptimizationAgent"
+      }
+    },
+    {
+      "agentName": "InvoiceExceptionTriageAgent",
+      "capabilityCode": "INVOICE_EXCEPTION_TRIAGE",
+      "name": "Invoice Exception Triage",
+      "endpoint": "/agent/aioic/invoice_exception_triage/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Invoice exception classification and routing",
+      "description": "Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "INVOICE_EXCEPTION_TRIAGE-REQ-1001",
+        "capabilityCode": "INVOICE_EXCEPTION_TRIAGE",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Invoice Exception Triage completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "InvoiceExceptionTriageAgent"
+      }
+    },
+    {
+      "agentName": "ApprovalRoutingAgent",
+      "capabilityCode": "APPROVAL_ROUTING_AUTOMATION",
+      "name": "Approval Routing Automation",
+      "endpoint": "/agent/aioic/approval_routing/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Approval chain recommendation and policy enforcement",
+      "description": "Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "APPROVAL_ROUTING_AUTOMATION-REQ-1001",
+        "capabilityCode": "APPROVAL_ROUTING_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Approval Routing Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ApprovalRoutingAgent"
+      }
+    },
+    {
+      "agentName": "GLCodingRecommendationAgent",
+      "capabilityCode": "GL_CODING_RECOMMENDATION",
+      "name": "GL Coding Recommendation",
+      "endpoint": "/agent/aioic/g_l_coding_recommendation/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "GL account, cost center, project, and distribution coding recommendation",
+      "description": "Recommend invoice distributions, GL code combinations, project/task coding, and allocation splits.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "GL_CODING_RECOMMENDATION-REQ-1001",
+        "capabilityCode": "GL_CODING_RECOMMENDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Recommend invoice distributions, GL code combinations, project/task coding, and allocation splits.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "GL Coding Recommendation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "GLCodingRecommendationAgent"
+      }
+    },
+    {
+      "agentName": "SpendPolicyComplianceAgent",
+      "capabilityCode": "SPEND_POLICY_COMPLIANCE",
+      "name": "Spend Policy Compliance",
+      "endpoint": "/agent/aioic/spend_policy_compliance/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Spend policy, contract, and approval compliance analysis",
+      "description": "Check invoice and purchase activity against spend policies, contract terms, limits, and approval rules.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "SPEND_POLICY_COMPLIANCE-REQ-1001",
+        "capabilityCode": "SPEND_POLICY_COMPLIANCE",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Check invoice and purchase activity against spend policies, contract terms, limits, and approval rules.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Spend Policy Compliance completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "SpendPolicyComplianceAgent"
+      }
+    },
+    {
+      "agentName": "FraudRiskScoringAgent",
+      "capabilityCode": "FRAUD_RISK_SCORING",
+      "name": "Fraud Risk Scoring",
+      "endpoint": "/agent/aioic/fraud_risk_scoring/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Supplier invoice fraud and anomaly risk scoring",
+      "description": "Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "FRAUD_RISK_SCORING-REQ-1001",
+        "capabilityCode": "FRAUD_RISK_SCORING",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Fraud Risk Scoring completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "FraudRiskScoringAgent"
+      }
+    },
+    {
+      "agentName": "ContractComplianceAgent",
+      "capabilityCode": "CONTRACT_COMPLIANCE_VALIDATION",
+      "name": "Contract Compliance Validation",
+      "endpoint": "/agent/aioic/contract_compliance/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Contract, rate card, and commercial terms validation",
+      "description": "Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CONTRACT_COMPLIANCE_VALIDATION-REQ-1001",
+        "capabilityCode": "CONTRACT_COMPLIANCE_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Contract Compliance Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ContractComplianceAgent"
+      }
+    },
+    {
+      "agentName": "CashForecastImpactAgent",
+      "capabilityCode": "CASH_FORECAST_IMPACT_ANALYSIS",
+      "name": "Cash Forecast Impact Analysis",
+      "endpoint": "/agent/aioic/cash_forecast_impact/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "AP cash forecast and payment timing impact analysis",
+      "description": "Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CASH_FORECAST_IMPACT_ANALYSIS-REQ-1001",
+        "capabilityCode": "CASH_FORECAST_IMPACT_ANALYSIS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Cash Forecast Impact Analysis completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "CashForecastImpactAgent"
+      }
+    },
+    {
+      "agentName": "SupplierStatementReconciliationAgent",
+      "capabilityCode": "SUPPLIER_STATEMENT_RECONCILIATION",
+      "name": "Supplier Statement Reconciliation",
+      "endpoint": "/agent/aioic/supplier_statement_reconciliation/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Supplier statement and AP subledger reconciliation",
+      "description": "Reconcile supplier statements with open invoices, payments, credits, holds, and disputes.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "SUPPLIER_STATEMENT_RECONCILIATION-REQ-1001",
+        "capabilityCode": "SUPPLIER_STATEMENT_RECONCILIATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Reconcile supplier statements with open invoices, payments, credits, holds, and disputes.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Supplier Statement Reconciliation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "SupplierStatementReconciliationAgent"
+      }
+    },
+    {
+      "agentName": "CreditMemoMatchingAgent",
+      "capabilityCode": "CREDIT_MEMO_MATCHING",
+      "name": "Credit Memo Matching",
+      "endpoint": "/agent/aioic/credit_memo_matching/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Credit memo matching and recovery automation",
+      "description": "Match credit memos to invoices, returns, rebates, and supplier disputes.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CREDIT_MEMO_MATCHING-REQ-1001",
+        "capabilityCode": "CREDIT_MEMO_MATCHING",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Match credit memos to invoices, returns, rebates, and supplier disputes.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Credit Memo Matching completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "CreditMemoMatchingAgent"
+      }
+    },
+    {
+      "agentName": "PaymentHoldReviewAgent",
+      "capabilityCode": "PAYMENT_HOLD_REVIEW",
+      "name": "Payment Hold Review",
+      "endpoint": "/agent/aioic/payment_hold_review/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Payment hold analysis and release recommendation",
+      "description": "Review payment holds, required evidence, risk, owner, and approval readiness for release.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PAYMENT_HOLD_REVIEW-REQ-1001",
+        "capabilityCode": "PAYMENT_HOLD_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Review payment holds, required evidence, risk, owner, and approval readiness for release.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Payment Hold Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PaymentHoldReviewAgent"
+      }
+    },
+    {
+      "agentName": "InvoicePostingReadinessAgent",
+      "capabilityCode": "INVOICE_POSTING_READINESS",
+      "name": "Invoice Posting Readiness",
+      "endpoint": "/agent/aioic/invoice_posting_readiness/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "AP invoice accounting and posting readiness validation",
+      "description": "Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "INVOICE_POSTING_READINESS-REQ-1001",
+        "capabilityCode": "INVOICE_POSTING_READINESS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Invoice Posting Readiness completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "InvoicePostingReadinessAgent"
+      }
+    },
+    {
+      "agentName": "APCloseReadinessAgent",
+      "capabilityCode": "AP_CLOSE_READINESS",
+      "name": "AP Close Readiness",
+      "endpoint": "/agent/aioic/a_p_close_readiness/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "AP period close readiness and blocker analysis",
+      "description": "Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "AP_CLOSE_READINESS-REQ-1001",
+        "capabilityCode": "AP_CLOSE_READINESS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "AP Close Readiness completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "APCloseReadinessAgent"
+      }
+    },
+    {
+      "agentName": "VendorOnboardingAgent",
+      "capabilityCode": "VENDOR_ONBOARDING_AUTOMATION",
+      "name": "Vendor Onboarding Automation",
+      "endpoint": "/agent/aioic/vendor_onboarding/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Supplier onboarding, document collection, and validation",
+      "description": "Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "VENDOR_ONBOARDING_AUTOMATION-REQ-1001",
+        "capabilityCode": "VENDOR_ONBOARDING_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Vendor Onboarding Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "VendorOnboardingAgent"
+      }
+    },
+    {
+      "agentName": "SupplierBankChangeAgent",
+      "capabilityCode": "SUPPLIER_BANK_CHANGE_REVIEW",
+      "name": "Supplier Bank Change Review",
+      "endpoint": "/agent/aioic/supplier_bank_change/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Supplier bank change review and approval evidence",
+      "description": "Assess bank account changes, fraud risk, verification evidence, and approval requirements.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "SUPPLIER_BANK_CHANGE_REVIEW-REQ-1001",
+        "capabilityCode": "SUPPLIER_BANK_CHANGE_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Assess bank account changes, fraud risk, verification evidence, and approval requirements.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Supplier Bank Change Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "SupplierBankChangeAgent"
+      }
+    },
+    {
+      "agentName": "ExpenseReceiptAuditAgent",
+      "capabilityCode": "EXPENSE_RECEIPT_AUDIT",
+      "name": "Expense Receipt Audit",
+      "endpoint": "/agent/aioic/expense_receipt_audit/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Expense receipt OCR and policy audit",
+      "description": "Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "EXPENSE_RECEIPT_AUDIT-REQ-1001",
+        "capabilityCode": "EXPENSE_RECEIPT_AUDIT",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Expense Receipt Audit completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ExpenseReceiptAuditAgent"
+      }
+    },
+    {
+      "agentName": "TAndEPolicyAgent",
+      "capabilityCode": "TRAVEL_EXPENSE_POLICY_VALIDATION",
+      "name": "Travel Expense Policy Validation",
+      "endpoint": "/agent/aioic/t_and_e_policy/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Travel and expense policy validation and exception routing",
+      "description": "Validate travel and expense reports against policy, per diem, receipt, and approval rules.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "TRAVEL_EXPENSE_POLICY_VALIDATION-REQ-1001",
+        "capabilityCode": "TRAVEL_EXPENSE_POLICY_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate travel and expense reports against policy, per diem, receipt, and approval rules.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Travel Expense Policy Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "TAndEPolicyAgent"
+      }
+    },
+    {
+      "agentName": "ProcurementRequisitionAgent",
+      "capabilityCode": "PROCUREMENT_REQUISITION_VALIDATION",
+      "name": "Procurement Requisition Validation",
+      "endpoint": "/agent/aioic/procurement_requisition/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Requisition quality, supplier, category, and budget validation",
+      "description": "Validate requisitions for supplier, category, budget, contract, and approval readiness.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PROCUREMENT_REQUISITION_VALIDATION-REQ-1001",
+        "capabilityCode": "PROCUREMENT_REQUISITION_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate requisitions for supplier, category, budget, contract, and approval readiness.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Procurement Requisition Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ProcurementRequisitionAgent"
+      }
+    },
+    {
+      "agentName": "SourcingEventAgent",
+      "capabilityCode": "SOURCING_EVENT_ANALYSIS",
+      "name": "Sourcing Event Analysis",
+      "endpoint": "/agent/aioic/sourcing_event/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Sourcing event intake, scoring, and supplier response analysis",
+      "description": "Analyze sourcing events, supplier responses, commercial differences, and award recommendations.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "SOURCING_EVENT_ANALYSIS-REQ-1001",
+        "capabilityCode": "SOURCING_EVENT_ANALYSIS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Analyze sourcing events, supplier responses, commercial differences, and award recommendations.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Sourcing Event Analysis completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "SourcingEventAgent"
+      }
+    },
+    {
+      "agentName": "ContractClauseReviewAgent",
+      "capabilityCode": "CONTRACT_CLAUSE_REVIEW",
+      "name": "Contract Clause Review",
+      "endpoint": "/agent/aioic/contract_clause_review/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Contract clause extraction, risk review, and obligation mapping",
+      "description": "Extract clauses, detect risks, map obligations, and prepare review summaries.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CONTRACT_CLAUSE_REVIEW-REQ-1001",
+        "capabilityCode": "CONTRACT_CLAUSE_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Extract clauses, detect risks, map obligations, and prepare review summaries.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Contract Clause Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ContractClauseReviewAgent"
+      }
+    },
+    {
+      "agentName": "OrderToCashCollectionsAgent",
+      "capabilityCode": "ORDER_TO_CASH_COLLECTIONS",
+      "name": "Order-to-Cash Collections",
+      "endpoint": "/agent/aioic/order_to_cash_collections/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Receivables collections prioritization and outreach drafting",
+      "description": "Prioritize collections, explain overdue drivers, and draft customer outreach with account context.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "ORDER_TO_CASH_COLLECTIONS-REQ-1001",
+        "capabilityCode": "ORDER_TO_CASH_COLLECTIONS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Prioritize collections, explain overdue drivers, and draft customer outreach with account context.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Order-to-Cash Collections completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "OrderToCashCollectionsAgent"
+      }
+    },
+    {
+      "agentName": "CustomerCreditRiskAgent",
+      "capabilityCode": "CUSTOMER_CREDIT_RISK_REVIEW",
+      "name": "Customer Credit Risk Review",
+      "endpoint": "/agent/aioic/customer_credit_risk/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Customer credit risk, limit, and hold recommendation",
+      "description": "Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CUSTOMER_CREDIT_RISK_REVIEW-REQ-1001",
+        "capabilityCode": "CUSTOMER_CREDIT_RISK_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Customer Credit Risk Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "CustomerCreditRiskAgent"
+      }
+    },
+    {
+      "agentName": "CashApplicationAgent",
+      "capabilityCode": "CASH_APPLICATION_AUTOMATION",
+      "name": "Cash Application Automation",
+      "endpoint": "/agent/aioic/cash_application/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Cash receipt matching and unapplied cash resolution",
+      "description": "Match receipts to invoices, deductions, remittances, and customer accounts.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "CASH_APPLICATION_AUTOMATION-REQ-1001",
+        "capabilityCode": "CASH_APPLICATION_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Match receipts to invoices, deductions, remittances, and customer accounts.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Cash Application Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "CashApplicationAgent"
+      }
+    },
+    {
+      "agentName": "RevenueRecognitionAgent",
+      "capabilityCode": "REVENUE_RECOGNITION_VALIDATION",
+      "name": "Revenue Recognition Validation",
+      "endpoint": "/agent/aioic/revenue_recognition/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Revenue recognition event and exception validation",
+      "description": "Validate revenue events, performance obligations, billing data, and recognition exceptions.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "REVENUE_RECOGNITION_VALIDATION-REQ-1001",
+        "capabilityCode": "REVENUE_RECOGNITION_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate revenue events, performance obligations, billing data, and recognition exceptions.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Revenue Recognition Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "RevenueRecognitionAgent"
+      }
+    },
+    {
+      "agentName": "ProjectCostingAgent",
+      "capabilityCode": "PROJECT_COSTING_VALIDATION",
+      "name": "Project Costing Validation",
+      "endpoint": "/agent/aioic/project_costing/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Project cost collection, validation, and variance analysis",
+      "description": "Validate project costs, commitments, budgets, and transaction controls.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PROJECT_COSTING_VALIDATION-REQ-1001",
+        "capabilityCode": "PROJECT_COSTING_VALIDATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate project costs, commitments, budgets, and transaction controls.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Project Costing Validation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ProjectCostingAgent"
+      }
+    },
+    {
+      "agentName": "ProjectBillingAgent",
+      "capabilityCode": "PROJECT_BILLING_READINESS",
+      "name": "Project Billing Readiness",
+      "endpoint": "/agent/aioic/project_billing/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Project billing readiness and invoice exception analysis",
+      "description": "Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PROJECT_BILLING_READINESS-REQ-1001",
+        "capabilityCode": "PROJECT_BILLING_READINESS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Project Billing Readiness completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ProjectBillingAgent"
+      }
+    },
+    {
+      "agentName": "PrimaveraScheduleRiskAgent",
+      "capabilityCode": "PRIMAVERA_SCHEDULE_RISK_REVIEW",
+      "name": "Primavera Schedule Risk Review",
+      "endpoint": "/agent/aioic/primavera_schedule_risk/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Primavera P6 schedule risk and critical path review",
+      "description": "Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PRIMAVERA_SCHEDULE_RISK_REVIEW-REQ-1001",
+        "capabilityCode": "PRIMAVERA_SCHEDULE_RISK_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Primavera Schedule Risk Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PrimaveraScheduleRiskAgent"
+      }
+    },
+    {
+      "agentName": "InventoryReplenishmentAgent",
+      "capabilityCode": "INVENTORY_REPLENISHMENT_ANALYSIS",
+      "name": "Inventory Replenishment Analysis",
+      "endpoint": "/agent/aioic/inventory_replenishment/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Inventory exception, reorder, and supply risk analysis",
+      "description": "Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "INVENTORY_REPLENISHMENT_ANALYSIS-REQ-1001",
+        "capabilityCode": "INVENTORY_REPLENISHMENT_ANALYSIS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Inventory Replenishment Analysis completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "InventoryReplenishmentAgent"
+      }
+    },
+    {
+      "agentName": "DemandForecastAgent",
+      "capabilityCode": "DEMAND_FORECAST_EXCEPTION_ANALYSIS",
+      "name": "Demand Forecast Exception Analysis",
+      "endpoint": "/agent/aioic/demand_forecast/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Demand forecast exception analysis and planning signals",
+      "description": "Detect demand forecast outliers, bias, volatility, and planning exceptions.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "DEMAND_FORECAST_EXCEPTION_ANALYSIS-REQ-1001",
+        "capabilityCode": "DEMAND_FORECAST_EXCEPTION_ANALYSIS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Detect demand forecast outliers, bias, volatility, and planning exceptions.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Demand Forecast Exception Analysis completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "DemandForecastAgent"
+      }
+    },
+    {
+      "agentName": "ManufacturingWorkOrderAgent",
+      "capabilityCode": "MANUFACTURING_WORK_ORDER_READINESS",
+      "name": "Manufacturing Work Order Readiness",
+      "endpoint": "/agent/aioic/manufacturing_work_order/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Manufacturing work order readiness and exception handling",
+      "description": "Validate work orders, materials, resources, quality holds, and schedule readiness.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "MANUFACTURING_WORK_ORDER_READINESS-REQ-1001",
+        "capabilityCode": "MANUFACTURING_WORK_ORDER_READINESS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Validate work orders, materials, resources, quality holds, and schedule readiness.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Manufacturing Work Order Readiness completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ManufacturingWorkOrderAgent"
+      }
+    },
+    {
+      "agentName": "QualityInspectionAgent",
+      "capabilityCode": "QUALITY_INSPECTION_TRIAGE",
+      "name": "Quality Inspection Triage",
+      "endpoint": "/agent/aioic/quality_inspection/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Quality inspection, nonconformance, and CAPA triage",
+      "description": "Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "QUALITY_INSPECTION_TRIAGE-REQ-1001",
+        "capabilityCode": "QUALITY_INSPECTION_TRIAGE",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Quality Inspection Triage completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "QualityInspectionAgent"
+      }
+    },
+    {
+      "agentName": "MaintenanceWorkOrderAgent",
+      "capabilityCode": "MAINTENANCE_WORK_ORDER_PRIORITIZATION",
+      "name": "Maintenance Work Order Prioritization",
+      "endpoint": "/agent/aioic/maintenance_work_order/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Maintenance work order prioritization and parts readiness",
+      "description": "Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "MAINTENANCE_WORK_ORDER_PRIORITIZATION-REQ-1001",
+        "capabilityCode": "MAINTENANCE_WORK_ORDER_PRIORITIZATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Maintenance Work Order Prioritization completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "MaintenanceWorkOrderAgent"
+      }
+    },
+    {
+      "agentName": "HCMDocumentIntakeAgent",
+      "capabilityCode": "HCM_DOCUMENT_INTAKE",
+      "name": "HCM Document Intake",
+      "endpoint": "/agent/aioic/h_c_m_document_intake/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "HCM document intake and employee case classification",
+      "description": "Classify HCM documents and employee cases, extract data, and route to the right owner.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "HCM_DOCUMENT_INTAKE-REQ-1001",
+        "capabilityCode": "HCM_DOCUMENT_INTAKE",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Classify HCM documents and employee cases, extract data, and route to the right owner.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "HCM Document Intake completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "HCMDocumentIntakeAgent"
+      }
+    },
+    {
+      "agentName": "PayrollAnomalyAgent",
+      "capabilityCode": "PAYROLL_ANOMALY_DETECTION",
+      "name": "Payroll Anomaly Detection",
+      "endpoint": "/agent/aioic/payroll_anomaly/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Payroll anomaly, variance, and exception detection",
+      "description": "Detect unusual payroll results, retro changes, missing inputs, and variance outliers.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "PAYROLL_ANOMALY_DETECTION-REQ-1001",
+        "capabilityCode": "PAYROLL_ANOMALY_DETECTION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Detect unusual payroll results, retro changes, missing inputs, and variance outliers.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Payroll Anomaly Detection completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PayrollAnomalyAgent"
+      }
+    },
+    {
+      "agentName": "BenefitsEligibilityAgent",
+      "capabilityCode": "BENEFITS_ELIGIBILITY_REVIEW",
+      "name": "Benefits Eligibility Review",
+      "endpoint": "/agent/aioic/benefits_eligibility/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Benefits eligibility and enrollment exception review",
+      "description": "Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "BENEFITS_ELIGIBILITY_REVIEW-REQ-1001",
+        "capabilityCode": "BENEFITS_ELIGIBILITY_REVIEW",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Benefits Eligibility Review completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "BenefitsEligibilityAgent"
+      }
+    },
+    {
+      "agentName": "RecruitingScreeningAgent",
+      "capabilityCode": "RECRUITING_SCREENING_ASSIST",
+      "name": "Recruiting Screening Assist",
+      "endpoint": "/agent/aioic/recruiting_screening/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Candidate screening, requisition fit, and compliance support",
+      "description": "Summarize candidate fit, gaps, screening evidence, and compliance considerations.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "RECRUITING_SCREENING_ASSIST-REQ-1001",
+        "capabilityCode": "RECRUITING_SCREENING_ASSIST",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Summarize candidate fit, gaps, screening evidence, and compliance considerations.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Recruiting Screening Assist completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "RecruitingScreeningAgent"
+      }
+    },
+    {
+      "agentName": "EmployeeHelpDeskAgent",
+      "capabilityCode": "EMPLOYEE_HELP_DESK_TRIAGE",
+      "name": "Employee Help Desk Triage",
+      "endpoint": "/agent/aioic/employee_help_desk/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Employee help desk triage and guided response drafting",
+      "description": "Triage employee service requests and draft policy-grounded responses.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "EMPLOYEE_HELP_DESK_TRIAGE-REQ-1001",
+        "capabilityCode": "EMPLOYEE_HELP_DESK_TRIAGE",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Triage employee service requests and draft policy-grounded responses.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Employee Help Desk Triage completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "EmployeeHelpDeskAgent"
+      }
+    },
+    {
+      "agentName": "IntegrationFaultPredictorAgent",
+      "capabilityCode": "OIC_FAULT_PREDICTION",
+      "name": "OIC Fault Prediction",
+      "endpoint": "/agent/aioic/integration_fault_predictor/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "OIC fault prediction and proactive exception prevention",
+      "description": "Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "OIC_FAULT_PREDICTION-REQ-1001",
+        "capabilityCode": "OIC_FAULT_PREDICTION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "OIC Fault Prediction completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "IntegrationFaultPredictorAgent"
+      }
+    },
+    {
+      "agentName": "IntegrationMappingCopilotAgent",
+      "capabilityCode": "OIC_MAPPING_COPILOT",
+      "name": "OIC Mapping Copilot",
+      "endpoint": "/agent/aioic/integration_mapping_copilot/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "OIC mapping design and transformation recommendation",
+      "description": "Recommend OIC mappings, transformations, lookups, and schema alignments.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "OIC_MAPPING_COPILOT-REQ-1001",
+        "capabilityCode": "OIC_MAPPING_COPILOT",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Recommend OIC mappings, transformations, lookups, and schema alignments.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "OIC Mapping Copilot completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "IntegrationMappingCopilotAgent"
+      }
+    },
+    {
+      "agentName": "DataQualityStewardAgent",
+      "capabilityCode": "DATA_QUALITY_STEWARD",
+      "name": "Data Quality Steward",
+      "endpoint": "/agent/aioic/data_quality_steward/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Enterprise data quality profiling and remediation planning",
+      "description": "Profile master and transaction data quality, detect defects, and prepare remediation plans.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "DATA_QUALITY_STEWARD-REQ-1001",
+        "capabilityCode": "DATA_QUALITY_STEWARD",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Profile master and transaction data quality, detect defects, and prepare remediation plans.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Data Quality Steward completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "DataQualityStewardAgent"
+      }
+    },
+    {
+      "agentName": "AuditEvidenceAgent",
+      "capabilityCode": "AUDIT_EVIDENCE_AUTOMATION",
+      "name": "Audit Evidence Automation",
+      "endpoint": "/agent/aioic/audit_evidence/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Audit evidence collection and control narrative generation",
+      "description": "Collect audit evidence, summarize control operation, and prepare review-ready narratives.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "AUDIT_EVIDENCE_AUTOMATION-REQ-1001",
+        "capabilityCode": "AUDIT_EVIDENCE_AUTOMATION",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Collect audit evidence, summarize control operation, and prepare review-ready narratives.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Audit Evidence Automation completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "AuditEvidenceAgent"
+      }
+    },
+    {
+      "agentName": "PolicyChangeImpactAgent",
+      "capabilityCode": "POLICY_CHANGE_IMPACT_ANALYSIS",
+      "name": "Policy Change Impact Analysis",
+      "endpoint": "/agent/aioic/policy_change_impact/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Policy, configuration, and process change impact analysis",
+      "description": "Assess downstream impact of policy, configuration, approval, and process changes.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "POLICY_CHANGE_IMPACT_ANALYSIS-REQ-1001",
+        "capabilityCode": "POLICY_CHANGE_IMPACT_ANALYSIS",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Assess downstream impact of policy, configuration, approval, and process changes.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Policy Change Impact Analysis completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "PolicyChangeImpactAgent"
+      }
+    },
+    {
+      "agentName": "ExecutiveOpsBriefingAgent",
+      "capabilityCode": "EXECUTIVE_OPS_BRIEFING",
+      "name": "Executive Ops Briefing",
+      "endpoint": "/agent/aioic/executive_ops_briefing/run",
+      "pattern": "PlanAndExecute",
+      "riskLevel": "DRAFT",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Executive operational briefing across finance and integrations",
+      "description": "Generate executive summaries for operational health, risks, exceptions, and recommended actions.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "sampleRequest": {
+        "requestId": "EXECUTIVE_OPS_BRIEFING-REQ-1001",
+        "capabilityCode": "EXECUTIVE_OPS_BRIEFING",
+        "mode": "ANALYZE_ONLY",
+        "userprompt": "Generate executive summaries for operational health, risks, exceptions, and recommended actions.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "aiContext": "Oracle AI Database / RAG"
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_REVIEW",
+        "summary": "Executive Ops Briefing completed with findings and recommended next actions.",
+        "approvalRequired": false,
+        "agent": "ExecutiveOpsBriefingAgent"
+      }
+    },
+    {
+      "agentName": "PerformanceReviewNarrativeAgent",
+      "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+      "name": "HCM Performance Review Narrative Agent",
+      "endpoint": "/agent/aioic/marketplace/performance_review_narrative/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+      "description": "Marketplace-ready HCM agent for Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-HCM-001",
+        "domain": "HCM",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "HR operations, people managers, talent leaders",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT",
+        "fusionObjects": [
+          "Performance Document",
+          "Goals",
+          "Check-In",
+          "Feedback",
+          "Talent Profile"
+        ],
+        "kpis": [
+          "Review drafting time saved",
+          "Manager edit distance",
+          "Policy language issue rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "HCM_PERFORMANCE_REVIEW_NARRATIVE-REQ-1001",
+        "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-HCM-001",
+          "domain": "HCM",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Performance Document",
+            "Goals",
+            "Check-In",
+            "Feedback",
+            "Talent Profile"
+          ],
+          "requestedOutcome": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "HR operations, people managers, talent leaders",
+            "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "HCM Performance Review Narrative Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "PerformanceReviewNarrativeAgent",
+        "marketplaceListingId": "MP-HCM-001",
+        "recommendedActions": [
+          "Generate review summary draft",
+          "Highlight strengths and development themes",
+          "Flag unsupported or risky language",
+          "Route manager approval before writeback"
+        ],
+        "kpis": [
+          "Review drafting time saved",
+          "Manager edit distance",
+          "Policy language issue rate"
+        ]
+      }
+    },
+    {
+      "agentName": "InterviewFeedbackNextStepAgent",
+      "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+      "name": "Recruiting Interview Feedback and Next Steps Agent",
+      "endpoint": "/agent/aioic/marketplace/interview_feedback_next_step/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+      "description": "Marketplace-ready HCM agent for Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-HCM-002",
+        "domain": "HCM",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Recruiting operations and hiring managers",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE",
+        "fusionObjects": [
+          "Candidate",
+          "Interview",
+          "Job Requisition",
+          "Offer"
+        ],
+        "kpis": [
+          "Candidate response cycle time",
+          "Recruiter drafting time saved",
+          "Feedback completeness score"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS-REQ-1001",
+        "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-HCM-002",
+          "domain": "HCM",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Candidate",
+            "Interview",
+            "Job Requisition",
+            "Offer"
+          ],
+          "requestedOutcome": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Recruiting operations and hiring managers",
+            "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Recruiting Interview Feedback and Next Steps Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "InterviewFeedbackNextStepAgent",
+        "marketplaceListingId": "MP-HCM-002",
+        "recommendedActions": [
+          "Summarize interview panel notes",
+          "Draft candidate update",
+          "Recommend next recruiting action",
+          "Escalate compliance-sensitive feedback"
+        ],
+        "kpis": [
+          "Candidate response cycle time",
+          "Recruiter drafting time saved",
+          "Feedback completeness score"
+        ]
+      }
+    },
+    {
+      "agentName": "EmployeeGoalCreationAgent",
+      "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+      "name": "Employee Goal Creation Agent",
+      "endpoint": "/agent/aioic/marketplace/employee_goal_creation/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "WRITE_RISK",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+      "description": "Marketplace-ready HCM agent for Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-HCM-003",
+        "domain": "HCM",
+        "agentType": "GENERATIVE_AGENTIC",
+        "priority": "P1",
+        "buyer": "HR business partners and managers",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE",
+        "fusionObjects": [
+          "Worker",
+          "Goals",
+          "Performance Document",
+          "Organization Goal"
+        ],
+        "kpis": [
+          "Goal creation cycle time",
+          "Goal alignment score",
+          "Manager acceptance rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "HCM_EMPLOYEE_GOAL_CREATION-REQ-1001",
+        "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "WRITE_RISK",
+        "userprompt": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-HCM-003",
+          "domain": "HCM",
+          "agentType": "GENERATIVE_AGENTIC",
+          "fusionObjects": [
+            "Worker",
+            "Goals",
+            "Performance Document",
+            "Organization Goal"
+          ],
+          "requestedOutcome": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "HR business partners and managers",
+            "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Employee Goal Creation Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "EmployeeGoalCreationAgent",
+        "marketplaceListingId": "MP-HCM-003",
+        "recommendedActions": [
+          "Draft SMART goals",
+          "Map goals to organization objectives",
+          "Recommend success measures",
+          "Submit draft after manager approval"
+        ],
+        "kpis": [
+          "Goal creation cycle time",
+          "Goal alignment score",
+          "Manager acceptance rate"
+        ]
+      }
+    },
+    {
+      "agentName": "OnboardingJourneyConciergeAgent",
+      "capabilityCode": "HCM_ONBOARDING_JOURNEY_CONCIERGE",
+      "name": "HCM Onboarding Journey Concierge Agent",
+      "endpoint": "/agent/aioic/marketplace/onboarding_journey_concierge/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "WRITE_RISK",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+      "description": "Marketplace-ready HCM agent for End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-HCM-004",
+        "domain": "HCM",
+        "agentType": "AGENTIC",
+        "priority": "P1",
+        "buyer": "HR shared services and onboarding teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "ORCHESTRATION_WORKFLOW + FUSION_HCM_ADAPTER + CALENDAR_CONNECTOR + APPROVAL_GATE",
+        "fusionObjects": [
+          "Worker",
+          "Journey",
+          "Document Record",
+          "Checklist Task"
+        ],
+        "kpis": [
+          "Onboarding task completion rate",
+          "New hire case volume reduction",
+          "Time to productivity"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "HCM_ONBOARDING_JOURNEY_CONCIERGE-REQ-1001",
+        "capabilityCode": "HCM_ONBOARDING_JOURNEY_CONCIERGE",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "WRITE_RISK",
+        "userprompt": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-HCM-004",
+          "domain": "HCM",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Worker",
+            "Journey",
+            "Document Record",
+            "Checklist Task"
+          ],
+          "requestedOutcome": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "HR shared services and onboarding teams",
+            "oicIntegrationPattern": "ORCHESTRATION_WORKFLOW + FUSION_HCM_ADAPTER + CALENDAR_CONNECTOR + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "HCM Onboarding Journey Concierge Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "OnboardingJourneyConciergeAgent",
+        "marketplaceListingId": "MP-HCM-004",
+        "recommendedActions": [
+          "Explain onboarding tasks",
+          "Check missing documents",
+          "Create support case for blockers",
+          "Book orientation session after approval"
+        ],
+        "kpis": [
+          "Onboarding task completion rate",
+          "New hire case volume reduction",
+          "Time to productivity"
+        ]
+      }
+    },
+    {
+      "agentName": "TimeOffCoverageAdvisorAgent",
+      "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+      "name": "Time-Off Eligibility and Coverage Advisor",
+      "endpoint": "/agent/aioic/marketplace/time_off_coverage_advisor/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+      "description": "Marketplace-ready HCM agent for Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-HCM-005",
+        "domain": "HCM",
+        "agentType": "AGENTIC",
+        "priority": "P2",
+        "buyer": "HR operations and frontline managers",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE",
+        "fusionObjects": [
+          "Absence Request",
+          "Absence Balance",
+          "Work Schedule",
+          "Worker Assignment"
+        ],
+        "kpis": [
+          "Absence review time",
+          "Coverage conflict reduction",
+          "Policy exception rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "HCM_TIME_OFF_COVERAGE_ADVISOR-REQ-1001",
+        "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-HCM-005",
+          "domain": "HCM",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Absence Request",
+            "Absence Balance",
+            "Work Schedule",
+            "Worker Assignment"
+          ],
+          "requestedOutcome": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "HR operations and frontline managers",
+            "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Time-Off Eligibility and Coverage Advisor completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "TimeOffCoverageAdvisorAgent",
+        "marketplaceListingId": "MP-HCM-005",
+        "recommendedActions": [
+          "Check eligibility and balance",
+          "Identify coverage conflicts",
+          "Recommend substitutes",
+          "Prepare manager decision summary"
+        ],
+        "kpis": [
+          "Absence review time",
+          "Coverage conflict reduction",
+          "Policy exception rate"
+        ]
+      }
+    },
+    {
+      "agentName": "PurchaseOrderSynopsisAgent",
+      "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+      "name": "Purchase Order Synopsis Agent",
+      "endpoint": "/agent/aioic/marketplace/purchase_order_synopsis/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+      "description": "Marketplace-ready SCM agent for Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-SCM-001",
+        "domain": "SCM",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Procurement buyers and supplier collaboration teams",
+        "approvalRequired": false,
+        "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL",
+        "fusionObjects": [
+          "Purchase Order",
+          "Supplier",
+          "PO Schedule",
+          "Procurement Contract"
+        ],
+        "kpis": [
+          "Buyer review time",
+          "Supplier clarification volume",
+          "PO acknowledgment SLA"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "SCM_PURCHASE_ORDER_SYNOPSIS-REQ-1001",
+        "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+        "mode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "userprompt": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-SCM-001",
+          "domain": "SCM",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Purchase Order",
+            "Supplier",
+            "PO Schedule",
+            "Procurement Contract"
+          ],
+          "requestedOutcome": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+          "approvalRequired": false,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Procurement buyers and supplier collaboration teams",
+            "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "DRAFT_READY",
+        "summary": "Purchase Order Synopsis Agent completed a governed marketplace dry run.",
+        "approvalRequired": false,
+        "agent": "PurchaseOrderSynopsisAgent",
+        "marketplaceListingId": "MP-SCM-001",
+        "recommendedActions": [
+          "Summarize PO terms, delivery, amount, and risks",
+          "Generate supplier-facing synopsis",
+          "Highlight missing acknowledgments",
+          "Write audit event"
+        ],
+        "kpis": [
+          "Buyer review time",
+          "Supplier clarification volume",
+          "PO acknowledgment SLA"
+        ]
+      }
+    },
+    {
+      "agentName": "SupplierNegotiationSummaryAgent",
+      "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+      "name": "Supplier Negotiation Summary Agent",
+      "endpoint": "/agent/aioic/marketplace/supplier_negotiation_summary/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+      "description": "Marketplace-ready SCM agent for Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-SCM-002",
+        "domain": "SCM",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Strategic sourcing and procurement leadership",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT",
+        "fusionObjects": [
+          "Negotiation",
+          "Supplier Response",
+          "Sourcing Event",
+          "Contract Clause"
+        ],
+        "kpis": [
+          "Negotiation cycle time",
+          "Risk identification rate",
+          "Sourcing event closure time"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "SCM_SUPPLIER_NEGOTIATION_SUMMARY-REQ-1001",
+        "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-SCM-002",
+          "domain": "SCM",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Negotiation",
+            "Supplier Response",
+            "Sourcing Event",
+            "Contract Clause"
+          ],
+          "requestedOutcome": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Strategic sourcing and procurement leadership",
+            "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Supplier Negotiation Summary Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "SupplierNegotiationSummaryAgent",
+        "marketplaceListingId": "MP-SCM-002",
+        "recommendedActions": [
+          "Summarize negotiation threads",
+          "Extract supplier concessions",
+          "Identify commercial risks",
+          "Recommend negotiation next steps"
+        ],
+        "kpis": [
+          "Negotiation cycle time",
+          "Risk identification rate",
+          "Sourcing event closure time"
+        ]
+      }
+    },
+    {
+      "agentName": "ItemCatalogContentAgent",
+      "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+      "name": "Item Catalog Content Generation Agent",
+      "endpoint": "/agent/aioic/marketplace/item_catalog_content/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+      "description": "Marketplace-ready SCM agent for Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-SCM-003",
+        "domain": "SCM",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Product information management and supply chain data teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE",
+        "fusionObjects": [
+          "Item",
+          "Item Class",
+          "Specification",
+          "Catalog"
+        ],
+        "kpis": [
+          "Catalog enrichment throughput",
+          "Search success rate",
+          "Data steward acceptance rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "SCM_ITEM_CATALOG_CONTENT_GENERATION-REQ-1001",
+        "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-SCM-003",
+          "domain": "SCM",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Item",
+            "Item Class",
+            "Specification",
+            "Catalog"
+          ],
+          "requestedOutcome": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Product information management and supply chain data teams",
+            "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Item Catalog Content Generation Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "ItemCatalogContentAgent",
+        "marketplaceListingId": "MP-SCM-003",
+        "recommendedActions": [
+          "Generate item long description",
+          "Suggest searchable attributes",
+          "Detect duplicate or incomplete catalog data",
+          "Submit draft for data steward review"
+        ],
+        "kpis": [
+          "Catalog enrichment throughput",
+          "Search success rate",
+          "Data steward acceptance rate"
+        ]
+      }
+    },
+    {
+      "agentName": "ProcurementPolicyAdvisorAgent",
+      "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+      "name": "Real-Time Procurement Policy Advisor",
+      "endpoint": "/agent/aioic/marketplace/procurement_policy_advisor/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "WRITE_RISK",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+      "description": "Marketplace-ready SCM agent for Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-SCM-004",
+        "domain": "SCM",
+        "agentType": "AGENTIC",
+        "priority": "P2",
+        "buyer": "Procurement operations and compliance teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER",
+        "fusionObjects": [
+          "Requisition",
+          "Purchase Order",
+          "Supplier",
+          "Contract"
+        ],
+        "kpis": [
+          "Policy exception reduction",
+          "Maverick spend reduction",
+          "Approval rework reduction"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "SCM_PROCUREMENT_POLICY_ADVISOR-REQ-1001",
+        "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "WRITE_RISK",
+        "userprompt": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-SCM-004",
+          "domain": "SCM",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Requisition",
+            "Purchase Order",
+            "Supplier",
+            "Contract"
+          ],
+          "requestedOutcome": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Procurement operations and compliance teams",
+            "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Real-Time Procurement Policy Advisor completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "ProcurementPolicyAdvisorAgent",
+        "marketplaceListingId": "MP-SCM-004",
+        "recommendedActions": [
+          "Check supplier, category, spend, and contract rules",
+          "Recommend compliant buying path",
+          "Block high-risk action until approval",
+          "Create audit evidence"
+        ],
+        "kpis": [
+          "Policy exception reduction",
+          "Maverick spend reduction",
+          "Approval rework reduction"
+        ]
+      }
+    },
+    {
+      "agentName": "BusinessReportNarrativeAgent",
+      "capabilityCode": "ERP_BUSINESS_REPORT_NARRATIVE",
+      "name": "ERP Business Report Narrative Agent",
+      "endpoint": "/agent/aioic/marketplace/business_report_narrative/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+      "description": "Marketplace-ready ERP agent for Narrative explanations, insights, and recommendations on top of raw financial reports.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-ERP-001",
+        "domain": "ERP",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Finance leadership, FP&A, accounting operations",
+        "approvalRequired": false,
+        "oicIntegrationPattern": "BIP_REPORT + FUSION_ERP_ADAPTER + ANALYTICS_CONTEXT",
+        "fusionObjects": [
+          "Financial Report",
+          "Ledger",
+          "Account Balance",
+          "Budget"
+        ],
+        "kpis": [
+          "Report commentary cycle time",
+          "Anomaly explanation coverage",
+          "Finance review efficiency"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "ERP_BUSINESS_REPORT_NARRATIVE-REQ-1001",
+        "capabilityCode": "ERP_BUSINESS_REPORT_NARRATIVE",
+        "mode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "userprompt": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-ERP-001",
+          "domain": "ERP",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Financial Report",
+            "Ledger",
+            "Account Balance",
+            "Budget"
+          ],
+          "requestedOutcome": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+          "approvalRequired": false,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Finance leadership, FP&A, accounting operations",
+            "oicIntegrationPattern": "BIP_REPORT + FUSION_ERP_ADAPTER + ANALYTICS_CONTEXT"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "DRAFT_READY",
+        "summary": "ERP Business Report Narrative Agent completed a governed marketplace dry run.",
+        "approvalRequired": false,
+        "agent": "BusinessReportNarrativeAgent",
+        "marketplaceListingId": "MP-ERP-001",
+        "recommendedActions": [
+          "Generate variance narrative",
+          "Explain drivers and anomalies",
+          "Recommend follow-up actions",
+          "Prepare executive summary"
+        ],
+        "kpis": [
+          "Report commentary cycle time",
+          "Anomaly explanation coverage",
+          "Finance review efficiency"
+        ]
+      }
+    },
+    {
+      "agentName": "ProjectStatusNarrativeAgent",
+      "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+      "name": "Project Status Narrative Agent",
+      "endpoint": "/agent/aioic/marketplace/project_status_narrative/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+      "description": "Marketplace-ready ERP agent for Project status reports generated from cost, billing, milestone, resource, and risk data.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-ERP-002",
+        "domain": "ERP",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Project managers and PMO leaders",
+        "approvalRequired": false,
+        "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE",
+        "fusionObjects": [
+          "Project",
+          "Project Cost",
+          "Project Billing",
+          "Milestone",
+          "Resource Assignment"
+        ],
+        "kpis": [
+          "PM status report time saved",
+          "Risk visibility improvement",
+          "Stakeholder update consistency"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "ERP_PROJECT_STATUS_NARRATIVE-REQ-1001",
+        "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+        "mode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "userprompt": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-ERP-002",
+          "domain": "ERP",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Project",
+            "Project Cost",
+            "Project Billing",
+            "Milestone",
+            "Resource Assignment"
+          ],
+          "requestedOutcome": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+          "approvalRequired": false,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Project managers and PMO leaders",
+            "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "DRAFT_READY",
+        "summary": "Project Status Narrative Agent completed a governed marketplace dry run.",
+        "approvalRequired": false,
+        "agent": "ProjectStatusNarrativeAgent",
+        "marketplaceListingId": "MP-ERP-002",
+        "recommendedActions": [
+          "Summarize schedule, cost, billing, and risk status",
+          "Flag blockers",
+          "Recommend recovery actions",
+          "Create stakeholder-ready draft"
+        ],
+        "kpis": [
+          "PM status report time saved",
+          "Risk visibility improvement",
+          "Stakeholder update consistency"
+        ]
+      }
+    },
+    {
+      "agentName": "ReconciliationResolutionWorkbenchAgent",
+      "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+      "name": "Reconciliation Resolution Workbench Agent",
+      "endpoint": "/agent/aioic/marketplace/reconciliation_resolution_workbench/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "WRITE_RISK",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+      "description": "Marketplace-ready ERP agent for Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-ERP-003",
+        "domain": "ERP",
+        "agentType": "AGENTIC",
+        "priority": "P2",
+        "buyer": "Accounting close and reconciliation teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE",
+        "fusionObjects": [
+          "Subledger Transaction",
+          "GL Balance",
+          "Bank Statement",
+          "Reconciliation Exception"
+        ],
+        "kpis": [
+          "Close cycle reduction",
+          "Auto-match rate",
+          "Exception aging reduction"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH-REQ-1001",
+        "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "WRITE_RISK",
+        "userprompt": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-ERP-003",
+          "domain": "ERP",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Subledger Transaction",
+            "GL Balance",
+            "Bank Statement",
+            "Reconciliation Exception"
+          ],
+          "requestedOutcome": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Accounting close and reconciliation teams",
+            "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Reconciliation Resolution Workbench Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "ReconciliationResolutionWorkbenchAgent",
+        "marketplaceListingId": "MP-ERP-003",
+        "recommendedActions": [
+          "Match transactions",
+          "Flag anomalies",
+          "Recommend resolution code",
+          "Create adjustment draft with approval"
+        ],
+        "kpis": [
+          "Close cycle reduction",
+          "Auto-match rate",
+          "Exception aging reduction"
+        ]
+      }
+    },
+    {
+      "agentName": "MarginPricingRecommendationAgent",
+      "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+      "name": "Margin and Pricing Recommendation Agent",
+      "endpoint": "/agent/aioic/marketplace/margin_pricing_recommendation/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "CRITICAL",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "Continuous margin analysis and recommended pricing adjustments.",
+      "description": "Marketplace-ready ERP agent for Continuous margin analysis and recommended pricing adjustments.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "PredictiveScoringTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-ERP-004",
+        "domain": "ERP",
+        "agentType": "PREDICTIVE_AGENTIC",
+        "priority": "P2",
+        "buyer": "Finance, revenue operations, pricing teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE",
+        "fusionObjects": [
+          "Revenue",
+          "Cost",
+          "Price List",
+          "Customer",
+          "Product"
+        ],
+        "kpis": [
+          "Margin leakage reduction",
+          "Pricing approval cycle time",
+          "Recommendation adoption rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "ERP_MARGIN_PRICING_RECOMMENDATION-REQ-1001",
+        "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "CRITICAL",
+        "userprompt": "Continuous margin analysis and recommended pricing adjustments.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-ERP-004",
+          "domain": "ERP",
+          "agentType": "PREDICTIVE_AGENTIC",
+          "fusionObjects": [
+            "Revenue",
+            "Cost",
+            "Price List",
+            "Customer",
+            "Product"
+          ],
+          "requestedOutcome": "Continuous margin analysis and recommended pricing adjustments.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Finance, revenue operations, pricing teams",
+            "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Margin and Pricing Recommendation Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "MarginPricingRecommendationAgent",
+        "marketplaceListingId": "MP-ERP-004",
+        "recommendedActions": [
+          "Detect margin erosion",
+          "Recommend price or discount guardrail changes",
+          "Explain expected impact",
+          "Route pricing approval"
+        ],
+        "kpis": [
+          "Margin leakage reduction",
+          "Pricing approval cycle time",
+          "Recommendation adoption rate"
+        ]
+      }
+    },
+    {
+      "agentName": "ServiceRequestSummaryAgent",
+      "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+      "name": "CX Service Request Summary Agent",
+      "endpoint": "/agent/aioic/marketplace/service_request_summary/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "READ_ONLY",
+      "defaultMode": "ANALYZE_ONLY",
+      "purpose": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+      "description": "Marketplace-ready CX agent for Summaries of long service request histories, customer context, open issues, and resolution state.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-CX-001",
+        "domain": "CX",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Customer service operations and support teams",
+        "approvalRequired": false,
+        "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT",
+        "fusionObjects": [
+          "Service Request",
+          "Interaction",
+          "Customer",
+          "Asset"
+        ],
+        "kpis": [
+          "Average handle time reduction",
+          "Escalation handoff quality",
+          "First contact resolution support"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "CX_SERVICE_REQUEST_SUMMARY-REQ-1001",
+        "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+        "mode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "userprompt": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-CX-001",
+          "domain": "CX",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Service Request",
+            "Interaction",
+            "Customer",
+            "Asset"
+          ],
+          "requestedOutcome": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+          "approvalRequired": false,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Customer service operations and support teams",
+            "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "DRAFT_READY",
+        "summary": "CX Service Request Summary Agent completed a governed marketplace dry run.",
+        "approvalRequired": false,
+        "agent": "ServiceRequestSummaryAgent",
+        "marketplaceListingId": "MP-CX-001",
+        "recommendedActions": [
+          "Summarize case history",
+          "List open commitments",
+          "Suggest next support action",
+          "Prepare escalation brief"
+        ],
+        "kpis": [
+          "Average handle time reduction",
+          "Escalation handoff quality",
+          "First contact resolution support"
+        ]
+      }
+    },
+    {
+      "agentName": "KnowledgeArticleDraftAgent",
+      "capabilityCode": "CX_KNOWLEDGE_ARTICLE_DRAFT",
+      "name": "Knowledge Article Draft Agent",
+      "endpoint": "/agent/aioic/marketplace/knowledge_article_draft/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+      "description": "Marketplace-ready CX agent for Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-CX-002",
+        "domain": "CX",
+        "agentType": "GENERATIVE",
+        "priority": "P1",
+        "buyer": "Knowledge managers and customer support leaders",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + KNOWLEDGE_BASE_RAG + APPROVAL_GATE",
+        "fusionObjects": [
+          "Service Request",
+          "Knowledge Article",
+          "Product",
+          "Resolution"
+        ],
+        "kpis": [
+          "Article drafting time saved",
+          "Self-service deflection rate",
+          "Article approval rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "CX_KNOWLEDGE_ARTICLE_DRAFT-REQ-1001",
+        "capabilityCode": "CX_KNOWLEDGE_ARTICLE_DRAFT",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-CX-002",
+          "domain": "CX",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Service Request",
+            "Knowledge Article",
+            "Product",
+            "Resolution"
+          ],
+          "requestedOutcome": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Knowledge managers and customer support leaders",
+            "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + KNOWLEDGE_BASE_RAG + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Knowledge Article Draft Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "KnowledgeArticleDraftAgent",
+        "marketplaceListingId": "MP-CX-002",
+        "recommendedActions": [
+          "Cluster repeated service issues",
+          "Draft article title, symptoms, cause, and resolution",
+          "Suggest metadata and audience",
+          "Route knowledge manager approval"
+        ],
+        "kpis": [
+          "Article drafting time saved",
+          "Self-service deflection rate",
+          "Article approval rate"
+        ]
+      }
+    },
+    {
+      "agentName": "OpportunitySuccessStoryAgent",
+      "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+      "name": "Opportunity Success Story Agent",
+      "endpoint": "/agent/aioic/marketplace/opportunity_success_story/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Customer success stories and internal case studies generated from successful opportunities.",
+      "description": "Marketplace-ready CX agent for Customer success stories and internal case studies generated from successful opportunities.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-CX-003",
+        "domain": "CX",
+        "agentType": "GENERATIVE",
+        "priority": "P2",
+        "buyer": "Sales enablement and marketing teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE",
+        "fusionObjects": [
+          "Opportunity",
+          "Account",
+          "Activity",
+          "Quote",
+          "Win/Loss Reason"
+        ],
+        "kpis": [
+          "Case study creation time",
+          "Sales enablement content reuse",
+          "Approval rejection rate"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "CX_OPPORTUNITY_SUCCESS_STORY-REQ-1001",
+        "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Customer success stories and internal case studies generated from successful opportunities.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-CX-003",
+          "domain": "CX",
+          "agentType": "GENERATIVE",
+          "fusionObjects": [
+            "Opportunity",
+            "Account",
+            "Activity",
+            "Quote",
+            "Win/Loss Reason"
+          ],
+          "requestedOutcome": "Customer success stories and internal case studies generated from successful opportunities.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Sales enablement and marketing teams",
+            "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Opportunity Success Story Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "OpportunitySuccessStoryAgent",
+        "marketplaceListingId": "MP-CX-003",
+        "recommendedActions": [
+          "Generate success story draft",
+          "Extract business value and proof points",
+          "Remove sensitive customer data",
+          "Route approval before publication"
+        ],
+        "kpis": [
+          "Case study creation time",
+          "Sales enablement content reuse",
+          "Approval rejection rate"
+        ]
+      }
+    },
+    {
+      "agentName": "Customer360HandoffAgent",
+      "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+      "name": "Customer 360 Handoff Assistant",
+      "endpoint": "/agent/aioic/marketplace/customer360_handoff/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "DRAFT",
+      "defaultMode": "CREATE_DRAFT",
+      "purpose": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+      "description": "Marketplace-ready CX agent for Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-CX-004",
+        "domain": "CX",
+        "agentType": "AGENTIC",
+        "priority": "P1",
+        "buyer": "Customer service, account management, support operations",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT",
+        "fusionObjects": [
+          "Account",
+          "Contact",
+          "Order",
+          "Service Request",
+          "Interaction"
+        ],
+        "kpis": [
+          "Handoff preparation time",
+          "Escalation context completeness",
+          "Customer repeat explanation reduction"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "CX_CUSTOMER_360_HANDOFF_ASSISTANT-REQ-1001",
+        "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+        "mode": "CREATE_DRAFT",
+        "riskLevel": "DRAFT",
+        "userprompt": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-CX-004",
+          "domain": "CX",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Account",
+            "Contact",
+            "Order",
+            "Service Request",
+            "Interaction"
+          ],
+          "requestedOutcome": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Customer service, account management, support operations",
+            "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Customer 360 Handoff Assistant completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "Customer360HandoffAgent",
+        "marketplaceListingId": "MP-CX-004",
+        "recommendedActions": [
+          "Compile customer 360 packet",
+          "Summarize current risk and sentiment",
+          "Recommend handoff or escalation action",
+          "Create follow-up task draft"
+        ],
+        "kpis": [
+          "Handoff preparation time",
+          "Escalation context completeness",
+          "Customer repeat explanation reduction"
+        ]
+      }
+    },
+    {
+      "agentName": "FieldServiceRouteOptimizationAgent",
+      "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+      "name": "Field Service Route Optimization Agent",
+      "endpoint": "/agent/aioic/marketplace/field_service_route_optimization/run",
+      "pattern": "MarketplaceAgentWithGovernedFusionContext",
+      "riskLevel": "WRITE_RISK",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "purpose": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+      "description": "Marketplace-ready CX agent for Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+      "tools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "OICIntegrationInvokeTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "FaultCaptureTool",
+        "ObservabilityLogTool"
+      ],
+      "marketplace": {
+        "listingId": "MP-CX-005",
+        "domain": "CX",
+        "agentType": "AGENTIC",
+        "priority": "P2",
+        "buyer": "Field service dispatch and operations teams",
+        "approvalRequired": true,
+        "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE",
+        "fusionObjects": [
+          "Work Order",
+          "Technician",
+          "Route",
+          "Service Appointment",
+          "SLA"
+        ],
+        "kpis": [
+          "On-time arrival rate",
+          "Travel time reduction",
+          "SLA breach reduction"
+        ]
+      },
+      "sampleRequest": {
+        "requestId": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION-REQ-1001",
+        "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+        "mode": "SUBMIT_WITH_APPROVAL",
+        "riskLevel": "WRITE_RISK",
+        "userprompt": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+        "payload": {
+          "sourceSystem": "Oracle Fusion Cloud",
+          "orchestration": "Oracle Integration Cloud",
+          "marketplaceListingId": "MP-CX-005",
+          "domain": "CX",
+          "agentType": "AGENTIC",
+          "fusionObjects": [
+            "Work Order",
+            "Technician",
+            "Route",
+            "Service Appointment",
+            "SLA"
+          ],
+          "requestedOutcome": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+          "approvalRequired": true,
+          "sampleBusinessContext": {
+            "businessUnit": "Vision Operations",
+            "userRole": "Field service dispatch and operations teams",
+            "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE"
+          }
+        }
+      },
+      "sampleResponse": {
+        "status": "NEEDS_APPROVAL",
+        "summary": "Field Service Route Optimization Agent completed a governed marketplace dry run.",
+        "approvalRequired": true,
+        "agent": "FieldServiceRouteOptimizationAgent",
+        "marketplaceListingId": "MP-CX-005",
+        "recommendedActions": [
+          "Detect route disruption",
+          "Recommend schedule resequencing",
+          "Suggest reassignment",
+          "Route dispatcher approval before update"
+        ],
+        "kpis": [
+          "On-time arrival rate",
+          "Travel time reduction",
+          "SLA breach reduction"
+        ]
+      }
+    }
+  ],
+  "marketplaceAgentCount": 18,
+  "marketplaceCatalog": "config/marketplace_ai_agent_gap_analysis.json"
+}

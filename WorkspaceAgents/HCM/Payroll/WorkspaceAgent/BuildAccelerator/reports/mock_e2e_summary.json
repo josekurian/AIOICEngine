@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETED",
+  "formulaPackages": [
+    "/Users/josekurian/AIOICEngine/WorkspaceAgents/HCM/Payroll/WorkspaceAgent/BuildAccelerator/packages/hdl/AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES_HDL.zip",
+    "/Users/josekurian/AIOICEngine/WorkspaceAgents/HCM/Payroll/WorkspaceAgent/BuildAccelerator/packages/hdl/AIOIC_HDL_PAYROLL_TRANSFORM_HDL.zip"
+  ],
+  "extractPackage": "/Users/josekurian/AIOICEngine/WorkspaceAgents/HCM/Payroll/WorkspaceAgent/BuildAccelerator/packages/extract_xml/AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT_ExtractDefinitionPackage.zip"
+}

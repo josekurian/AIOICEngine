@@ -1,0 +1,10 @@
+{
+  "application": "EPM",
+  "module": "Planning",
+  "action": "VALIDATE_AND_SUMMARIZE",
+  "payload": {
+    "businessUnit": "Vision Operations",
+    "environment": "DEV",
+    "request": "Run module readiness validation and recommend next steps."
+  }
+}

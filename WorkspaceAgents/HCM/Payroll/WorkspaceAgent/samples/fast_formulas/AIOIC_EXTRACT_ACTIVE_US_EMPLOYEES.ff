@@ -1,0 +1,21 @@
+/* Formula: AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES
+   Type: Extract Criteria Rule
+   Purpose: Include active US employees for HCM Extract testing.
+*/
+DEFAULT FOR PER_ASG_ASSIGNMENT_STATUS_TYPE IS 'INACTIVE'
+DEFAULT FOR PER_ASG_WORKER_TYPE IS ' '
+DEFAULT FOR PER_ASG_ORGANIZATION_ID IS 0
+
+l_status = PER_ASG_ASSIGNMENT_STATUS_TYPE
+l_worker_type = PER_ASG_WORKER_TYPE
+l_include = 'N'
+
+IF (l_status = 'ACTIVE_ASSIGN' OR l_status = 'ACTIVE') THEN
+(
+  IF (l_worker_type = 'E' OR l_worker_type = 'EMPLOYEE') THEN
+  (
+    l_include = 'Y'
+  )
+)
+
+RETURN l_include

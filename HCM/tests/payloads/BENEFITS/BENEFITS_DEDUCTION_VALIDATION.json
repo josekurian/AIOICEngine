@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-BENEFITS_DEDUCTION_VALIDATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "BENEFITS",
+  "useCaseCode": "BENEFITS_DEDUCTION_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Benefits Deduction Validation for Benefits. Validate benefit deduction elements against enrollment elections and payroll deductions.",
+  "payload": {
+    "moduleName": "Benefits",
+    "sampleObject": "Programs",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate benefit deduction elements against enrollment elections and payroll deductions. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "BENEFITS BENEFITS_DEDUCTION_VALIDATION Benefits Deduction Validation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

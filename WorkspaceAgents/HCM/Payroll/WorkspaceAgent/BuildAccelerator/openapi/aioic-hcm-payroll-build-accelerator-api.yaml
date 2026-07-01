@@ -1,0 +1,86 @@
+openapi: 3.0.1
+info:
+  title: AIOIC HCM Payroll Build Accelerator API
+  version: 1.0.0
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest
+paths:
+  /AIOIC_HCM_EXTRACT_SUBMIT/1.0/submitExtract:
+    post:
+      summary: Submit an approved HCM Extract flow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitExtractRequest'
+      responses:
+        '200': {description: Submit result}
+  /AIOIC_HCM_EXTRACT_MONITOR/1.0/monitorExtract:
+    post:
+      summary: Monitor HCM Extract flow status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MonitorExtractRequest'
+      responses:
+        '200': {description: Monitor result}
+  /AIOIC_HCM_EXTRACT_DOWNLOAD/1.0/downloadExtractOutput:
+    post:
+      summary: Download delivered HCM Extract output
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DownloadExtractRequest'
+      responses:
+        '200': {description: Download result}
+  /AIOIC_HCM_EXTRACT_DELIVER/1.0/deliverExtractOutput:
+    post:
+      summary: Deliver transformed extract output to target
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeliverExtractRequest'
+      responses:
+        '200': {description: Delivery result}
+components:
+  schemas:
+    SubmitExtractRequest:
+      type: object
+      required: [extractName, flowPatternName, flowInstanceName, legislativeDataGroup, parameters]
+      properties:
+        requestId: {type: string}
+        extractName: {type: string}
+        flowPatternName: {type: string}
+        flowInstanceName: {type: string}
+        legislativeDataGroup: {type: string}
+        parameters: {type: object}
+        approvalReference: {type: string}
+    MonitorExtractRequest:
+      type: object
+      properties:
+        requestId: {type: string}
+        flowInstanceId: {type: string}
+        includeChecklist: {type: boolean}
+        includeDiagnostics: {type: boolean}
+    DownloadExtractRequest:
+      type: object
+      properties:
+        requestId: {type: string}
+        flowInstanceId: {type: string}
+        deliveryType: {type: string}
+        documentName: {type: string}
+    DeliverExtractRequest:
+      type: object
+      properties:
+        requestId: {type: string}
+        deliveryType: {type: string}
+        targetDirectory: {type: string}
+        fileName: {type: string}
+        approvalReference: {type: string}

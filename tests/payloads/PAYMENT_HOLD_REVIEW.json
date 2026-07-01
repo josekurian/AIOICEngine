@@ -1,0 +1,11 @@
+{
+  "requestId": "PAYMENT_HOLD_REVIEW-REQ-1001",
+  "capabilityCode": "PAYMENT_HOLD_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Review payment holds, required evidence, risk, owner, and approval readiness for release.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

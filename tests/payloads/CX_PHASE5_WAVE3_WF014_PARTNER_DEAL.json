@@ -1,0 +1,32 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-014",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Partner Deal",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Partner Portal",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "PartnerDealRegistration",
+  "userprompt": "Dry-run partner deal registration and lead context.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-014",
+    "sourceObjectId": "PDR-WAVE3-014",
+    "customerId": "ACCT-WAVE3-014",
+    "requestedAction": "Register partner deal draft",
+    "correlationId": "CX-CORR-PHASE5-WF014",
+    "integrationPayload": {
+      "partnerId": "PARTNER-WAVE3-014",
+      "accountName": "Example Industrial",
+      "dealName": "Microgrid services expansion",
+      "estimatedAmount": 250000,
+      "closeDate": "2026-09-30",
+      "leadSource": "Partner",
+      "email": "partnerbuyer@example.com",
+      "companyName": "Example Industrial",
+      "firstName": "Pat",
+      "lastName": "Partner"
+    }
+  }
+}

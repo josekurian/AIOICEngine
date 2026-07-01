@@ -1,0 +1,16 @@
+{
+  "lookups": [
+    {
+      "name": "AIOIC_PAYROLL_NAME_TO_TARGET_CODE",
+      "purpose": "Map Fusion payroll names to target system codes."
+    },
+    {
+      "name": "AIOIC_BENEFIT_PLAN_TO_CARRIER_CODE",
+      "purpose": "Map benefit plan names to carrier plan codes."
+    },
+    {
+      "name": "AIOIC_HCM_ERROR_CODE_CLASSIFICATION",
+      "purpose": "Map error codes to retry/reject/human review categories."
+    }
+  ]
+}

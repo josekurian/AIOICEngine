@@ -1,0 +1,11 @@
+{
+  "requestId": "CASH_APPLICATION_AUTOMATION-REQ-1001",
+  "capabilityCode": "CASH_APPLICATION_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Match receipts to invoices, deductions, remittances, and customer accounts.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "requestId": "VENDOR_ONBOARDING_AUTOMATION-REQ-1001",
+  "capabilityCode": "VENDOR_ONBOARDING_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "requestId": "HCM_PERFORMANCE_REVIEW_NARRATIVE-REQ-1001",
+  "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-HCM-001",
+    "domain": "HCM",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Performance Document",
+      "Goals",
+      "Check-In",
+      "Feedback",
+      "Talent Profile"
+    ],
+    "requestedOutcome": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "HR operations, people managers, talent leaders",
+      "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT"
+    }
+  }
+}

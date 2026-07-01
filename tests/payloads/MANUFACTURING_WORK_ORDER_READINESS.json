@@ -1,0 +1,11 @@
+{
+  "requestId": "MANUFACTURING_WORK_ORDER_READINESS-REQ-1001",
+  "capabilityCode": "MANUFACTURING_WORK_ORDER_READINESS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate work orders, materials, resources, quality holds, and schedule readiness.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "requestId": "CASH_FORECAST_IMPACT_ANALYSIS-REQ-1001",
+  "capabilityCode": "CASH_FORECAST_IMPACT_ANALYSIS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

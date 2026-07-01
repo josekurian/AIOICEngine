@@ -1,0 +1,329 @@
+agents:
+  - name: AIOICRouterAgent
+    purpose: Route a request to the correct specialized agent and enforce execution mode.
+    pattern: ReAct
+    owns_capabilities:
+      - AGENT_COLLABORATION
+      - AI_ESCALATION
+      - EXECUTIVE_COPILOT_WORKFLOW
+  - name: MappingAgent
+    purpose: Generate and validate OIC mapping recommendations from source/target metadata.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - OIC_MAPPING_GENERATION
+      - OIC_LOOKUP_OPTIMIZATION
+  - name: ValidationAgent
+    purpose: Validate payroll, integration, and migration readiness.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYROLL_VALIDATION
+      - TESTING_WORKFLOW
+  - name: ReconciliationAgent
+    purpose: Compare source, target, and historical records to find variances.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYROLL_RECONCILIATION
+  - name: ComplianceAgent
+    purpose: Enforce policy, controls, and compliance evidence.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYROLL_COMPLIANCE
+      - AGENT_GOVERNANCE
+  - name: AuditAgent
+    purpose: Generate audit trails, control evidence, and payroll audit outputs.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYROLL_AUDIT
+  - name: MonitoringAgent
+    purpose: Observe integration, schedule, event, and payroll flow health.
+    pattern: ReAct
+    owns_capabilities:
+      - OBSERVABILITY_WORKFLOW
+      - EVENT_PROCESSING
+      - SCHEDULED_INTEGRATION_EXECUTION
+  - name: ExceptionAgent
+    purpose: Classify faults, identify root cause, and recommend remediation.
+    pattern: ReAct
+    owns_capabilities:
+      - OIC_FAULT_REMEDIATION
+      - ROOT_CAUSE_ANALYSIS
+      - INTEGRATION_RETRY
+      - AUTONOMOUS_RECOVERY
+      - SELF_HEALING_OPERATIONS
+  - name: MigrationAgent
+    purpose: Execute data, configuration, and security migration with controls.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - DATA_MIGRATION_EXECUTION
+      - CONFIGURATION_MIGRATION
+      - SECURITY_MIGRATION
+  - name: KnowledgeAgent
+    purpose: Manage metadata ingestion, knowledge graph population, and RAG queries.
+    pattern: ReAct
+    owns_capabilities:
+      - DISCOVERY_WORKFLOW
+      - METADATA_INGESTION
+      - KNOWLEDGE_GRAPH_POPULATION
+      - KNOWLEDGE_RETRIEVAL
+      - RAG_QUERY
+  - name: ReleaseAgent
+    purpose: Build release plan, run tests, and generate release notes.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - RELEASE_WORKFLOW
+      - AGENT_EVALUATION
+  - name: HITLApprovalAgent
+    purpose: Create approval tasks, summarize evidence, and enforce approval decisions.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - HUMAN_IN_THE_LOOP_APPROVAL
+  - name: InvoiceIntakeAgent
+    purpose: AP invoice intake, document capture, and channel normalization.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - INVOICE_INTAKE_AUTOMATION
+  - name: InvoiceOCRExtractionAgent
+    purpose: AI OCR extraction for invoice headers, lines, taxes, and attachments.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - INVOICE_OCR_EXTRACTION
+  - name: SupplierIdentityValidationAgent
+    purpose: Supplier identity, site, bank, and tax profile validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - SUPPLIER_IDENTITY_VALIDATION
+  - name: PurchaseOrderMatchAgent
+    purpose: Two-way and three-way purchase order invoice matching.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PURCHASE_ORDER_MATCHING
+  - name: ReceiptAccrualReconciliationAgent
+    purpose: Receipt, accrual, and uninvoiced receipt reconciliation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - RECEIPT_ACCRUAL_RECONCILIATION
+  - name: DuplicateInvoiceDetectionAgent
+    purpose: Duplicate invoice and payment risk detection.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - DUPLICATE_INVOICE_DETECTION
+  - name: TaxValidationAgent
+    purpose: Invoice tax, VAT, GST, withholding, and jurisdiction validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - TAX_VALIDATION_AUTOMATION
+  - name: PaymentTermsOptimizationAgent
+    purpose: Payment terms, discount, and due-date optimization.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYMENT_TERMS_OPTIMIZATION
+  - name: InvoiceExceptionTriageAgent
+    purpose: Invoice exception classification and routing.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - INVOICE_EXCEPTION_TRIAGE
+  - name: ApprovalRoutingAgent
+    purpose: Approval chain recommendation and policy enforcement.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - APPROVAL_ROUTING_AUTOMATION
+  - name: GLCodingRecommendationAgent
+    purpose: GL account, cost center, project, and distribution coding recommendation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - GL_CODING_RECOMMENDATION
+  - name: SpendPolicyComplianceAgent
+    purpose: Spend policy, contract, and approval compliance analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - SPEND_POLICY_COMPLIANCE
+  - name: FraudRiskScoringAgent
+    purpose: Supplier invoice fraud and anomaly risk scoring.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - FRAUD_RISK_SCORING
+  - name: ContractComplianceAgent
+    purpose: Contract, rate card, and commercial terms validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CONTRACT_COMPLIANCE_VALIDATION
+  - name: CashForecastImpactAgent
+    purpose: AP cash forecast and payment timing impact analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CASH_FORECAST_IMPACT_ANALYSIS
+  - name: SupplierStatementReconciliationAgent
+    purpose: Supplier statement and AP subledger reconciliation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - SUPPLIER_STATEMENT_RECONCILIATION
+  - name: CreditMemoMatchingAgent
+    purpose: Credit memo matching and recovery automation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CREDIT_MEMO_MATCHING
+  - name: PaymentHoldReviewAgent
+    purpose: Payment hold analysis and release recommendation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYMENT_HOLD_REVIEW
+  - name: InvoicePostingReadinessAgent
+    purpose: AP invoice accounting and posting readiness validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - INVOICE_POSTING_READINESS
+  - name: APCloseReadinessAgent
+    purpose: AP period close readiness and blocker analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - AP_CLOSE_READINESS
+  - name: VendorOnboardingAgent
+    purpose: Supplier onboarding, document collection, and validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - VENDOR_ONBOARDING_AUTOMATION
+  - name: SupplierBankChangeAgent
+    purpose: Supplier bank change review and approval evidence.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - SUPPLIER_BANK_CHANGE_REVIEW
+  - name: ExpenseReceiptAuditAgent
+    purpose: Expense receipt OCR and policy audit.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - EXPENSE_RECEIPT_AUDIT
+  - name: TAndEPolicyAgent
+    purpose: Travel and expense policy validation and exception routing.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - TRAVEL_EXPENSE_POLICY_VALIDATION
+  - name: ProcurementRequisitionAgent
+    purpose: Requisition quality, supplier, category, and budget validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PROCUREMENT_REQUISITION_VALIDATION
+  - name: SourcingEventAgent
+    purpose: Sourcing event intake, scoring, and supplier response analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - SOURCING_EVENT_ANALYSIS
+  - name: ContractClauseReviewAgent
+    purpose: Contract clause extraction, risk review, and obligation mapping.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CONTRACT_CLAUSE_REVIEW
+  - name: OrderToCashCollectionsAgent
+    purpose: Receivables collections prioritization and outreach drafting.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - ORDER_TO_CASH_COLLECTIONS
+  - name: CustomerCreditRiskAgent
+    purpose: Customer credit risk, limit, and hold recommendation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CUSTOMER_CREDIT_RISK_REVIEW
+  - name: CashApplicationAgent
+    purpose: Cash receipt matching and unapplied cash resolution.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - CASH_APPLICATION_AUTOMATION
+  - name: RevenueRecognitionAgent
+    purpose: Revenue recognition event and exception validation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - REVENUE_RECOGNITION_VALIDATION
+  - name: ProjectCostingAgent
+    purpose: Project cost collection, validation, and variance analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PROJECT_COSTING_VALIDATION
+  - name: ProjectBillingAgent
+    purpose: Project billing readiness and invoice exception analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PROJECT_BILLING_READINESS
+  - name: PrimaveraScheduleRiskAgent
+    purpose: Primavera P6 schedule risk and critical path review.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PRIMAVERA_SCHEDULE_RISK_REVIEW
+  - name: InventoryReplenishmentAgent
+    purpose: Inventory exception, reorder, and supply risk analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - INVENTORY_REPLENISHMENT_ANALYSIS
+  - name: DemandForecastAgent
+    purpose: Demand forecast exception analysis and planning signals.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - DEMAND_FORECAST_EXCEPTION_ANALYSIS
+  - name: ManufacturingWorkOrderAgent
+    purpose: Manufacturing work order readiness and exception handling.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - MANUFACTURING_WORK_ORDER_READINESS
+  - name: QualityInspectionAgent
+    purpose: Quality inspection, nonconformance, and CAPA triage.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - QUALITY_INSPECTION_TRIAGE
+  - name: MaintenanceWorkOrderAgent
+    purpose: Maintenance work order prioritization and parts readiness.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - MAINTENANCE_WORK_ORDER_PRIORITIZATION
+  - name: HCMDocumentIntakeAgent
+    purpose: HCM document intake and employee case classification.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - HCM_DOCUMENT_INTAKE
+  - name: PayrollAnomalyAgent
+    purpose: Payroll anomaly, variance, and exception detection.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - PAYROLL_ANOMALY_DETECTION
+  - name: BenefitsEligibilityAgent
+    purpose: Benefits eligibility and enrollment exception review.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - BENEFITS_ELIGIBILITY_REVIEW
+  - name: RecruitingScreeningAgent
+    purpose: Candidate screening, requisition fit, and compliance support.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - RECRUITING_SCREENING_ASSIST
+  - name: EmployeeHelpDeskAgent
+    purpose: Employee help desk triage and guided response drafting.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - EMPLOYEE_HELP_DESK_TRIAGE
+  - name: IntegrationFaultPredictorAgent
+    purpose: OIC fault prediction and proactive exception prevention.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - OIC_FAULT_PREDICTION
+  - name: IntegrationMappingCopilotAgent
+    purpose: OIC mapping design and transformation recommendation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - OIC_MAPPING_COPILOT
+  - name: DataQualityStewardAgent
+    purpose: Enterprise data quality profiling and remediation planning.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - DATA_QUALITY_STEWARD
+  - name: AuditEvidenceAgent
+    purpose: Audit evidence collection and control narrative generation.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - AUDIT_EVIDENCE_AUTOMATION
+  - name: PolicyChangeImpactAgent
+    purpose: Policy, configuration, and process change impact analysis.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - POLICY_CHANGE_IMPACT_ANALYSIS
+  - name: ExecutiveOpsBriefingAgent
+    purpose: Executive operational briefing across finance and integrations.
+    pattern: PlanAndExecute
+    owns_capabilities:
+      - EXECUTIVE_OPS_BRIEFING

@@ -1,0 +1,9 @@
+{
+  "requestId": "AIOIC-SUBMIT-001",
+  "extractName": "AIOIC Payroll Employee Delta Extract",
+  "flowPatternName": "AIOIC Payroll Employee Delta Extract",
+  "flowInstanceName": "AIOIC_PAYROLL_EXTRACT_20260615",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "parameters": {"Effective Date":"2026-06-15", "Payroll Name":"US Biweekly Payroll", "Changes Only":"Y"},
+  "approvalReference": "APPROVED-IN-DEV-ONLY"
+}

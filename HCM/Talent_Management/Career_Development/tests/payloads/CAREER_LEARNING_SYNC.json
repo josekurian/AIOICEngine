@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-CAREER_LEARNING_SYNC-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "CAREER_DEVELOPMENT",
+  "useCaseCode": "CAREER_LEARNING_SYNC",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Career-to-Learning Sync for Career Development. Create learning recommendations from career goals and skills gaps.",
+  "payload": {
+    "moduleName": "Career Development",
+    "sampleObject": "Career Paths",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Create learning recommendations from career goals and skills gaps. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_LEARNING_SYNC Career-to-Learning Sync",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

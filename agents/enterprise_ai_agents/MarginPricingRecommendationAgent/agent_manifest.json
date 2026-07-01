@@ -1,0 +1,94 @@
+{
+  "agentName": "MarginPricingRecommendationAgent",
+  "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+  "name": "Margin and Pricing Recommendation Agent",
+  "endpoint": "/agent/aioic/marketplace/margin_pricing_recommendation/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "CRITICAL",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "marketplace": {
+    "listingId": "MP-ERP-004",
+    "domain": "ERP",
+    "agentType": "PREDICTIVE_AGENTIC",
+    "priority": "P2",
+    "buyer": "Finance, revenue operations, pricing teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE",
+    "fusionObjects": [
+      "Revenue",
+      "Cost",
+      "Price List",
+      "Customer",
+      "Product"
+    ],
+    "kpis": [
+      "Margin leakage reduction",
+      "Pricing approval cycle time",
+      "Recommendation adoption rate"
+    ]
+  },
+  "purpose": "Continuous margin analysis and recommended pricing adjustments.",
+  "description": "Marketplace-ready ERP agent for Continuous margin analysis and recommended pricing adjustments.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "PredictiveScoringTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Continuous margin analysis and recommended pricing adjustments.",
+    "Detect margin erosion",
+    "Recommend price or discount guardrail changes",
+    "Explain expected impact",
+    "Route pricing approval"
+  ],
+  "sampleRequest": {
+    "requestId": "ERP_MARGIN_PRICING_RECOMMENDATION-REQ-1001",
+    "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+    "mode": "SUBMIT_WITH_APPROVAL",
+    "riskLevel": "CRITICAL",
+    "userprompt": "Continuous margin analysis and recommended pricing adjustments.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-ERP-004",
+      "domain": "ERP",
+      "agentType": "PREDICTIVE_AGENTIC",
+      "fusionObjects": [
+        "Revenue",
+        "Cost",
+        "Price List",
+        "Customer",
+        "Product"
+      ],
+      "requestedOutcome": "Continuous margin analysis and recommended pricing adjustments.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Finance, revenue operations, pricing teams",
+        "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Margin and Pricing Recommendation Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "MarginPricingRecommendationAgent",
+    "marketplaceListingId": "MP-ERP-004",
+    "recommendedActions": [
+      "Detect margin erosion",
+      "Recommend price or discount guardrail changes",
+      "Explain expected impact",
+      "Route pricing approval"
+    ],
+    "kpis": [
+      "Margin leakage reduction",
+      "Pricing approval cycle time",
+      "Recommendation adoption rate"
+    ]
+  }
+}

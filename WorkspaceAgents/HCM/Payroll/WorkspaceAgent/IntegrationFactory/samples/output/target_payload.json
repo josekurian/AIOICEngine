@@ -1,0 +1,16 @@
+[
+  {
+    "employeeId": "1001",
+    "name": "Ana Lopez",
+    "payroll": "US Biweekly Payroll",
+    "effectiveDate": "2026-06-01",
+    "changeReason": "NEW_HIRE"
+  },
+  {
+    "employeeId": "1002",
+    "name": "Raj Mehta",
+    "payroll": "US Biweekly Payroll",
+    "effectiveDate": "2026-06-01",
+    "changeReason": "UPDATE"
+  }
+]

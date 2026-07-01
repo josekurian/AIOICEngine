@@ -1,0 +1,1053 @@
+{
+  "info": {
+    "name": "AIOICEngine Frontend API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8099"
+    },
+    {
+      "key": "flowInstanceId",
+      "value": "300100987654321"
+    }
+  ],
+  "item": [
+    {
+      "name": "AIAgentFactory",
+      "item": [
+        {
+          "name": "Create Agent Definition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/agents/create",
+            "description": "Creates a draft agent definition, sub-agent routing model, tool manifest, and prompt template binding.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentName\": \"Payroll Extract Architect Agent\",\n  \"module\": \"Payroll\",\n  \"tools\": [\n    \"SearchKnowledgeBaseTool\",\n    \"ValidateExtractDefinitionTool\"\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Run Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/agents/run",
+            "description": "Runs a selected agent or sub-agent with a prompt, payload, and tool-selection policy.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": \"AGT-1001\",\n  \"prompt\": \"Validate this extract design.\",\n  \"payload\": {\n    \"extractName\": \"AIOIC_PAYROLL_DELTA\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AIMemoryEngine",
+      "item": [
+        {
+          "name": "Query Memory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/memory/query",
+            "description": "Searches project memory, past runs, decisions, error fixes, and implementation patterns.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"previous fixes for uninitialized variable formula errors\",\n  \"module\": \"Payroll\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save Memory Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/memory/upsert",
+            "description": "Stores reusable error fixes, design decisions, approval outcomes, mapping rules, and RAG feedback.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memoryType\": \"ERROR_FIX\",\n  \"title\": \"Formula DEFAULT FOR fix\",\n  \"content\": \"Add DEFAULT FOR for nullable DBIs.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AIRulesEngineO",
+      "item": [
+        {
+          "name": "Evaluate AI Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/rules/evaluate",
+            "description": "Evaluates governance, approval, masking, risk, and retry rules for a selected HCM automation run.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruleSet\": \"HCM_PAYROLL_WRITE_GUARDRAILS\",\n  \"context\": {\n    \"action\": \"SUBMIT_PAYROLL_FLOW\",\n    \"riskLevel\": \"HIGH\",\n    \"mode\": \"AUTO_EXECUTE_LOW_RISK\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Rulesets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/engines/rules",
+            "description": "Lists configured rulesets for payroll, benefits, security, masking, retry, and approval governance."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Approvals",
+      "item": [
+        {
+          "name": "Create Human Approval Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/approvals/create",
+            "description": "Creates a human-in-the-loop approval request for high-risk payroll or benefits actions.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"SUBMIT_PAYROLL_FLOW\",\n  \"riskLevel\": \"HIGH\",\n  \"summary\": \"Submit Calculate Payroll flow for US Biweekly Payroll.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit Approval Decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/approvals/decision",
+            "description": "Approves or rejects a pending automation action.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvalId\": \"APR-1001\",\n  \"decision\": \"APPROVED\",\n  \"comment\": \"Reviewed and approved.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BI Publisher",
+      "item": [
+        {
+          "name": "Run BIP Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/bip/run-report",
+            "description": "Runs a BI Publisher report for payroll or benefits extract support and returns document metadata.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportPath\": \"/Custom/AIOIC/Payroll/PayrollAuditReport.xdo\",\n  \"parameters\": {\n    \"P_PAYROLL_NAME\": \"US Biweekly Payroll\",\n    \"P_EFFECTIVE_DATE\": \"2026-06-15\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deliver BIP Report Output",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/bip/deliver",
+            "description": "Delivers BIP output to OIC stage, SFTP, REST API, or downstream system.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documentId\": \"BIP-10001\",\n  \"target\": \"SFTP\",\n  \"fileName\": \"PayrollAuditReport_20260615.csv\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Benefits",
+      "item": [
+        {
+          "name": "Run Benefits Recipe or Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agent/hcm/benefits/run",
+            "description": "Runs Benefits AI automation recipes such as carrier reconciliation, open enrollment readiness, life event audit, and payroll deduction sync.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"BEN-REQ-2001\",\n  \"conversationId\": \"BEN-OE-2026\",\n  \"recipeCode\": \"BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"programName\": \"US Benefits Program\",\n    \"planYear\": \"2026\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fast Formula",
+      "item": [
+        {
+          "name": "Generate Fast Formula Draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/fast-formula/generate",
+            "description": "Creates a Fast Formula draft from requirements and validates expected inputs, outputs, contexts, and DBIs.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formulaName\": \"AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE\",\n  \"formulaType\": \"Extract Rule\",\n  \"requirements\": \"Return Y for active payroll employees in the LDG and payroll period.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validate Fast Formula",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/fast-formula/validate",
+            "description": "Performs static checks for common formula issues and optionally calls Fusion compile tooling when configured.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formulaName\": \"AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE\",\n  \"formulaText\": \"DEFAULT FOR PER_ASG_STATUS IS 'X'\\nRETURN 'Y'\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Diagnose Formula Error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/fast-formula/diagnose",
+            "description": "Classifies formula execution or compile errors and recommends fixes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formulaName\": \"AIOIC_PAYROLL_RULE\",\n  \"errorText\": \"Uninitialized Variable used at line 24\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HCM Extract Build",
+      "item": [
+        {
+          "name": "Submit HCM Extract Flow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/extract/submit",
+            "description": "Submits an HCM Extract flow using OIC HCM Adapter, REST wrapper, or a configured HCM flow pattern tool.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\",\n  \"flowInstanceName\": \"AIOIC_PAYROLL_EMP_DELTA_20260615\",\n  \"parameters\": {\n    \"EffectiveDate\": \"2026-06-15\",\n    \"PayrollName\": \"US Biweekly Payroll\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Monitor HCM Extract Run",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/extract/runs/{{flowInstanceId}}",
+            "description": "Returns status, checklist tasks, output document id, and errors for an HCM Extract flow instance."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download HCM Extract Output",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/hcm/extract/download",
+            "description": "Downloads an extract output from UCM/WebCenter Content, SFTP, or the configured HCM Adapter extract-bulk operation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputDocumentId\": \"UCMFA00012345\",\n  \"deliveryType\": \"UCM\",\n  \"fileName\": \"payroll_delta_20260615.zip\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HCM Generic",
+      "item": [
+        {
+          "name": "Run Generic HCM AI Automation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agent/hcm/run",
+            "description": "Routes an HCM module request to the correct AIOICEngine agent, module, recipe, or integration tool.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"REQ-1001\",\n  \"conversationId\": \"HCM-2026-001\",\n  \"module\": \"PAYROLL\",\n  \"capability\": \"PAYROLL_PRE_RUN_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"userprompt\": \"Validate payroll readiness for the current pay period.\",\n  \"payload\": {\n    \"payrollName\": \"US Biweekly Payroll\",\n    \"payPeriod\": \"2026-06-01 to 2026-06-15\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inbound",
+      "item": [
+        {
+          "name": "Load HDL Inbound File",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/inbound/hdl/load",
+            "description": "Uploads, imports, monitors, and summarizes HCM Data Loader files such as element entries or benefits data.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileName\": \"ElementEntries_20260615.zip\",\n  \"loadType\": \"ElementEntry\",\n  \"validateOnly\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Process Target Acknowledgement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/inbound/ack/process",
+            "description": "Processes downstream ACK files or API responses and triggers reconciliation and retry if needed.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ackFile\": \"ack/payroll_vendor_ack_20260615.csv\",\n  \"relatedRunId\": \"RUN-1001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Knowledge + RAG",
+      "item": [
+        {
+          "name": "Run RAG Query",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rag/query",
+            "description": "Searches HCM payroll/benefits policies, extract runbooks, Fast Formula examples, and OIC troubleshooting documents.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SemanticSearchQuery\": \"How should I troubleshoot HCM Extract output delivery failure?\",\n  \"TextSearchQuery\": \"HCM Extract delivery WebCenter SFTP failure\",\n  \"maxResults\": 5,\n  \"augmentResponseWithSurroundingTextChunksCount\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Knowledge Graph Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/kg/search",
+            "description": "Searches relationships between integrations, extracts, formulas, reports, connections, schedules, packages, and errors.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entityType\": \"Integration\",\n  \"query\": \"Payroll Extract Bulk Receive dependencies\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OIC Packages",
+      "item": [
+        {
+          "name": "Import OIC Package",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/oic/packages/import",
+            "description": "Imports a real exported OIC .par package when connected to OIC; mock mode returns a simulated import result.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packageFile\": \"AIOIC_HCM_PAYROLL_OUTBOUND_PKG.par\",\n  \"mode\": \"VALIDATE_ONLY\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activate OIC Integration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/oic/integrations/activate",
+            "description": "Activates a selected integration after connection configuration and validation.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": \"AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Observability",
+      "item": [
+        {
+          "name": "List Automation Runs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/observability/runs",
+            "description": "Lists recent automation runs, statuses, durations, agents, exceptions, and links to audit logs."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Root Cause Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/observability/root-cause",
+            "description": "Performs RCA on integration errors, extract failures, formula errors, and delivery/reconciliation issues.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"RUN-1001\",\n  \"errorText\": \"Target rejected two records due to invalid department code.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outbound",
+      "item": [
+        {
+          "name": "Transform Extract Output",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/outbound/transform",
+            "description": "Transforms HCM Extract or BIP output into target system format and validates schema, counts, and control totals.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceFile\": \"downloads/payroll_delta.csv\",\n  \"mappingName\": \"PAYROLL_VENDOR_V1\",\n  \"targetFormat\": \"CSV\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deliver Outbound File or Payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/outbound/deliver",
+            "description": "Sends transformed output to SFTP, REST, queue, object storage, or target business application.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputFile\": \"outbound/payroll_vendor_v1.csv\",\n  \"targetConnection\": \"PAYROLL_VENDOR_SFTP\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reconcile Outbound Integration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tools/outbound/reconcile",
+            "description": "Compares source count, transformed count, delivered count, accepted count, rejected count, and control totals.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"RUN-1001\",\n  \"sourceCount\": 1250,\n  \"transformedCount\": 1250,\n  \"acceptedCount\": 1248,\n  \"rejectedCount\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payroll",
+      "item": [
+        {
+          "name": "Run Payroll Recipe or Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agent/hcm/payroll/run",
+            "description": "Runs payroll AI automation recipes including pre-run validation, reconciliation, flow monitoring, payslip explanation, and costing analysis.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"PAY-REQ-1001\",\n  \"conversationId\": \"PAYROLL-JUNE-2026\",\n  \"recipeCode\": \"PAYROLL_PRE_RUN_VALIDATION_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payrollName\": \"US Biweekly Payroll\",\n  \"payload\": {\n    \"includeCalculationCards\": true,\n    \"includeTimeCards\": true,\n    \"includeAbsences\": true\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payroll Workspace",
+      "item": [
+        {
+          "name": "Run Payroll Workspace Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+            "description": "Coordinates sub-agents for HCM Extracts, Fast Formulas, BIP Reports, troubleshooting, audit, and release tasks.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"WS-1001\",\n  \"action\": \"CREATE_EXTRACT_DESIGN\",\n  \"mode\": \"SUGGEST_ACTION\",\n  \"userprompt\": \"Create an extract design for payroll employee delta export to SFTP.\",\n  \"payload\": {\n    \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\",\n    \"targetSystem\": \"Payroll Vendor\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Recipes",
+      "item": [
+        {
+          "name": "Run HCM Recipe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/recipes/hcm/run",
+            "description": "Runs a recipe from the HCM Recipe Library, including Payroll and Benefits recipes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipeCode\": \"PAYROLL_RECONCILIATION_RECIPE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"payload\": {\n    \"payPeriod\": \"2026-06-01 to 2026-06-15\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "item": [
+        {
+          "name": "Run Test Suite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/testing/run-suite",
+            "description": "Runs smoke, contract, RAG, agent-routing, and approval guardrail tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suite\": \"HCM_PAYROLL_CORE_SMOKE\",\n  \"mode\": \"MOCK\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "requestId": "P2P-REQ-1001",
+  "conversationId": "P2P-DEMO-2026-001",
+  "capabilityCode": "PROCURE_TO_PAY_OIC_FLOW",
+  "mode": "DRY_RUN",
+  "correlationId": "P2P-CORR-1001",
+  "requisition": {
+    "requisitionNumber": "PR-100245",
+    "businessUnit": "Vision Operations",
+    "requester": "Jordan Lee",
+    "department": "IT Operations",
+    "costCenter": "CC-4100",
+    "currency": "USD",
+    "justification": "Replacement laptops for field service dispatch team.",
+    "supplier": {
+      "supplierNumber": "SUP-2048",
+      "supplierName": "Northwind Technology Supplies",
+      "supplierSite": "DALLAS",
+      "acknowledgmentChannel": "JSON",
+      "paymentTerms": "Net 30"
+    },
+    "shipToLocation": "Dallas Service Depot",
+    "lines": [
+      {
+        "lineNumber": 1,
+        "itemNumber": "LAPTOP-14-PRO",
+        "description": "14 inch field service laptop",
+        "quantity": 2,
+        "unitPrice": 1450.0,
+        "chargeAccount": "01-4100-62110-0000"
+      },
+      {
+        "lineNumber": 2,
+        "itemNumber": "DOCK-USB-C",
+        "description": "USB-C field dock",
+        "quantity": 2,
+        "unitPrice": 180.0,
+        "chargeAccount": "01-4100-62110-0000"
+      }
+    ]
+  },
+  "supplierAcknowledgment": {
+    "acknowledgmentNumber": "ACK-PO-100245",
+    "supplierStatus": "ACCEPTED",
+    "confirmedDeliveryDate": "2026-07-08"
+  },
+  "receipt": {
+    "receiptNumber": "RCV-700245",
+    "receiptDate": "2026-07-09",
+    "receivedLines": [
+      {
+        "lineNumber": 1,
+        "quantityReceived": 2
+      },
+      {
+        "lineNumber": 2,
+        "quantityReceived": 2
+      }
+    ]
+  },
+  "invoice": {
+    "invoiceNumber": "INV-NT-88420",
+    "invoiceDate": "2026-07-10",
+    "supplierNumber": "SUP-2048",
+    "taxAmount": 260.8,
+    "lines": [
+      {
+        "lineNumber": 1,
+        "quantity": 2,
+        "unitPrice": 1450.0
+      },
+      {
+        "lineNumber": 2,
+        "quantity": 2,
+        "unitPrice": 180.0
+      }
+    ]
+  },
+  "payment": {
+    "paymentMethod": "ACH",
+    "bankAccountToken": "BANK-TOKEN-SUP-2048",
+    "paymentDate": "2026-08-09"
+  },
+  "accounting": {
+    "ledger": "Vision Operations Primary Ledger",
+    "expenseAccount": "01-4100-62110-0000",
+    "apLiabilityAccount": "01-0000-21100-0000",
+    "cashAccount": "01-0000-11100-0000"
+  }
+}

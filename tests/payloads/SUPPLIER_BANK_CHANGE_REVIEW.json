@@ -1,0 +1,11 @@
+{
+  "requestId": "SUPPLIER_BANK_CHANGE_REVIEW-REQ-1001",
+  "capabilityCode": "SUPPLIER_BANK_CHANGE_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Assess bank account changes, fraud risk, verification evidence, and approval requirements.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

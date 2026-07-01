@@ -1,0 +1,10 @@
+{
+  "recipeCode": "PAYROLL_HDL_LOAD_TRIAGE_RECIPE",
+  "knowledgeBase": "HCM_PAYROLL_KB",
+  "query": {
+    "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Validate HDL payloads, submit data load, monitor status, and classify errors",
+    "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+    "maxResults": 8,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

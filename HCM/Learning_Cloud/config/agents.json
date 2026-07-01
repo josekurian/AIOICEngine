@@ -1,0 +1,25 @@
+{
+  "moduleCode": "LEARNING",
+  "agents": [
+    {
+      "name": "Learning Compliance Agent",
+      "toolScope": "LEARNING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Skill-based Learning Agent",
+      "toolScope": "LEARNING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Certification Monitor Agent",
+      "toolScope": "LEARNING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Content Ingestion Agent",
+      "toolScope": "LEARNING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

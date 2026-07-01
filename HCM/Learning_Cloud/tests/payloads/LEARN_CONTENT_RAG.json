@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LEARN_CONTENT_RAG-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "LEARNING",
+  "useCaseCode": "LEARN_CONTENT_RAG",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Learning Content RAG Assistant for Learning Cloud. Answer course, certification, and policy questions from indexed learning documents.",
+  "payload": {
+    "moduleName": "Learning Cloud",
+    "sampleObject": "Courses",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Answer course, certification, and policy questions from indexed learning documents. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "LEARNING LEARN_CONTENT_RAG Learning Content RAG Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

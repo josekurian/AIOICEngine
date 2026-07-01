@@ -1,0 +1,94 @@
+{
+  "agentName": "FieldServiceRouteOptimizationAgent",
+  "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+  "name": "Field Service Route Optimization Agent",
+  "endpoint": "/agent/aioic/marketplace/field_service_route_optimization/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "WRITE_RISK",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "marketplace": {
+    "listingId": "MP-CX-005",
+    "domain": "CX",
+    "agentType": "AGENTIC",
+    "priority": "P2",
+    "buyer": "Field service dispatch and operations teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE",
+    "fusionObjects": [
+      "Work Order",
+      "Technician",
+      "Route",
+      "Service Appointment",
+      "SLA"
+    ],
+    "kpis": [
+      "On-time arrival rate",
+      "Travel time reduction",
+      "SLA breach reduction"
+    ]
+  },
+  "purpose": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+  "description": "Marketplace-ready CX agent for Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "FaultCaptureTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+    "Detect route disruption",
+    "Recommend schedule resequencing",
+    "Suggest reassignment",
+    "Route dispatcher approval before update"
+  ],
+  "sampleRequest": {
+    "requestId": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION-REQ-1001",
+    "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+    "mode": "SUBMIT_WITH_APPROVAL",
+    "riskLevel": "WRITE_RISK",
+    "userprompt": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-CX-005",
+      "domain": "CX",
+      "agentType": "AGENTIC",
+      "fusionObjects": [
+        "Work Order",
+        "Technician",
+        "Route",
+        "Service Appointment",
+        "SLA"
+      ],
+      "requestedOutcome": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Field service dispatch and operations teams",
+        "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Field Service Route Optimization Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "FieldServiceRouteOptimizationAgent",
+    "marketplaceListingId": "MP-CX-005",
+    "recommendedActions": [
+      "Detect route disruption",
+      "Recommend schedule resequencing",
+      "Suggest reassignment",
+      "Route dispatcher approval before update"
+    ],
+    "kpis": [
+      "On-time arrival rate",
+      "Travel time reduction",
+      "SLA breach reduction"
+    ]
+  }
+}

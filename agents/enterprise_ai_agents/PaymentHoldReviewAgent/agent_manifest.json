@@ -1,0 +1,35 @@
+{
+  "agentName": "PaymentHoldReviewAgent",
+  "capabilityCode": "PAYMENT_HOLD_REVIEW",
+  "name": "Payment Hold Review",
+  "endpoint": "/agent/aioic/payment_hold_review/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Payment hold analysis and release recommendation",
+  "description": "Review payment holds, required evidence, risk, owner, and approval readiness for release.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PAYMENT_HOLD_REVIEW-REQ-1001",
+    "capabilityCode": "PAYMENT_HOLD_REVIEW",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Review payment holds, required evidence, risk, owner, and approval readiness for release.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Payment Hold Review completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "PaymentHoldReviewAgent"
+  }
+}

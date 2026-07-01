@@ -1,0 +1,21 @@
+{
+  "module": "OIC Integration Governance",
+  "application": "Common",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "Common_OIC_INTEGRATION_GOVERNANCE_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/common/oic_integration_governance/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

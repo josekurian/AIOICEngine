@@ -1,0 +1,24 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-006",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 Order Visibility",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "ERP Order Management",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "SalesOrder",
+  "userprompt": "Dry-run order, shipment, and invoice visibility for CX users.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-006",
+    "sourceObjectId": "ORDER-WAVE1-006",
+    "customerId": "ACCT-WAVE1-006",
+    "requestedAction": "Analyze order visibility",
+    "correlationId": "CX-CORR-PHASE3-WF006",
+    "integrationPayload": {
+      "orderNumber": "ORDER-WAVE1-006",
+      "accountNumber": "ACCT-WAVE1-006"
+    }
+  }
+}

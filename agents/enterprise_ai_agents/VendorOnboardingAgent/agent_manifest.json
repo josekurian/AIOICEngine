@@ -1,0 +1,35 @@
+{
+  "agentName": "VendorOnboardingAgent",
+  "capabilityCode": "VENDOR_ONBOARDING_AUTOMATION",
+  "name": "Vendor Onboarding Automation",
+  "endpoint": "/agent/aioic/vendor_onboarding/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Supplier onboarding, document collection, and validation",
+  "description": "Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "VENDOR_ONBOARDING_AUTOMATION-REQ-1001",
+    "capabilityCode": "VENDOR_ONBOARDING_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Vendor Onboarding Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "VendorOnboardingAgent"
+  }
+}

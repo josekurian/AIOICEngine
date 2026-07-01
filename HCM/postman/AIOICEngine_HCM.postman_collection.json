@@ -1,0 +1,1906 @@
+{
+  "info": {
+    "name": "AIOICEngine HCM Extension",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CORE_HR - Employee 360 Data Quality Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CORE_HR_EMPLOYEE_360-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CORE_HR\",\n  \"useCaseCode\": \"CORE_HR_EMPLOYEE_360\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Employee 360 Data Quality Audit for Core HR (Global Human Resources). Audit worker, assignment, contact, document, and legislative data before downstream integration.\",\n  \"payload\": {\n    \"moduleName\": \"Core HR (Global Human Resources)\",\n    \"sampleObject\": \"Workers\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Audit worker, assignment, contact, document, and legislative data before downstream integration. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CORE_HR CORE_HR_EMPLOYEE_360 Employee 360 Data Quality Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CORE_HR - New Hire Integration Orchestration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CORE_HR_NEW_HIRE_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CORE_HR\",\n  \"useCaseCode\": \"CORE_HR_NEW_HIRE_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"New Hire Integration Orchestration for Core HR (Global Human Resources). Detect new-hire Atom events and synchronize validated employee data to payroll, IAM, service desk, and downstream apps.\",\n  \"payload\": {\n    \"moduleName\": \"Core HR (Global Human Resources)\",\n    \"sampleObject\": \"Workers\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Detect new-hire Atom events and synchronize validated employee data to payroll, IAM, service desk, and downstream apps. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CORE_HR CORE_HR_NEW_HIRE_SYNC New Hire Integration Orchestration\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CORE_HR - Termination Event Automation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CORE_HR_TERMINATION_EVENT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CORE_HR\",\n  \"useCaseCode\": \"CORE_HR_TERMINATION_EVENT\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Termination Event Automation for Core HR (Global Human Resources). Validate termination dates, active assignments, pending actions, access removal, and downstream notifications.\",\n  \"payload\": {\n    \"moduleName\": \"Core HR (Global Human Resources)\",\n    \"sampleObject\": \"Workers\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate termination dates, active assignments, pending actions, access removal, and downstream notifications. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CORE_HR CORE_HR_TERMINATION_EVENT Termination Event Automation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CORE_HR - DFF/EFF Mapping Recommendation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CORE_HR_DFF_EFF_MAPPING-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CORE_HR\",\n  \"useCaseCode\": \"CORE_HR_DFF_EFF_MAPPING\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"DFF/EFF Mapping Recommendation for Core HR (Global Human Resources). Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations.\",\n  \"payload\": {\n    \"moduleName\": \"Core HR (Global Human Resources)\",\n    \"sampleObject\": \"Workers\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CORE_HR CORE_HR_DFF_EFF_MAPPING DFF/EFF Mapping Recommendation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_STRUCTURES - Organization Hierarchy Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WF_STRUCT_HIERARCHY_AUDIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_STRUCTURES\",\n  \"useCaseCode\": \"WF_STRUCT_HIERARCHY_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Organization Hierarchy Audit for Workforce Structures. Validate legal entity, business unit, department, job, and position hierarchy consistency.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Structures\",\n    \"sampleObject\": \"Legal Entities\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate legal entity, business unit, department, job, and position hierarchy consistency. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_STRUCTURES WF_STRUCT_HIERARCHY_AUDIT Organization Hierarchy Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_STRUCTURES - Position Change Event Processing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WF_STRUCT_POSITION_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_STRUCTURES\",\n  \"useCaseCode\": \"WF_STRUCT_POSITION_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Position Change Event Processing for Workforce Structures. Process position changes and notify downstream workforce planning and finance systems.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Structures\",\n    \"sampleObject\": \"Legal Entities\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Process position changes and notify downstream workforce planning and finance systems. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_STRUCTURES WF_STRUCT_POSITION_SYNC Position Change Event Processing\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_STRUCTURES - Security Impact Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WF_STRUCT_SECURITY_IMPACT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_STRUCTURES\",\n  \"useCaseCode\": \"WF_STRUCT_SECURITY_IMPACT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Security Impact Analysis for Workforce Structures. Detect structure changes that impact data roles, person security profiles, and reporting scopes.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Structures\",\n    \"sampleObject\": \"Legal Entities\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Detect structure changes that impact data roles, person security profiles, and reporting scopes. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_STRUCTURES WF_STRUCT_SECURITY_IMPACT Security Impact Analysis\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_STRUCTURES - Lookup and Crosswalk Optimization",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WF_STRUCT_LOOKUP_OPTIMIZE-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_STRUCTURES\",\n  \"useCaseCode\": \"WF_STRUCT_LOOKUP_OPTIMIZE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Lookup and Crosswalk Optimization for Workforce Structures. Analyze department/job/location crosswalk lookups and recommend consolidation or correction.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Structures\",\n    \"sampleObject\": \"Legal Entities\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Analyze department/job/location crosswalk lookups and recommend consolidation or correction. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_STRUCTURES WF_STRUCT_LOOKUP_OPTIMIZE Lookup and Crosswalk Optimization\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_LIFECYCLE - Hire-to-Payroll Readiness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LIFECYCLE_HIRE_TO_PAYROLL-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_LIFECYCLE\",\n  \"useCaseCode\": \"LIFECYCLE_HIRE_TO_PAYROLL\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Hire-to-Payroll Readiness for Workforce Lifecycle Management. Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Lifecycle Management\",\n    \"sampleObject\": \"Hires\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_LIFECYCLE LIFECYCLE_HIRE_TO_PAYROLL Hire-to-Payroll Readiness\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_LIFECYCLE - Transfer Synchronization",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LIFECYCLE_TRANSFER_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_LIFECYCLE\",\n  \"useCaseCode\": \"LIFECYCLE_TRANSFER_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Transfer Synchronization for Workforce Lifecycle Management. Coordinate transfer updates across HCM, payroll costing, security roles, and external systems.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Lifecycle Management\",\n    \"sampleObject\": \"Hires\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Coordinate transfer updates across HCM, payroll costing, security roles, and external systems. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_LIFECYCLE LIFECYCLE_TRANSFER_SYNC Transfer Synchronization\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_LIFECYCLE - Promotion Compensation Impact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LIFECYCLE_PROMOTION_COMP-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_LIFECYCLE\",\n  \"useCaseCode\": \"LIFECYCLE_PROMOTION_COMP\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Promotion Compensation Impact for Workforce Lifecycle Management. Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Lifecycle Management\",\n    \"sampleObject\": \"Hires\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_LIFECYCLE LIFECYCLE_PROMOTION_COMP Promotion Compensation Impact\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_LIFECYCLE - Termination Checklist Automation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LIFECYCLE_TERMINATION_CHECKLIST-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_LIFECYCLE\",\n  \"useCaseCode\": \"LIFECYCLE_TERMINATION_CHECKLIST\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Termination Checklist Automation for Workforce Lifecycle Management. Generate termination workflow, final pay dependencies, access removal and downstream notifications.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Lifecycle Management\",\n    \"sampleObject\": \"Hires\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Generate termination workflow, final pay dependencies, access removal and downstream notifications. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_LIFECYCLE LIFECYCLE_TERMINATION_CHECKLIST Termination Checklist Automation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "ABSENCE_MANAGEMENT - Accrual Balance Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-ABSENCE_ACCRUAL_AUDIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"ABSENCE_MANAGEMENT\",\n  \"useCaseCode\": \"ABSENCE_ACCRUAL_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Accrual Balance Audit for Absence Management. Compare expected and actual accrual balances and identify policy deviations.\",\n  \"payload\": {\n    \"moduleName\": \"Absence Management\",\n    \"sampleObject\": \"Absences\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Compare expected and actual accrual balances and identify policy deviations. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"ABSENCE_MANAGEMENT ABSENCE_ACCRUAL_AUDIT Accrual Balance Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "ABSENCE_MANAGEMENT - Absence-to-Payroll Impact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-ABSENCE_PAYROLL_IMPACT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"ABSENCE_MANAGEMENT\",\n  \"useCaseCode\": \"ABSENCE_PAYROLL_IMPACT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Absence-to-Payroll Impact for Absence Management. Identify approved and pending absences that affect payroll calculations.\",\n  \"payload\": {\n    \"moduleName\": \"Absence Management\",\n    \"sampleObject\": \"Absences\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Identify approved and pending absences that affect payroll calculations. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"ABSENCE_MANAGEMENT ABSENCE_PAYROLL_IMPACT Absence-to-Payroll Impact\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "ABSENCE_MANAGEMENT - Leave Policy RAG Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-ABSENCE_POLICY_QA-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"ABSENCE_MANAGEMENT\",\n  \"useCaseCode\": \"ABSENCE_POLICY_QA\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Leave Policy RAG Assistant for Absence Management. Answer leave policy questions using RAG over absence policies and country rules.\",\n  \"payload\": {\n    \"moduleName\": \"Absence Management\",\n    \"sampleObject\": \"Absences\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Answer leave policy questions using RAG over absence policies and country rules. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"ABSENCE_MANAGEMENT ABSENCE_POLICY_QA Leave Policy RAG Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "ABSENCE_MANAGEMENT - Absence Exception Remediation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-ABSENCE_EXCEPTION_REMEDIATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"ABSENCE_MANAGEMENT\",\n  \"useCaseCode\": \"ABSENCE_EXCEPTION_REMEDIATION\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Absence Exception Remediation for Absence Management. Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors.\",\n  \"payload\": {\n    \"moduleName\": \"Absence Management\",\n    \"sampleObject\": \"Absences\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"ABSENCE_MANAGEMENT ABSENCE_EXCEPTION_REMEDIATION Absence Exception Remediation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PAYROLL - Payroll Pre-run Readiness Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PAYROLL_PRE_RUN_AUDIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PAYROLL\",\n  \"useCaseCode\": \"PAYROLL_PRE_RUN_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Payroll Pre-run Readiness Audit for Payroll. Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows.\",\n  \"payload\": {\n    \"moduleName\": \"Payroll\",\n    \"sampleObject\": \"Payroll Flows\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PAYROLL PAYROLL_PRE_RUN_AUDIT Payroll Pre-run Readiness Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PAYROLL - Submit Payroll Flow with Approval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PAYROLL_FLOW_SUBMIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PAYROLL\",\n  \"useCaseCode\": \"PAYROLL_FLOW_SUBMIT\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Submit Payroll Flow with Approval for Payroll. Submit payroll flows only after validation and human approval gates.\",\n  \"payload\": {\n    \"moduleName\": \"Payroll\",\n    \"sampleObject\": \"Payroll Flows\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Submit payroll flows only after validation and human approval gates. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PAYROLL PAYROLL_FLOW_SUBMIT Submit Payroll Flow with Approval\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PAYROLL - Payroll-to-GL Reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PAYROLL_RECONCILIATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PAYROLL\",\n  \"useCaseCode\": \"PAYROLL_RECONCILIATION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Payroll-to-GL Reconciliation for Payroll. Reconcile payroll results, costing, payments, and GL posting extracts.\",\n  \"payload\": {\n    \"moduleName\": \"Payroll\",\n    \"sampleObject\": \"Payroll Flows\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Reconcile payroll results, costing, payments, and GL posting extracts. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PAYROLL PAYROLL_RECONCILIATION Payroll-to-GL Reconciliation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PAYROLL - Payroll Variance Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PAYROLL_VARIANCE_ANALYSIS-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PAYROLL\",\n  \"useCaseCode\": \"PAYROLL_VARIANCE_ANALYSIS\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Payroll Variance Analysis for Payroll. Explain earning, deduction, tax, net pay, and department-level variances.\",\n  \"payload\": {\n    \"moduleName\": \"Payroll\",\n    \"sampleObject\": \"Payroll Flows\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Explain earning, deduction, tax, net pay, and department-level variances. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PAYROLL PAYROLL_VARIANCE_ANALYSIS Payroll Variance Analysis\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PAYROLL - Payroll Integration Fault Remediation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PAYROLL_FAULT_REMEDIATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PAYROLL\",\n  \"useCaseCode\": \"PAYROLL_FAULT_REMEDIATION\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Payroll Integration Fault Remediation for Payroll. Diagnose failed payroll integrations and suggest or execute safe retries.\",\n  \"payload\": {\n    \"moduleName\": \"Payroll\",\n    \"sampleObject\": \"Payroll Flows\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Diagnose failed payroll integrations and suggest or execute safe retries. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PAYROLL PAYROLL_FAULT_REMEDIATION Payroll Integration Fault Remediation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "BENEFITS - Open Enrollment Readiness Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-BENEFITS_OPEN_ENROLLMENT_AUDIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"BENEFITS\",\n  \"useCaseCode\": \"BENEFITS_OPEN_ENROLLMENT_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Open Enrollment Readiness Audit for Benefits. Validate program setup, rates, eligibility, communications, and carrier file readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Benefits\",\n    \"sampleObject\": \"Programs\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate program setup, rates, eligibility, communications, and carrier file readiness. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"BENEFITS BENEFITS_OPEN_ENROLLMENT_AUDIT Open Enrollment Readiness Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "BENEFITS - Life Event Processing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-BENEFITS_LIFE_EVENT_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"BENEFITS\",\n  \"useCaseCode\": \"BENEFITS_LIFE_EVENT_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Life Event Processing for Benefits. Review and synchronize life event updates to benefits, payroll deductions, and carriers.\",\n  \"payload\": {\n    \"moduleName\": \"Benefits\",\n    \"sampleObject\": \"Programs\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Review and synchronize life event updates to benefits, payroll deductions, and carriers. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"BENEFITS BENEFITS_LIFE_EVENT_SYNC Life Event Processing\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "BENEFITS - Carrier File Reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-BENEFITS_CARRIER_RECON-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"BENEFITS\",\n  \"useCaseCode\": \"BENEFITS_CARRIER_RECON\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Carrier File Reconciliation for Benefits. Compare HCM enrollments and carrier acknowledgments; detect missing, extra, or mismatched records.\",\n  \"payload\": {\n    \"moduleName\": \"Benefits\",\n    \"sampleObject\": \"Programs\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Compare HCM enrollments and carrier acknowledgments; detect missing, extra, or mismatched records. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"BENEFITS BENEFITS_CARRIER_RECON Carrier File Reconciliation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "BENEFITS - Benefits Deduction Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-BENEFITS_DEDUCTION_VALIDATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"BENEFITS\",\n  \"useCaseCode\": \"BENEFITS_DEDUCTION_VALIDATION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Benefits Deduction Validation for Benefits. Validate benefit deduction elements against enrollment elections and payroll deductions.\",\n  \"payload\": {\n    \"moduleName\": \"Benefits\",\n    \"sampleObject\": \"Programs\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate benefit deduction elements against enrollment elections and payroll deductions. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"BENEFITS BENEFITS_DEDUCTION_VALIDATION Benefits Deduction Validation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "COMPENSATION - Compensation Cycle Readiness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-COMP_CYCLE_READINESS-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"COMPENSATION\",\n  \"useCaseCode\": \"COMP_CYCLE_READINESS\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Compensation Cycle Readiness for Compensation Management. Validate eligibility, budgets, performance ratings, manager hierarchy, and approval chain readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Compensation Management\",\n    \"sampleObject\": \"Salary\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate eligibility, budgets, performance ratings, manager hierarchy, and approval chain readiness. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"COMPENSATION COMP_CYCLE_READINESS Compensation Cycle Readiness\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "COMPENSATION - Salary Change Integration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-COMP_SALARY_CHANGE_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"COMPENSATION\",\n  \"useCaseCode\": \"COMP_SALARY_CHANGE_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Salary Change Integration for Compensation Management. Validate approved salary changes and prepare payroll-effective handoff.\",\n  \"payload\": {\n    \"moduleName\": \"Compensation Management\",\n    \"sampleObject\": \"Salary\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate approved salary changes and prepare payroll-effective handoff. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"COMPENSATION COMP_SALARY_CHANGE_SYNC Salary Change Integration\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "COMPENSATION - Bonus Allocation Reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-COMP_BONUS_RECON-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"COMPENSATION\",\n  \"useCaseCode\": \"COMP_BONUS_RECON\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Bonus Allocation Reconciliation for Compensation Management. Reconcile approved bonuses to payroll element entries and GL cost centers.\",\n  \"payload\": {\n    \"moduleName\": \"Compensation Management\",\n    \"sampleObject\": \"Salary\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Reconcile approved bonuses to payroll element entries and GL cost centers. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"COMPENSATION COMP_BONUS_RECON Bonus Allocation Reconciliation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "COMPENSATION - Pay Equity Exception Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-COMP_PAY_EQUITY_REVIEW-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"COMPENSATION\",\n  \"useCaseCode\": \"COMP_PAY_EQUITY_REVIEW\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Pay Equity Exception Review for Compensation Management. Use AI-assisted analytics to flag anomalies and route sensitive findings for human review.\",\n  \"payload\": {\n    \"moduleName\": \"Compensation Management\",\n    \"sampleObject\": \"Salary\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Use AI-assisted analytics to flag anomalies and route sensitive findings for human review. for Compensation Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"COMPENSATION COMP_PAY_EQUITY_REVIEW Pay Equity Exception Review\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PERFORMANCE_MANAGEMENT - Performance Cycle Readiness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PERF_CYCLE_READINESS-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PERFORMANCE_MANAGEMENT\",\n  \"useCaseCode\": \"PERF_CYCLE_READINESS\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Performance Cycle Readiness for Performance Management. Validate templates, eligibility, goals, manager assignments, and communication readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Performance Management\",\n    \"sampleObject\": \"Goals\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate templates, eligibility, goals, manager assignments, and communication readiness. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PERFORMANCE_MANAGEMENT PERF_CYCLE_READINESS Performance Cycle Readiness\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PERFORMANCE_MANAGEMENT - Rating-to-Compensation Sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PERF_RATING_COMP_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PERFORMANCE_MANAGEMENT\",\n  \"useCaseCode\": \"PERF_RATING_COMP_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Rating-to-Compensation Sync for Performance Management. Validate performance ratings for compensation planning integration.\",\n  \"payload\": {\n    \"moduleName\": \"Performance Management\",\n    \"sampleObject\": \"Goals\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate performance ratings for compensation planning integration. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PERFORMANCE_MANAGEMENT PERF_RATING_COMP_SYNC Rating-to-Compensation Sync\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PERFORMANCE_MANAGEMENT - Goal Quality Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PERF_GOAL_QUALITY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PERFORMANCE_MANAGEMENT\",\n  \"useCaseCode\": \"PERF_GOAL_QUALITY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Goal Quality Review for Performance Management. Evaluate goals for clarity, measurability, alignment, and policy compliance.\",\n  \"payload\": {\n    \"moduleName\": \"Performance Management\",\n    \"sampleObject\": \"Goals\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Evaluate goals for clarity, measurability, alignment, and policy compliance. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PERFORMANCE_MANAGEMENT PERF_GOAL_QUALITY Goal Quality Review\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "PERFORMANCE_MANAGEMENT - Performance Process Exception Monitor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-PERF_EXCEPTION_MONITOR-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"PERFORMANCE_MANAGEMENT\",\n  \"useCaseCode\": \"PERF_EXCEPTION_MONITOR\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Performance Process Exception Monitor for Performance Management. Track overdue reviews, missing participants, and approval bottlenecks.\",\n  \"payload\": {\n    \"moduleName\": \"Performance Management\",\n    \"sampleObject\": \"Goals\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Track overdue reviews, missing participants, and approval bottlenecks. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"PERFORMANCE_MANAGEMENT PERF_EXCEPTION_MONITOR Performance Process Exception Monitor\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TALENT_REVIEW - Talent Review Prep Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TALENT_REVIEW_PREP-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TALENT_REVIEW\",\n  \"useCaseCode\": \"TALENT_REVIEW_PREP\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Talent Review Prep Assistant for Talent Review. Prepare talent review packs using performance, skills, career, and learning signals.\",\n  \"payload\": {\n    \"moduleName\": \"Talent Review\",\n    \"sampleObject\": \"Talent Reviews\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Prepare talent review packs using performance, skills, career, and learning signals. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TALENT_REVIEW TALENT_REVIEW_PREP Talent Review Prep Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TALENT_REVIEW - Succession Gap Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TALENT_SUCCESSION_GAP-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TALENT_REVIEW\",\n  \"useCaseCode\": \"TALENT_SUCCESSION_GAP\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Succession Gap Analysis for Talent Review. Find critical roles without successors and recommend actions based on skills and readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Talent Review\",\n    \"sampleObject\": \"Talent Reviews\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Find critical roles without successors and recommend actions based on skills and readiness. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TALENT_REVIEW TALENT_SUCCESSION_GAP Succession Gap Analysis\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TALENT_REVIEW - Talent Pool Synchronization",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TALENT_POOL_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TALENT_REVIEW\",\n  \"useCaseCode\": \"TALENT_POOL_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Talent Pool Synchronization for Talent Review. Synchronize curated talent pools to learning campaigns and leadership programs.\",\n  \"payload\": {\n    \"moduleName\": \"Talent Review\",\n    \"sampleObject\": \"Talent Reviews\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Synchronize curated talent pools to learning campaigns and leadership programs. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TALENT_REVIEW TALENT_POOL_SYNC Talent Pool Synchronization\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TALENT_REVIEW - Retention Insight Summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TALENT_RETENTION_INSIGHTS-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TALENT_REVIEW\",\n  \"useCaseCode\": \"TALENT_RETENTION_INSIGHTS\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Retention Insight Summary for Talent Review. Summarize retention risk indicators and route sensitive recommendations to HR leaders.\",\n  \"payload\": {\n    \"moduleName\": \"Talent Review\",\n    \"sampleObject\": \"Talent Reviews\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Summarize retention risk indicators and route sensitive recommendations to HR leaders. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TALENT_REVIEW TALENT_RETENTION_INSIGHTS Retention Insight Summary\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CAREER_DEVELOPMENT - Skills Gap Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CAREER_SKILLS_GAP-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CAREER_DEVELOPMENT\",\n  \"useCaseCode\": \"CAREER_SKILLS_GAP\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Skills Gap Analysis for Career Development. Compare target roles to worker skills and recommend learning/development steps.\",\n  \"payload\": {\n    \"moduleName\": \"Career Development\",\n    \"sampleObject\": \"Career Paths\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Compare target roles to worker skills and recommend learning/development steps. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CAREER_DEVELOPMENT CAREER_SKILLS_GAP Skills Gap Analysis\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CAREER_DEVELOPMENT - Career-to-Learning Sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CAREER_LEARNING_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CAREER_DEVELOPMENT\",\n  \"useCaseCode\": \"CAREER_LEARNING_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Career-to-Learning Sync for Career Development. Create learning recommendations from career goals and skills gaps.\",\n  \"payload\": {\n    \"moduleName\": \"Career Development\",\n    \"sampleObject\": \"Career Paths\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Create learning recommendations from career goals and skills gaps. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CAREER_DEVELOPMENT CAREER_LEARNING_SYNC Career-to-Learning Sync\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CAREER_DEVELOPMENT - Opportunity Match Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CAREER_OPPORTUNITY_MATCH-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CAREER_DEVELOPMENT\",\n  \"useCaseCode\": \"CAREER_OPPORTUNITY_MATCH\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Opportunity Match Assistant for Career Development. Match employees to gigs, mentors, roles, and development journeys.\",\n  \"payload\": {\n    \"moduleName\": \"Career Development\",\n    \"sampleObject\": \"Career Paths\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Match employees to gigs, mentors, roles, and development journeys. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CAREER_DEVELOPMENT CAREER_OPPORTUNITY_MATCH Opportunity Match Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "CAREER_DEVELOPMENT - Career Policy RAG Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-CAREER_PATH_RAG_QA-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"CAREER_DEVELOPMENT\",\n  \"useCaseCode\": \"CAREER_PATH_RAG_QA\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Career Policy RAG Assistant for Career Development. Answer employee career policy questions using curated HR knowledge.\",\n  \"payload\": {\n    \"moduleName\": \"Career Development\",\n    \"sampleObject\": \"Career Paths\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Answer employee career policy questions using curated HR knowledge. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"CAREER_DEVELOPMENT CAREER_PATH_RAG_QA Career Policy RAG Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "RECRUITING - Requisition Intake Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-REC_REQ_INTAKE-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"RECRUITING\",\n  \"useCaseCode\": \"REC_REQ_INTAKE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Requisition Intake Validation for Recruiting Cloud. Validate job requisition data, approvals, job/position alignment, and posting readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Recruiting Cloud\",\n    \"sampleObject\": \"Requisitions\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate job requisition data, approvals, job/position alignment, and posting readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"RECRUITING REC_REQ_INTAKE Requisition Intake Validation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "RECRUITING - Candidate Integration Sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-REC_CANDIDATE_SYNC-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"RECRUITING\",\n  \"useCaseCode\": \"REC_CANDIDATE_SYNC\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Candidate Integration Sync for Recruiting Cloud. Synchronize candidate and application updates with external job portals and assessment providers.\",\n  \"payload\": {\n    \"moduleName\": \"Recruiting Cloud\",\n    \"sampleObject\": \"Requisitions\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Synchronize candidate and application updates with external job portals and assessment providers. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"RECRUITING REC_CANDIDATE_SYNC Candidate Integration Sync\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "RECRUITING - Offer Validation Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-REC_OFFER_VALIDATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"RECRUITING\",\n  \"useCaseCode\": \"REC_OFFER_VALIDATION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Offer Validation Assistant for Recruiting Cloud. Validate offer compensation, grade, location, approvals, and downstream hire readiness.\",\n  \"payload\": {\n    \"moduleName\": \"Recruiting Cloud\",\n    \"sampleObject\": \"Requisitions\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate offer compensation, grade, location, approvals, and downstream hire readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"RECRUITING REC_OFFER_VALIDATION Offer Validation Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "RECRUITING - Candidate-to-Hire Handoff",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-REC_HIRE_HANDOFF-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"RECRUITING\",\n  \"useCaseCode\": \"REC_HIRE_HANDOFF\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Candidate-to-Hire Handoff for Recruiting Cloud. Coordinate conversion from accepted offer to worker creation and onboarding journeys.\",\n  \"payload\": {\n    \"moduleName\": \"Recruiting Cloud\",\n    \"sampleObject\": \"Requisitions\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Coordinate conversion from accepted offer to worker creation and onboarding journeys. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"RECRUITING REC_HIRE_HANDOFF Candidate-to-Hire Handoff\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "LEARNING - Compliance Training Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LEARN_COMPLIANCE_ASSIGN-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"LEARNING\",\n  \"useCaseCode\": \"LEARN_COMPLIANCE_ASSIGN\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Compliance Training Assignment for Learning Cloud. Identify employees requiring compliance training and prepare assignment actions.\",\n  \"payload\": {\n    \"moduleName\": \"Learning Cloud\",\n    \"sampleObject\": \"Courses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Identify employees requiring compliance training and prepare assignment actions. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"LEARNING LEARN_COMPLIANCE_ASSIGN Compliance Training Assignment\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "LEARNING - Certification Expiry Monitor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LEARN_CERT_EXPIRY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"LEARNING\",\n  \"useCaseCode\": \"LEARN_CERT_EXPIRY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Certification Expiry Monitor for Learning Cloud. Detect expiring certifications and notify employees/managers.\",\n  \"payload\": {\n    \"moduleName\": \"Learning Cloud\",\n    \"sampleObject\": \"Courses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Detect expiring certifications and notify employees/managers. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"LEARNING LEARN_CERT_EXPIRY Certification Expiry Monitor\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "LEARNING - Skills-based Learning Recommendation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LEARN_SKILL_RECOMMEND-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"LEARNING\",\n  \"useCaseCode\": \"LEARN_SKILL_RECOMMEND\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Skills-based Learning Recommendation for Learning Cloud. Recommend learning based on skills gaps, role changes, and career goals.\",\n  \"payload\": {\n    \"moduleName\": \"Learning Cloud\",\n    \"sampleObject\": \"Courses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Recommend learning based on skills gaps, role changes, and career goals. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"LEARNING LEARN_SKILL_RECOMMEND Skills-based Learning Recommendation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "LEARNING - Learning Content RAG Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-LEARN_CONTENT_RAG-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"LEARNING\",\n  \"useCaseCode\": \"LEARN_CONTENT_RAG\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Learning Content RAG Assistant for Learning Cloud. Answer course, certification, and policy questions from indexed learning documents.\",\n  \"payload\": {\n    \"moduleName\": \"Learning Cloud\",\n    \"sampleObject\": \"Courses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Answer course, certification, and policy questions from indexed learning documents. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"LEARNING LEARN_CONTENT_RAG Learning Content RAG Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TIME_AND_LABOR - Time Card Approval Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TL_TIME_CARD_AUDIT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TIME_AND_LABOR\",\n  \"useCaseCode\": \"TL_TIME_CARD_AUDIT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Time Card Approval Audit for Time and Labor. Find missing, rejected, late, or unapproved time cards before payroll cutoff.\",\n  \"payload\": {\n    \"moduleName\": \"Time and Labor\",\n    \"sampleObject\": \"Time Cards\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Find missing, rejected, late, or unapproved time cards before payroll cutoff. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TIME_AND_LABOR TL_TIME_CARD_AUDIT Time Card Approval Audit\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TIME_AND_LABOR - Overtime Policy Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TL_OVERTIME_VALIDATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TIME_AND_LABOR\",\n  \"useCaseCode\": \"TL_OVERTIME_VALIDATION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Overtime Policy Validation for Time and Labor. Validate overtime and shift premiums against policy and worker eligibility.\",\n  \"payload\": {\n    \"moduleName\": \"Time and Labor\",\n    \"sampleObject\": \"Time Cards\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Validate overtime and shift premiums against policy and worker eligibility. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TIME_AND_LABOR TL_OVERTIME_VALIDATION Overtime Policy Validation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TIME_AND_LABOR - Time-to-Payroll Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TL_PAYROLL_TRANSFER-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TIME_AND_LABOR\",\n  \"useCaseCode\": \"TL_PAYROLL_TRANSFER\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Time-to-Payroll Transfer for Time and Labor. Prepare and validate approved time data for payroll transfer.\",\n  \"payload\": {\n    \"moduleName\": \"Time and Labor\",\n    \"sampleObject\": \"Time Cards\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Prepare and validate approved time data for payroll transfer. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TIME_AND_LABOR TL_PAYROLL_TRANSFER Time-to-Payroll Transfer\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "TIME_AND_LABOR - Schedule Exception Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-TL_SCHEDULE_EXCEPTION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"TIME_AND_LABOR\",\n  \"useCaseCode\": \"TL_SCHEDULE_EXCEPTION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Schedule Exception Analysis for Time and Labor. Detect scheduling profile issues, missed punches, and labor costing anomalies.\",\n  \"payload\": {\n    \"moduleName\": \"Time and Labor\",\n    \"sampleObject\": \"Time Cards\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Detect scheduling profile issues, missed punches, and labor costing anomalies. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"TIME_AND_LABOR TL_SCHEDULE_EXCEPTION Schedule Exception Analysis\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_HEALTH_SAFETY - Safety Incident Triage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WHS_INCIDENT_TRIAGE-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_HEALTH_SAFETY\",\n  \"useCaseCode\": \"WHS_INCIDENT_TRIAGE\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Safety Incident Triage for Workforce Health and Safety. Classify incidents, recommend next actions, and route severe cases to safety teams.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Health and Safety\",\n    \"sampleObject\": \"Incidents\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Classify incidents, recommend next actions, and route severe cases to safety teams. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_HEALTH_SAFETY WHS_INCIDENT_TRIAGE Safety Incident Triage\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_HEALTH_SAFETY - Corrective Action Monitor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WHS_CORRECTIVE_ACTION_MONITOR-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_HEALTH_SAFETY\",\n  \"useCaseCode\": \"WHS_CORRECTIVE_ACTION_MONITOR\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Corrective Action Monitor for Workforce Health and Safety. Track overdue corrective actions and escalate unresolved safety risks.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Health and Safety\",\n    \"sampleObject\": \"Incidents\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Track overdue corrective actions and escalate unresolved safety risks. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_HEALTH_SAFETY WHS_CORRECTIVE_ACTION_MONITOR Corrective Action Monitor\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_HEALTH_SAFETY - Safety Training Linkage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WHS_TRAINING_LINK-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_HEALTH_SAFETY\",\n  \"useCaseCode\": \"WHS_TRAINING_LINK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Safety Training Linkage for Workforce Health and Safety. Recommend or assign safety training based on incident category and policy.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Health and Safety\",\n    \"sampleObject\": \"Incidents\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Recommend or assign safety training based on incident category and policy. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_HEALTH_SAFETY WHS_TRAINING_LINK Safety Training Linkage\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "WORKFORCE_HEALTH_SAFETY - Safety Compliance Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-WHS_COMPLIANCE_REPORT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"WORKFORCE_HEALTH_SAFETY\",\n  \"useCaseCode\": \"WHS_COMPLIANCE_REPORT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Safety Compliance Report for Workforce Health and Safety. Generate compliance summary across incidents, actions, and training completion.\",\n  \"payload\": {\n    \"moduleName\": \"Workforce Health and Safety\",\n    \"sampleObject\": \"Incidents\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Generate compliance summary across incidents, actions, and training completion. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"WORKFORCE_HEALTH_SAFETY WHS_COMPLIANCE_REPORT Safety Compliance Report\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "EMPLOYEE_EXPERIENCE - Onboarding Journey Automation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-EXP_ONBOARDING_JOURNEY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"EMPLOYEE_EXPERIENCE\",\n  \"useCaseCode\": \"EXP_ONBOARDING_JOURNEY\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Onboarding Journey Automation for Employee Experience (Journeys / ME). Launch and monitor onboarding journeys based on hire events and role/location context.\",\n  \"payload\": {\n    \"moduleName\": \"Employee Experience (Journeys / ME)\",\n    \"sampleObject\": \"Journeys\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Launch and monitor onboarding journeys based on hire events and role/location context. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"EMPLOYEE_EXPERIENCE EXP_ONBOARDING_JOURNEY Onboarding Journey Automation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "EMPLOYEE_EXPERIENCE - Offboarding Journey Automation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-EXP_OFFBOARDING_JOURNEY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"EMPLOYEE_EXPERIENCE\",\n  \"useCaseCode\": \"EXP_OFFBOARDING_JOURNEY\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Offboarding Journey Automation for Employee Experience (Journeys / ME). Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys.\",\n  \"payload\": {\n    \"moduleName\": \"Employee Experience (Journeys / ME)\",\n    \"sampleObject\": \"Journeys\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"EMPLOYEE_EXPERIENCE EXP_OFFBOARDING_JOURNEY Offboarding Journey Automation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "EMPLOYEE_EXPERIENCE - Employee Experience Copilot",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-EXP_EMPLOYEE_COPILOT-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"EMPLOYEE_EXPERIENCE\",\n  \"useCaseCode\": \"EXP_EMPLOYEE_COPILOT\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Employee Experience Copilot for Employee Experience (Journeys / ME). Answer employee questions and invoke safe self-service actions through OIC tools.\",\n  \"payload\": {\n    \"moduleName\": \"Employee Experience (Journeys / ME)\",\n    \"sampleObject\": \"Journeys\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Answer employee questions and invoke safe self-service actions through OIC tools. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"EMPLOYEE_EXPERIENCE EXP_EMPLOYEE_COPILOT Employee Experience Copilot\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "EMPLOYEE_EXPERIENCE - Journey Completion Analytics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-EXP_JOURNEY_ANALYTICS-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"EMPLOYEE_EXPERIENCE\",\n  \"useCaseCode\": \"EXP_JOURNEY_ANALYTICS\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Journey Completion Analytics for Employee Experience (Journeys / ME). Analyze journey completion rates, bottlenecks, and overdue tasks.\",\n  \"payload\": {\n    \"moduleName\": \"Employee Experience (Journeys / ME)\",\n    \"sampleObject\": \"Journeys\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Analyze journey completion rates, bottlenecks, and overdue tasks. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"EMPLOYEE_EXPERIENCE EXP_JOURNEY_ANALYTICS Journey Completion Analytics\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "HR_HELP_DESK - HR Case Triage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-HD_CASE_TRIAGE-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"HR_HELP_DESK\",\n  \"useCaseCode\": \"HD_CASE_TRIAGE\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"HR Case Triage for HR Help Desk. Classify HR help desk cases, suggest category, severity, ownership, and next actions.\",\n  \"payload\": {\n    \"moduleName\": \"HR Help Desk\",\n    \"sampleObject\": \"Service Requests\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Classify HR help desk cases, suggest category, severity, ownership, and next actions. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"HR_HELP_DESK HD_CASE_TRIAGE HR Case Triage\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "HR_HELP_DESK - Knowledge Article Answering",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-HD_KNOWLEDGE_ANSWER-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"HR_HELP_DESK\",\n  \"useCaseCode\": \"HD_KNOWLEDGE_ANSWER\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Knowledge Article Answering for HR Help Desk. Use RAG over HR policies and help desk articles to draft answers.\",\n  \"payload\": {\n    \"moduleName\": \"HR Help Desk\",\n    \"sampleObject\": \"Service Requests\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Use RAG over HR policies and help desk articles to draft answers. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"HR_HELP_DESK HD_KNOWLEDGE_ANSWER Knowledge Article Answering\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "HR_HELP_DESK - SLA Escalation Monitor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-HD_SLA_ESCALATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"HR_HELP_DESK\",\n  \"useCaseCode\": \"HD_SLA_ESCALATION\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"SLA Escalation Monitor for HR Help Desk. Monitor breached or at-risk HR service requests and escalate appropriately.\",\n  \"payload\": {\n    \"moduleName\": \"HR Help Desk\",\n    \"sampleObject\": \"Service Requests\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Monitor breached or at-risk HR service requests and escalate appropriately. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"HR_HELP_DESK HD_SLA_ESCALATION SLA Escalation Monitor\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "HR_HELP_DESK - Case Root Cause Analytics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-HD_CASE_ROOT_CAUSE-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"HR_HELP_DESK\",\n  \"useCaseCode\": \"HD_CASE_ROOT_CAUSE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Case Root Cause Analytics for HR Help Desk. Group cases by root cause and recommend automation opportunities.\",\n  \"payload\": {\n    \"moduleName\": \"HR Help Desk\",\n    \"sampleObject\": \"Service Requests\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Group cases by root cause and recommend automation opportunities. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"HR_HELP_DESK HD_CASE_ROOT_CAUSE Case Root Cause Analytics\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "SECURITY_ROLE_MANAGEMENT - HCM Role Access Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-SEC_ROLE_ACCESS_REVIEW-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"SECURITY_ROLE_MANAGEMENT\",\n  \"useCaseCode\": \"SEC_ROLE_ACCESS_REVIEW\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"HCM Role Access Review for Security and Role Management. Review role assignments, sensitive privileges, terminated users, and over-broad access.\",\n  \"payload\": {\n    \"moduleName\": \"Security and Role Management\",\n    \"sampleObject\": \"Job Roles\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Review role assignments, sensitive privileges, terminated users, and over-broad access. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"SECURITY_ROLE_MANAGEMENT SEC_ROLE_ACCESS_REVIEW HCM Role Access Review\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "SECURITY_ROLE_MANAGEMENT - Security Migration Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-SEC_SECURITY_MIGRATION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"SECURITY_ROLE_MANAGEMENT\",\n  \"useCaseCode\": \"SEC_SECURITY_MIGRATION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Security Migration Assistant for Security and Role Management. Compare source and target security roles and generate migration/reconciliation checklist.\",\n  \"payload\": {\n    \"moduleName\": \"Security and Role Management\",\n    \"sampleObject\": \"Job Roles\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Compare source and target security roles and generate migration/reconciliation checklist. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"SECURITY_ROLE_MANAGEMENT SEC_SECURITY_MIGRATION Security Migration Assistant\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "SECURITY_ROLE_MANAGEMENT - Segregation of Duties Detection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-SEC_SOD_DETECTION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"SECURITY_ROLE_MANAGEMENT\",\n  \"useCaseCode\": \"SEC_SOD_DETECTION\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Segregation of Duties Detection for Security and Role Management. Detect incompatible role combinations and route exceptions to compliance owners.\",\n  \"payload\": {\n    \"moduleName\": \"Security and Role Management\",\n    \"sampleObject\": \"Job Roles\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Detect incompatible role combinations and route exceptions to compliance owners. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"SECURITY_ROLE_MANAGEMENT SEC_SOD_DETECTION Segregation of Duties Detection\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "SECURITY_ROLE_MANAGEMENT - Role Request Human Approval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-SEC_ROLE_REQUEST_APPROVAL-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"SECURITY_ROLE_MANAGEMENT\",\n  \"useCaseCode\": \"SEC_ROLE_REQUEST_APPROVAL\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Role Request Human Approval for Security and Role Management. Evaluate requested role assignment and route high-risk changes for approval.\",\n  \"payload\": {\n    \"moduleName\": \"Security and Role Management\",\n    \"sampleObject\": \"Job Roles\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Evaluate requested role assignment and route high-risk changes for approval. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"SECURITY_ROLE_MANAGEMENT SEC_ROLE_REQUEST_APPROVAL Role Request Human Approval\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "REPORTING_ANALYTICS - Report and Extract Discovery",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-RPT_REPORT_DISCOVERY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"REPORTING_ANALYTICS\",\n  \"useCaseCode\": \"RPT_REPORT_DISCOVERY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Report and Extract Discovery for Reporting and Analytics. Catalog reports, extracts, subject areas, parameters, owners, and downstream consumers.\",\n  \"payload\": {\n    \"moduleName\": \"Reporting and Analytics\",\n    \"sampleObject\": \"OTBI Analyses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Catalog reports, extracts, subject areas, parameters, owners, and downstream consumers. for Reporting and Analytics using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"REPORTING_ANALYTICS RPT_REPORT_DISCOVERY Report and Extract Discovery\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "REPORTING_ANALYTICS - HCM Extract Execution",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-RPT_EXTRACT_EXECUTION-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"REPORTING_ANALYTICS\",\n  \"useCaseCode\": \"RPT_EXTRACT_EXECUTION\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"HCM Extract Execution for Reporting and Analytics. Run or monitor HCM extracts and summarize output, failures, or missing files.\",\n  \"payload\": {\n    \"moduleName\": \"Reporting and Analytics\",\n    \"sampleObject\": \"OTBI Analyses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Run or monitor HCM extracts and summarize output, failures, or missing files. for Reporting and Analytics using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"REPORTING_ANALYTICS RPT_EXTRACT_EXECUTION HCM Extract Execution\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "REPORTING_ANALYTICS - Executive HCM Summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-RPT_EXECUTIVE_SUMMARY-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"REPORTING_ANALYTICS\",\n  \"useCaseCode\": \"RPT_EXECUTIVE_SUMMARY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Executive HCM Summary for Reporting and Analytics. Generate HCM executive summaries from module KPIs, exceptions, and trends.\",\n  \"payload\": {\n    \"moduleName\": \"Reporting and Analytics\",\n    \"sampleObject\": \"OTBI Analyses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Generate HCM executive summaries from module KPIs, exceptions, and trends. for Reporting and Analytics using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"REPORTING_ANALYTICS RPT_EXECUTIVE_SUMMARY Executive HCM Summary\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "REPORTING_ANALYTICS - Analytics Reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{hcm_agent_runtime_url}}",
+          "host": [
+            "{{hcm_agent_runtime_url}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"HCM-RPT_ANALYTICS_RECON-001\",\n  \"conversationId\": \"HCM-MODULE-TEST-2026-001\",\n  \"moduleCode\": \"REPORTING_ANALYTICS\",\n  \"useCaseCode\": \"RPT_ANALYTICS_RECON\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"businessUnit\": \"US Operations\",\n  \"legalEmployer\": \"Vision Corporation\",\n  \"personNumber\": \"100245\",\n  \"assignmentNumber\": \"E100245-1\",\n  \"userprompt\": \"Analytics Reconciliation for Reporting and Analytics. Compare report outputs against source REST/API extracts and flag data mismatches.\",\n  \"payload\": {\n    \"moduleName\": \"Reporting and Analytics\",\n    \"sampleObject\": \"OTBI Analyses\",\n    \"includeWarnings\": true,\n    \"generateExecutiveSummary\": true,\n    \"ragQuery\": {\n      \"SemanticSearchQuery\": \"Compare report outputs against source REST/API extracts and flag data mismatches. for Reporting and Analytics using Oracle HCM configuration, policies, integrations, and runbooks\",\n      \"TextSearchQuery\": \"REPORTING_ANALYTICS RPT_ANALYTICS_RECON Analytics Reconciliation\",\n      \"maxResults\": 8,\n      \"augmentResponseWithSurroundingTextChunksCount\": 2\n    }\n  }\n}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "status": "NEEDS_REVIEW",
+  "summary": "Primavera P6 integration readiness completed with mapping, schedule, and cost exceptions.",
+  "riskLevel": "MEDIUM",
+  "findings": [
+    {
+      "type": "UNMAPPED_ERP_TASK",
+      "count": 2,
+      "recommendation": "Create draft P6 activity mappings for ERP tasks CAP-10042.030 and CAP-10042.040."
+    },
+    {
+      "type": "CRITICAL_PATH_DRIFT",
+      "varianceDays": 9,
+      "recommendation": "Review P6 critical path activities before updating ERP forecast finish date."
+    },
+    {
+      "type": "COST_VARIANCE",
+      "variancePercent": 4.8,
+      "recommendation": "Reconcile ERP actual costs against P6 earned value before approving cost-to-complete changes."
+    }
+  ],
+  "approvalRequired": false,
+  "toolCallsUsed": [
+    "DISCOVER_ERP_PROJECT_CONTROLS_TOOL",
+    "DISCOVER_PRIMAVERA_P6_PROJECT_TOOL",
+    "VALIDATE_ERP_P6_MAPPING_TOOL",
+    "ANALYZE_P6_SCHEDULE_HEALTH_TOOL"
+  ],
+  "correlationId": "AIOIC-P6-REQ-1001"
+}

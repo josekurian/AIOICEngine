@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0021",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "AGENT_EVALUATION",
+  "capabilityName": "Agent Evaluation",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Agent Evaluation in ANALYZE_ONLY mode for sample AIOICEngine testing. Score agent decisions against expected outputs and safety policies.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ReleaseAgent",
+    "expectedTools": [
+      "EvaluateAgentRunTool"
+    ]
+  }
+}

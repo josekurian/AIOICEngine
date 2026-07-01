@@ -1,0 +1,21 @@
+{
+  "module": "Cost Management and Control",
+  "application": "ERP",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "ERP_COST_MANAGEMENT_AND_CONTROL_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/erp/cost_management_and_control/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

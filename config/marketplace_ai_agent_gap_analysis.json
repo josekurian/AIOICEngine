@@ -1,0 +1,679 @@
+{
+  "version": "1.0",
+  "generatedOn": "2026-06-29",
+  "purpose": "Evaluate gaps between current AIOICEngine Fusion Apps AI agent coverage and requested generative plus agentic Fusion Applications capabilities, then design new Marketplace AI Agent candidates.",
+  "inputs": {
+    "sourceAttachment": "/Users/josekurian/.codex/attachments/2fc60ba6-80c5-4dd9-82e3-ab218e470de7/pasted-text.txt",
+    "currentAgentCatalog": "config/enterprise_ai_agents_catalog.json",
+    "currentCatalogAgentCountAtEvaluation": 50,
+    "evaluationLens": [
+      "Generative summary and narrative capabilities",
+      "Agentic action-taking and guided workflow capabilities",
+      "Fusion module coverage across HCM, SCM, ERP, and CX",
+      "Marketplace packaging, repeatability, controls, and measurable outcomes"
+    ]
+  },
+  "gapSummary": [
+    {
+      "domain": "HCM",
+      "currentCoverage": [
+        "Payroll anomaly detection",
+        "Benefits eligibility review",
+        "Recruiting screening assist",
+        "Employee help desk triage",
+        "HCM document intake"
+      ],
+      "gaps": [
+        "Performance review narrative generation from raw performance signals",
+        "Interview summary, feedback, and next-step generation",
+        "Employee goal drafting aligned to organization objectives",
+        "End-to-end onboarding concierge with guided actions",
+        "Talent review next-best-action recommendations",
+        "Time-off eligibility and coverage planning"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "domain": "SCM",
+      "currentCoverage": [
+        "Purchase order matching",
+        "Procurement requisition validation",
+        "Sourcing event analysis",
+        "Spend policy compliance",
+        "Supplier identity and bank change review",
+        "Inventory, demand, quality, maintenance, and manufacturing agents"
+      ],
+      "gaps": [
+        "Purchase order synopsis generation for buyers and suppliers",
+        "Supplier negotiation summary and obligation extraction",
+        "Item description and catalog content generation from specifications",
+        "Real-time procurement policy advisor for buyer actions",
+        "Quote and order next-best-action support"
+      ],
+      "priority": "HIGH"
+    },
+    {
+      "domain": "ERP",
+      "currentCoverage": [
+        "Invoice intake, OCR, matching, posting readiness, duplicate detection, and AP close readiness",
+        "GL coding recommendation",
+        "Cash application and cash forecast impact",
+        "Project costing and billing readiness",
+        "Executive ops briefing"
+      ],
+      "gaps": [
+        "Business report narrative generation with context and recommendations",
+        "Project status narrative generation from raw project data",
+        "Cross-ledger reconciliation resolution workbench",
+        "Margin variance and pricing recommendation agent",
+        "Cross-finance document intake router beyond AP/HCM"
+      ],
+      "priority": "MEDIUM_HIGH"
+    },
+    {
+      "domain": "CX",
+      "currentCoverage": [
+        "Order-to-cash collections",
+        "Customer credit risk review"
+      ],
+      "gaps": [
+        "Service request summarization and handoff",
+        "Knowledge article drafting from common service cases",
+        "Customer success story generation from successful opportunities",
+        "Customer 360 assistant for support takeover and escalation",
+        "Field service route and priority optimization"
+      ],
+      "priority": "HIGH"
+    }
+  ],
+  "marketplaceAgentCandidates": [
+    {
+      "id": "MP-HCM-001",
+      "agentName": "PerformanceReviewNarrativeAgent",
+      "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+      "listingTitle": "HCM Performance Review Narrative Agent",
+      "domain": "HCM",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "HR operations, people managers, talent leaders",
+      "gapAddressed": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+      "fusionObjects": [
+        "Performance Document",
+        "Goals",
+        "Check-In",
+        "Feedback",
+        "Talent Profile"
+      ],
+      "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT",
+      "actions": [
+        "Generate review summary draft",
+        "Highlight strengths and development themes",
+        "Flag unsupported or risky language",
+        "Route manager approval before writeback"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Review drafting time saved",
+        "Manager edit distance",
+        "Policy language issue rate"
+      ]
+    },
+    {
+      "id": "MP-HCM-002",
+      "agentName": "InterviewFeedbackNextStepAgent",
+      "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+      "listingTitle": "Recruiting Interview Feedback and Next Steps Agent",
+      "domain": "HCM",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Recruiting operations and hiring managers",
+      "gapAddressed": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+      "fusionObjects": [
+        "Candidate",
+        "Interview",
+        "Job Requisition",
+        "Offer"
+      ],
+      "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE",
+      "actions": [
+        "Summarize interview panel notes",
+        "Draft candidate update",
+        "Recommend next recruiting action",
+        "Escalate compliance-sensitive feedback"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Candidate response cycle time",
+        "Recruiter drafting time saved",
+        "Feedback completeness score"
+      ]
+    },
+    {
+      "id": "MP-HCM-003",
+      "agentName": "EmployeeGoalCreationAgent",
+      "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+      "listingTitle": "Employee Goal Creation Agent",
+      "domain": "HCM",
+      "agentType": "GENERATIVE_AGENTIC",
+      "priority": "P1",
+      "buyer": "HR business partners and managers",
+      "gapAddressed": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+      "fusionObjects": [
+        "Worker",
+        "Goals",
+        "Performance Document",
+        "Organization Goal"
+      ],
+      "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE",
+      "actions": [
+        "Draft SMART goals",
+        "Map goals to organization objectives",
+        "Recommend success measures",
+        "Submit draft after manager approval"
+      ],
+      "riskLevel": "WRITE_RISK",
+      "approvalRequired": true,
+      "kpis": [
+        "Goal creation cycle time",
+        "Goal alignment score",
+        "Manager acceptance rate"
+      ]
+    },
+    {
+      "id": "MP-HCM-004",
+      "agentName": "OnboardingJourneyConciergeAgent",
+      "capabilityCode": "HCM_ONBOARDING_JOURNEY_CONCIERGE",
+      "listingTitle": "HCM Onboarding Journey Concierge Agent",
+      "domain": "HCM",
+      "agentType": "AGENTIC",
+      "priority": "P1",
+      "buyer": "HR shared services and onboarding teams",
+      "gapAddressed": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+      "fusionObjects": [
+        "Worker",
+        "Journey",
+        "Document Record",
+        "Checklist Task"
+      ],
+      "oicIntegrationPattern": "ORCHESTRATION_WORKFLOW + FUSION_HCM_ADAPTER + CALENDAR_CONNECTOR + APPROVAL_GATE",
+      "actions": [
+        "Explain onboarding tasks",
+        "Check missing documents",
+        "Create support case for blockers",
+        "Book orientation session after approval"
+      ],
+      "riskLevel": "WRITE_RISK",
+      "approvalRequired": true,
+      "kpis": [
+        "Onboarding task completion rate",
+        "New hire case volume reduction",
+        "Time to productivity"
+      ]
+    },
+    {
+      "id": "MP-HCM-005",
+      "agentName": "TimeOffCoverageAdvisorAgent",
+      "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+      "listingTitle": "Time-Off Eligibility and Coverage Advisor",
+      "domain": "HCM",
+      "agentType": "AGENTIC",
+      "priority": "P2",
+      "buyer": "HR operations and frontline managers",
+      "gapAddressed": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+      "fusionObjects": [
+        "Absence Request",
+        "Absence Balance",
+        "Work Schedule",
+        "Worker Assignment"
+      ],
+      "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE",
+      "actions": [
+        "Check eligibility and balance",
+        "Identify coverage conflicts",
+        "Recommend substitutes",
+        "Prepare manager decision summary"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Absence review time",
+        "Coverage conflict reduction",
+        "Policy exception rate"
+      ]
+    },
+    {
+      "id": "MP-SCM-001",
+      "agentName": "PurchaseOrderSynopsisAgent",
+      "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+      "listingTitle": "Purchase Order Synopsis Agent",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Procurement buyers and supplier collaboration teams",
+      "gapAddressed": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+      "fusionObjects": [
+        "Purchase Order",
+        "Supplier",
+        "PO Schedule",
+        "Procurement Contract"
+      ],
+      "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL",
+      "actions": [
+        "Summarize PO terms, delivery, amount, and risks",
+        "Generate supplier-facing synopsis",
+        "Highlight missing acknowledgments",
+        "Write audit event"
+      ],
+      "riskLevel": "READ_ONLY",
+      "approvalRequired": false,
+      "kpis": [
+        "Buyer review time",
+        "Supplier clarification volume",
+        "PO acknowledgment SLA"
+      ]
+    },
+    {
+      "id": "MP-SCM-002",
+      "agentName": "SupplierNegotiationSummaryAgent",
+      "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+      "listingTitle": "Supplier Negotiation Summary Agent",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Strategic sourcing and procurement leadership",
+      "gapAddressed": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+      "fusionObjects": [
+        "Negotiation",
+        "Supplier Response",
+        "Sourcing Event",
+        "Contract Clause"
+      ],
+      "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT",
+      "actions": [
+        "Summarize negotiation threads",
+        "Extract supplier concessions",
+        "Identify commercial risks",
+        "Recommend negotiation next steps"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Negotiation cycle time",
+        "Risk identification rate",
+        "Sourcing event closure time"
+      ]
+    },
+    {
+      "id": "MP-SCM-003",
+      "agentName": "ItemCatalogContentAgent",
+      "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+      "listingTitle": "Item Catalog Content Generation Agent",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Product information management and supply chain data teams",
+      "gapAddressed": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+      "fusionObjects": [
+        "Item",
+        "Item Class",
+        "Specification",
+        "Catalog"
+      ],
+      "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE",
+      "actions": [
+        "Generate item long description",
+        "Suggest searchable attributes",
+        "Detect duplicate or incomplete catalog data",
+        "Submit draft for data steward review"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Catalog enrichment throughput",
+        "Search success rate",
+        "Data steward acceptance rate"
+      ]
+    },
+    {
+      "id": "MP-SCM-004",
+      "agentName": "ProcurementPolicyAdvisorAgent",
+      "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+      "listingTitle": "Real-Time Procurement Policy Advisor",
+      "domain": "SCM",
+      "agentType": "AGENTIC",
+      "priority": "P2",
+      "buyer": "Procurement operations and compliance teams",
+      "gapAddressed": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+      "fusionObjects": [
+        "Requisition",
+        "Purchase Order",
+        "Supplier",
+        "Contract"
+      ],
+      "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER",
+      "actions": [
+        "Check supplier, category, spend, and contract rules",
+        "Recommend compliant buying path",
+        "Block high-risk action until approval",
+        "Create audit evidence"
+      ],
+      "riskLevel": "WRITE_RISK",
+      "approvalRequired": true,
+      "kpis": [
+        "Policy exception reduction",
+        "Maverick spend reduction",
+        "Approval rework reduction"
+      ]
+    },
+    {
+      "id": "MP-ERP-001",
+      "agentName": "BusinessReportNarrativeAgent",
+      "capabilityCode": "ERP_BUSINESS_REPORT_NARRATIVE",
+      "listingTitle": "ERP Business Report Narrative Agent",
+      "domain": "ERP",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Finance leadership, FP&A, accounting operations",
+      "gapAddressed": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+      "fusionObjects": [
+        "Financial Report",
+        "Ledger",
+        "Account Balance",
+        "Budget"
+      ],
+      "oicIntegrationPattern": "BIP_REPORT + FUSION_ERP_ADAPTER + ANALYTICS_CONTEXT",
+      "actions": [
+        "Generate variance narrative",
+        "Explain drivers and anomalies",
+        "Recommend follow-up actions",
+        "Prepare executive summary"
+      ],
+      "riskLevel": "READ_ONLY",
+      "approvalRequired": false,
+      "kpis": [
+        "Report commentary cycle time",
+        "Anomaly explanation coverage",
+        "Finance review efficiency"
+      ]
+    },
+    {
+      "id": "MP-ERP-002",
+      "agentName": "ProjectStatusNarrativeAgent",
+      "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+      "listingTitle": "Project Status Narrative Agent",
+      "domain": "ERP",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Project managers and PMO leaders",
+      "gapAddressed": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+      "fusionObjects": [
+        "Project",
+        "Project Cost",
+        "Project Billing",
+        "Milestone",
+        "Resource Assignment"
+      ],
+      "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE",
+      "actions": [
+        "Summarize schedule, cost, billing, and risk status",
+        "Flag blockers",
+        "Recommend recovery actions",
+        "Create stakeholder-ready draft"
+      ],
+      "riskLevel": "READ_ONLY",
+      "approvalRequired": false,
+      "kpis": [
+        "PM status report time saved",
+        "Risk visibility improvement",
+        "Stakeholder update consistency"
+      ]
+    },
+    {
+      "id": "MP-ERP-003",
+      "agentName": "ReconciliationResolutionWorkbenchAgent",
+      "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+      "listingTitle": "Reconciliation Resolution Workbench Agent",
+      "domain": "ERP",
+      "agentType": "AGENTIC",
+      "priority": "P2",
+      "buyer": "Accounting close and reconciliation teams",
+      "gapAddressed": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+      "fusionObjects": [
+        "Subledger Transaction",
+        "GL Balance",
+        "Bank Statement",
+        "Reconciliation Exception"
+      ],
+      "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE",
+      "actions": [
+        "Match transactions",
+        "Flag anomalies",
+        "Recommend resolution code",
+        "Create adjustment draft with approval"
+      ],
+      "riskLevel": "WRITE_RISK",
+      "approvalRequired": true,
+      "kpis": [
+        "Close cycle reduction",
+        "Auto-match rate",
+        "Exception aging reduction"
+      ]
+    },
+    {
+      "id": "MP-ERP-004",
+      "agentName": "MarginPricingRecommendationAgent",
+      "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+      "listingTitle": "Margin and Pricing Recommendation Agent",
+      "domain": "ERP",
+      "agentType": "PREDICTIVE_AGENTIC",
+      "priority": "P2",
+      "buyer": "Finance, revenue operations, pricing teams",
+      "gapAddressed": "Continuous margin analysis and recommended pricing adjustments.",
+      "fusionObjects": [
+        "Revenue",
+        "Cost",
+        "Price List",
+        "Customer",
+        "Product"
+      ],
+      "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE",
+      "actions": [
+        "Detect margin erosion",
+        "Recommend price or discount guardrail changes",
+        "Explain expected impact",
+        "Route pricing approval"
+      ],
+      "riskLevel": "CRITICAL",
+      "approvalRequired": true,
+      "kpis": [
+        "Margin leakage reduction",
+        "Pricing approval cycle time",
+        "Recommendation adoption rate"
+      ]
+    },
+    {
+      "id": "MP-CX-001",
+      "agentName": "ServiceRequestSummaryAgent",
+      "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+      "listingTitle": "CX Service Request Summary Agent",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Customer service operations and support teams",
+      "gapAddressed": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+      "fusionObjects": [
+        "Service Request",
+        "Interaction",
+        "Customer",
+        "Asset"
+      ],
+      "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT",
+      "actions": [
+        "Summarize case history",
+        "List open commitments",
+        "Suggest next support action",
+        "Prepare escalation brief"
+      ],
+      "riskLevel": "READ_ONLY",
+      "approvalRequired": false,
+      "kpis": [
+        "Average handle time reduction",
+        "Escalation handoff quality",
+        "First contact resolution support"
+      ]
+    },
+    {
+      "id": "MP-CX-002",
+      "agentName": "KnowledgeArticleDraftAgent",
+      "capabilityCode": "CX_KNOWLEDGE_ARTICLE_DRAFT",
+      "listingTitle": "Knowledge Article Draft Agent",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "priority": "P1",
+      "buyer": "Knowledge managers and customer support leaders",
+      "gapAddressed": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+      "fusionObjects": [
+        "Service Request",
+        "Knowledge Article",
+        "Product",
+        "Resolution"
+      ],
+      "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + KNOWLEDGE_BASE_RAG + APPROVAL_GATE",
+      "actions": [
+        "Cluster repeated service issues",
+        "Draft article title, symptoms, cause, and resolution",
+        "Suggest metadata and audience",
+        "Route knowledge manager approval"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Article drafting time saved",
+        "Self-service deflection rate",
+        "Article approval rate"
+      ]
+    },
+    {
+      "id": "MP-CX-003",
+      "agentName": "OpportunitySuccessStoryAgent",
+      "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+      "listingTitle": "Opportunity Success Story Agent",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "priority": "P2",
+      "buyer": "Sales enablement and marketing teams",
+      "gapAddressed": "Customer success stories and internal case studies generated from successful opportunities.",
+      "fusionObjects": [
+        "Opportunity",
+        "Account",
+        "Activity",
+        "Quote",
+        "Win/Loss Reason"
+      ],
+      "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE",
+      "actions": [
+        "Generate success story draft",
+        "Extract business value and proof points",
+        "Remove sensitive customer data",
+        "Route approval before publication"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Case study creation time",
+        "Sales enablement content reuse",
+        "Approval rejection rate"
+      ]
+    },
+    {
+      "id": "MP-CX-004",
+      "agentName": "Customer360HandoffAgent",
+      "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+      "listingTitle": "Customer 360 Handoff Assistant",
+      "domain": "CX",
+      "agentType": "AGENTIC",
+      "priority": "P1",
+      "buyer": "Customer service, account management, support operations",
+      "gapAddressed": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+      "fusionObjects": [
+        "Account",
+        "Contact",
+        "Order",
+        "Service Request",
+        "Interaction"
+      ],
+      "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT",
+      "actions": [
+        "Compile customer 360 packet",
+        "Summarize current risk and sentiment",
+        "Recommend handoff or escalation action",
+        "Create follow-up task draft"
+      ],
+      "riskLevel": "DRAFT",
+      "approvalRequired": true,
+      "kpis": [
+        "Handoff preparation time",
+        "Escalation context completeness",
+        "Customer repeat explanation reduction"
+      ]
+    },
+    {
+      "id": "MP-CX-005",
+      "agentName": "FieldServiceRouteOptimizationAgent",
+      "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+      "listingTitle": "Field Service Route Optimization Agent",
+      "domain": "CX",
+      "agentType": "AGENTIC",
+      "priority": "P2",
+      "buyer": "Field service dispatch and operations teams",
+      "gapAddressed": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+      "fusionObjects": [
+        "Work Order",
+        "Technician",
+        "Route",
+        "Service Appointment",
+        "SLA"
+      ],
+      "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE",
+      "actions": [
+        "Detect route disruption",
+        "Recommend schedule resequencing",
+        "Suggest reassignment",
+        "Route dispatcher approval before update"
+      ],
+      "riskLevel": "WRITE_RISK",
+      "approvalRequired": true,
+      "kpis": [
+        "On-time arrival rate",
+        "Travel time reduction",
+        "SLA breach reduction"
+      ]
+    }
+  ],
+  "marketplacePackaging": {
+    "standardListingFields": [
+      "listingTitle",
+      "domain",
+      "businessProblem",
+      "supportedFusionModules",
+      "integrationPatterns",
+      "requiredPrivileges",
+      "defaultMode",
+      "riskLevel",
+      "approvalModel",
+      "samplePayloads",
+      "KPIs",
+      "auditEvents",
+      "deploymentChecklist"
+    ],
+    "sharedControls": [
+      "Human approval for writeback, external communication, pricing, and HR-sensitive action",
+      "Grounding through Fusion source records, RAG policy documents, and knowledge graph relationships",
+      "PII, PHI, compensation, candidate, and customer data redaction controls where applicable",
+      "Global OIC fault handling with failed message capture and retry policy",
+      "Observability events with correlation id and business identifiers"
+    ]
+  }
+}

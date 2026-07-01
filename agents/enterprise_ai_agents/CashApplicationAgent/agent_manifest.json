@@ -1,0 +1,35 @@
+{
+  "agentName": "CashApplicationAgent",
+  "capabilityCode": "CASH_APPLICATION_AUTOMATION",
+  "name": "Cash Application Automation",
+  "endpoint": "/agent/aioic/cash_application/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Cash receipt matching and unapplied cash resolution",
+  "description": "Match receipts to invoices, deductions, remittances, and customer accounts.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "CASH_APPLICATION_AUTOMATION-REQ-1001",
+    "capabilityCode": "CASH_APPLICATION_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Match receipts to invoices, deductions, remittances, and customer accounts.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Cash Application Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "CashApplicationAgent"
+  }
+}

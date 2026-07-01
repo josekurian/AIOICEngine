@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCM Payroll Workspace Agent Request",
+  "type": "object",
+  "required": [
+    "requestId",
+    "conversationId",
+    "actionCode",
+    "userprompt"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string"
+    },
+    "conversationId": {
+      "type": "string"
+    },
+    "actionCode": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "ANALYZE_ONLY",
+        "CREATE_DRAFT",
+        "SUBMIT_WITH_APPROVAL",
+        "AUTO_EXECUTE_LOW_RISK"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "LOCAL",
+        "DEV",
+        "TEST",
+        "PROD"
+      ]
+    },
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "HCM_EXTRACT",
+        "FAST_FORMULA",
+        "BOTH",
+        "WORKSPACE"
+      ]
+    },
+    "extractName": {
+      "type": "string"
+    },
+    "formulaName": {
+      "type": "string"
+    },
+    "formulaType": {
+      "type": "string"
+    },
+    "approvalStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "APPROVED",
+        "REJECTED"
+      ]
+    },
+    "userprompt": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

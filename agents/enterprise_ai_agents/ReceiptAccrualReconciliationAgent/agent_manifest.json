@@ -1,0 +1,35 @@
+{
+  "agentName": "ReceiptAccrualReconciliationAgent",
+  "capabilityCode": "RECEIPT_ACCRUAL_RECONCILIATION",
+  "name": "Receipt Accrual Reconciliation",
+  "endpoint": "/agent/aioic/receipt_accrual_reconciliation/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Receipt, accrual, and uninvoiced receipt reconciliation",
+  "description": "Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "RECEIPT_ACCRUAL_RECONCILIATION-REQ-1001",
+    "capabilityCode": "RECEIPT_ACCRUAL_RECONCILIATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Receipt Accrual Reconciliation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ReceiptAccrualReconciliationAgent"
+  }
+}

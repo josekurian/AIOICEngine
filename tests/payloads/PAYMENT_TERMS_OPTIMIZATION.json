@@ -1,0 +1,11 @@
+{
+  "requestId": "PAYMENT_TERMS_OPTIMIZATION-REQ-1001",
+  "capabilityCode": "PAYMENT_TERMS_OPTIMIZATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate payment terms and identify early-payment discount or working-capital opportunities.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

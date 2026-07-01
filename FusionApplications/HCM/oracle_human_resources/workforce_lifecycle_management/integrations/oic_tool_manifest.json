@@ -1,0 +1,21 @@
+{
+  "module": "Workforce Lifecycle Management",
+  "application": "HCM",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "HCM_WORKFORCE_LIFECYCLE_MANAGEMENT_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/hcm/workforce_lifecycle_management/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

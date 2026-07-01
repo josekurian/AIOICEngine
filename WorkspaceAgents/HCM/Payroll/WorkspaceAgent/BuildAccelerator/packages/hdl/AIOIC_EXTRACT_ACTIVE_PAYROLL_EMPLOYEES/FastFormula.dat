@@ -1,0 +1,2 @@
+METADATA|FastFormula|SourceSystemOwner|SourceSystemId|EffectiveStartDate|FormulaName|FormulaTypeName|Description|FormulaText
+MERGE|FastFormula|AIOICENGINE|AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES|1951/01/01|AIOIC Extract Active Payroll Employees|Extract Rule|Return Y for active payroll employees selected for the extract.|AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES.ff

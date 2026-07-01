@@ -1,0 +1,33 @@
+{
+  "agentName": "ProcureToPayOrchestratorAgent",
+  "capabilityCode": "PROCURE_TO_PAY_OIC_FLOW",
+  "name": "Procure-to-Pay OIC Orchestrator",
+  "endpoint": "/agent/aioic/procure_to_pay/run",
+  "pattern": "PlanValidateExecuteWithApprovalGate",
+  "riskLevel": "DRAFT",
+  "defaultMode": "DRY_RUN",
+  "purpose": "Orchestrate requisition, approval, PO, supplier acknowledgment, receipt, invoice matching, payment, and GL closure across Oracle Fusion and external systems.",
+  "description": "Coordinates the end-to-end P2P process using OIC integration contracts, canonical transformations, governance checks, matching tolerances, and audit events.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "OICIntegrationInvokeTool",
+    "ObservabilityLogTool",
+    "FaultCaptureTool"
+  ],
+  "sampleProject": "SampleProjects/procure_to_pay_oic",
+  "sampleRequest": {
+    "requestId": "P2P-REQ-1001",
+    "capabilityCode": "PROCURE_TO_PAY_OIC_FLOW",
+    "mode": "DRY_RUN",
+    "payloadRef": "SampleProjects/procure_to_pay_oic/payloads/requisition_to_payment_success.json"
+  },
+  "sampleResponse": {
+    "status": "P2P_COMPLETED",
+    "summary": "Procure-to-pay flow completed through accounting closure in dry-run mode.",
+    "approvalRequired": false,
+    "agent": "ProcureToPayOrchestratorAgent"
+  }
+}

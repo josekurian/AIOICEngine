@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-WF_STRUCT_LOOKUP_OPTIMIZE-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_STRUCTURES",
+  "useCaseCode": "WF_STRUCT_LOOKUP_OPTIMIZE",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Lookup and Crosswalk Optimization for Workforce Structures. Analyze department/job/location crosswalk lookups and recommend consolidation or correction.",
+  "payload": {
+    "moduleName": "Workforce Structures",
+    "sampleObject": "Legal Entities",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Analyze department/job/location crosswalk lookups and recommend consolidation or correction. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_STRUCTURES WF_STRUCT_LOOKUP_OPTIMIZE Lookup and Crosswalk Optimization",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

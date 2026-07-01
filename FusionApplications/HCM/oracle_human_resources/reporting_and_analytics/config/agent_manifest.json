@@ -1,0 +1,21 @@
+{
+  "agent_name": "HCM_REPORTING_AND_ANALYTICS_AGENT",
+  "application": "HCM",
+  "group": "Oracle Human Resources",
+  "module": "Reporting and Analytics",
+  "endpoint": "/agent/fusion/hcm/reporting_and_analytics/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

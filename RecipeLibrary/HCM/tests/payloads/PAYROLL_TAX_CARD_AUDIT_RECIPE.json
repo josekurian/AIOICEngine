@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-PAYROLL_TAX_CARD_AUDIT_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_TAX_CARD_AUDIT_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Detect missing or invalid payroll tax calculation cards",
+  "payload": {
+    "payrollName": "US Biweekly Payroll",
+    "payPeriod": "2026-06-01 to 2026-06-15",
+    "country": "US"
+  }
+}

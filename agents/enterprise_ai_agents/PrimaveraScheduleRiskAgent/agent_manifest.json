@@ -1,0 +1,35 @@
+{
+  "agentName": "PrimaveraScheduleRiskAgent",
+  "capabilityCode": "PRIMAVERA_SCHEDULE_RISK_REVIEW",
+  "name": "Primavera Schedule Risk Review",
+  "endpoint": "/agent/aioic/primavera_schedule_risk/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Primavera P6 schedule risk and critical path review",
+  "description": "Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PRIMAVERA_SCHEDULE_RISK_REVIEW-REQ-1001",
+    "capabilityCode": "PRIMAVERA_SCHEDULE_RISK_REVIEW",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Primavera Schedule Risk Review completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "PrimaveraScheduleRiskAgent"
+  }
+}

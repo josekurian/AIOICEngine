@@ -1,0 +1,34 @@
+{
+  "moduleCode": "RECRUITING",
+  "name": "Recruiting Cloud",
+  "domain": "Talent Acquisition",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Recruiting_Cloud",
+  "primaryObjects": [
+    "Requisitions",
+    "Candidates",
+    "Applications",
+    "Interviews",
+    "Offers",
+    "Job Boards",
+    "Onboarding Handoff"
+  ],
+  "agents": [
+    "Recruiting Operations Agent",
+    "Candidate Screening Support Agent",
+    "Offer Validation Agent",
+    "Job Board Integration Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

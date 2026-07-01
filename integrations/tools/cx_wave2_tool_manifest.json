@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "phase": "Phase 4 - Service and Field Build Wave 2",
+  "tools": [
+    {
+      "name": "CXServiceRequestIntakeClassificationTool",
+      "integrationId": "CX-OIC-007",
+      "integrationCode": "AIOIC_CX_007_SERVICE_REQUEST_INTAKE_AND_CLASSIFICATION",
+      "method": "POST",
+      "path": "/tools/cx/service/intake-classify"
+    },
+    {
+      "name": "CXKnowledgeRecommendationResponseTool",
+      "integrationId": "CX-OIC-008",
+      "integrationCode": "AIOIC_CX_008_KNOWLEDGE_RECOMMENDATION_AND_RESPONSE_DRAFTING",
+      "method": "POST",
+      "path": "/tools/cx/service/knowledge-response"
+    },
+    {
+      "name": "CXEntitlementWarrantyVerificationTool",
+      "integrationId": "CX-OIC-009",
+      "integrationCode": "AIOIC_CX_009_ENTITLEMENT_AND_WARRANTY_VERIFICATION",
+      "method": "POST",
+      "path": "/tools/cx/service/entitlement-check"
+    },
+    {
+      "name": "CXFieldServiceDispatchSyncTool",
+      "integrationId": "CX-OIC-010",
+      "integrationCode": "AIOIC_CX_010_FIELD_SERVICE_DISPATCH_AND_WORK_ORDER_SYNC",
+      "method": "POST",
+      "path": "/tools/cx/field/dispatch-sync"
+    },
+    {
+      "name": "CXPartsAvailabilityReservationTool",
+      "integrationId": "CX-OIC-011",
+      "integrationCode": "AIOIC_CX_011_PARTS_AVAILABILITY_AND_RESERVATION",
+      "method": "POST",
+      "path": "/tools/cx/field/parts-availability"
+    },
+    {
+      "name": "CXSubscriptionActivationRenewalTool",
+      "integrationId": "CX-OIC-012",
+      "integrationCode": "AIOIC_CX_012_SUBSCRIPTION_ACTIVATION_AND_RENEWAL",
+      "method": "POST",
+      "path": "/tools/cx/subscriptions/activate-renew",
+      "requiresApproval": true
+    },
+    {
+      "name": "CXDigitalCustomerServiceDeflectionTool",
+      "integrationId": "CX-OIC-013",
+      "integrationCode": "AIOIC_CX_013_DIGITAL_CUSTOMER_SERVICE_DEFLECTION",
+      "method": "POST",
+      "path": "/tools/cx/digital-service/deflect"
+    }
+  ]
+}

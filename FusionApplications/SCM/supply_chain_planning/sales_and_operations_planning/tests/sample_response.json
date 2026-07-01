@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "SCM_SALES_AND_OPERATIONS_PLANNING_AGENT",
+  "module": "Sales and Operations Planning",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

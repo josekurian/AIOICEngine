@@ -1,0 +1,10 @@
+{
+  "recipeCode": "PAYROLL_RETRO_PAY_ANALYSIS_RECIPE",
+  "knowledgeBase": "HCM_PAYROLL_KB",
+  "query": {
+    "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Analyze retroactive changes and expected retro pay impact",
+    "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+    "maxResults": 8,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

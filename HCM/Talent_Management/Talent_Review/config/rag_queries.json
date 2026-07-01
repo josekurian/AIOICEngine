@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "TALENT_REVIEW_PREP",
+      "query": {
+        "SemanticSearchQuery": "Prepare talent review packs using performance, skills, career, and learning signals. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TALENT_REVIEW TALENT_REVIEW_PREP Talent Review Prep Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TALENT_SUCCESSION_GAP",
+      "query": {
+        "SemanticSearchQuery": "Find critical roles without successors and recommend actions based on skills and readiness. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TALENT_REVIEW TALENT_SUCCESSION_GAP Succession Gap Analysis",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TALENT_POOL_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Synchronize curated talent pools to learning campaigns and leadership programs. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TALENT_REVIEW TALENT_POOL_SYNC Talent Pool Synchronization",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TALENT_RETENTION_INSIGHTS",
+      "query": {
+        "SemanticSearchQuery": "Summarize retention risk indicators and route sensitive recommendations to HR leaders. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TALENT_REVIEW TALENT_RETENTION_INSIGHTS Retention Insight Summary",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

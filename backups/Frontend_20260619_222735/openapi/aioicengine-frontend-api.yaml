@@ -1,0 +1,1098 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine Frontend API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8099
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Generic HCM AI Automation
+      description: Routes an HCM module request to the correct AIOICEngine agent, module, recipe, or integration tool.
+      tags:
+        - HCM
+        - Agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "requestId": "REQ-1001",
+              "conversationId": "HCM-2026-001",
+              "module": "PAYROLL",
+              "capability": "PAYROLL_PRE_RUN_AUDIT",
+              "mode": "ANALYZE_ONLY",
+              "userprompt": "Validate payroll readiness for the current pay period.",
+              "payload": {
+                            "payrollName": "US Biweekly Payroll",
+                            "payPeriod": "2026-06-01 to 2026-06-15"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "NEEDS_REVIEW",
+                "summary": "Validation completed with blockers and warnings.",
+                "riskLevel": "MEDIUM",
+                "agentActions": [
+                                "Selected Payroll Validation Agent",
+                                "Checked RAG policy",
+                                "Prepared exception summary"
+                ]
+}
+  /agent/hcm/payroll/run:
+    post:
+      summary: Run Payroll Recipe or Agent
+      description: Runs payroll AI automation recipes including pre-run validation, reconciliation, flow monitoring, payslip explanation, and costing analysis.
+      tags:
+        - Payroll
+        - Recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "requestId": "PAY-REQ-1001",
+              "conversationId": "PAYROLL-JUNE-2026",
+              "recipeCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+              "mode": "ANALYZE_ONLY",
+              "payrollName": "US Biweekly Payroll",
+              "payload": {
+                            "includeCalculationCards": true,
+                            "includeTimeCards": true,
+                            "includeAbsences": true
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "NEEDS_REVIEW",
+                "summary": "4 unapproved time cards and 2 missing tax cards found.",
+                "exceptions": [
+                                {
+                                                "type": "TIME_CARD_PENDING",
+                                                "count": 4
+                                }
+                ],
+                "humanApprovalRequired": false
+}
+  /agent/hcm/benefits/run:
+    post:
+      summary: Run Benefits Recipe or Agent
+      description: Runs Benefits AI automation recipes such as carrier reconciliation, open enrollment readiness, life event audit, and payroll deduction sync.
+      tags:
+        - Benefits
+        - Recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "requestId": "BEN-REQ-2001",
+              "conversationId": "BEN-OE-2026",
+              "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+              "mode": "ANALYZE_ONLY",
+              "payload": {
+                            "programName": "US Benefits Program",
+                            "planYear": "2026"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "READY_WITH_WARNINGS",
+                "summary": "Open enrollment setup is mostly ready; 3 rate validation warnings found.",
+                "warnings": [
+                                "Missing communication template for one plan"
+                ]
+}
+  /agent/hcm/payroll/workspace/run:
+    post:
+      summary: Run Payroll Workspace Agent
+      description: Coordinates sub-agents for HCM Extracts, Fast Formulas, BIP Reports, troubleshooting, audit, and release tasks.
+      tags:
+        - Workspace
+        - Extract
+        - Formula
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "requestId": "WS-1001",
+              "action": "CREATE_EXTRACT_DESIGN",
+              "mode": "SUGGEST_ACTION",
+              "userprompt": "Create an extract design for payroll employee delta export to SFTP.",
+              "payload": {
+                            "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+                            "targetSystem": "Payroll Vendor"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DESIGN_READY",
+                "summary": "Extract design spec created with data groups, records, attributes, delivery and tests.",
+                "artifacts": [
+                                "extract_spec.json",
+                                "formula_requirements.md"
+                ]
+}
+  /tools/hcm/extract/submit:
+    post:
+      summary: Submit HCM Extract Flow
+      description: Submits an HCM Extract flow using OIC HCM Adapter, REST wrapper, or a configured HCM flow pattern tool.
+      tags:
+        - Extract
+        - OIC Tool
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+              "flowInstanceName": "AIOIC_PAYROLL_EMP_DELTA_20260615",
+              "parameters": {
+                            "EffectiveDate": "2026-06-15",
+                            "PayrollName": "US Biweekly Payroll"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "SUBMITTED",
+                "flowInstanceId": "300100987654321",
+                "flowInstanceName": "AIOIC_PAYROLL_EMP_DELTA_20260615"
+}
+  /tools/hcm/extract/runs/{flowInstanceId}:
+    get:
+      summary: Monitor HCM Extract Run
+      description: Returns status, checklist tasks, output document id, and errors for an HCM Extract flow instance.
+      tags:
+        - Extract
+        - Monitor
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "SUCCEEDED",
+                "flowInstanceId": "300100987654321",
+                "outputDocumentId": "UCMFA00012345",
+                "checklist": [
+                                {
+                                                "task": "Generate Data",
+                                                "status": "SUCCEEDED"
+                                }
+                ]
+}
+  /tools/hcm/extract/download:
+    post:
+      summary: Download HCM Extract Output
+      description: Downloads an extract output from UCM/WebCenter Content, SFTP, or the configured HCM Adapter extract-bulk operation.
+      tags:
+        - Extract
+        - UCM
+        - SFTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "outputDocumentId": "UCMFA00012345",
+              "deliveryType": "UCM",
+              "fileName": "payroll_delta_20260615.zip"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DOWNLOADED",
+                "localFile": "downloads/payroll_delta_20260615.zip",
+                "recordCount": 1250
+}
+  /tools/hcm/fast-formula/generate:
+    post:
+      summary: Generate Fast Formula Draft
+      description: Creates a Fast Formula draft from requirements and validates expected inputs, outputs, contexts, and DBIs.
+      tags:
+        - Fast Formula
+        - Generate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+              "formulaType": "Extract Rule",
+              "requirements": "Return Y for active payroll employees in the LDG and payroll period."
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DRAFT_CREATED",
+                "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+                "warnings": [
+                                "Validate DBI names in target pod before compile."
+                ]
+}
+  /tools/hcm/fast-formula/validate:
+    post:
+      summary: Validate Fast Formula
+      description: Performs static checks for common formula issues and optionally calls Fusion compile tooling when configured.
+      tags:
+        - Fast Formula
+        - Validate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+              "formulaText": "DEFAULT FOR PER_ASG_STATUS IS 'X'\nRETURN 'Y'"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "VALIDATED_WITH_WARNINGS",
+                "issues": [
+                                {
+                                                "severity": "WARN",
+                                                "message": "No explicit input section detected."
+                                }
+                ]
+}
+  /tools/hcm/fast-formula/diagnose:
+    post:
+      summary: Diagnose Formula Error
+      description: Classifies formula execution or compile errors and recommends fixes.
+      tags:
+        - Fast Formula
+        - Troubleshoot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "formulaName": "AIOIC_PAYROLL_RULE",
+              "errorText": "Uninitialized Variable used at line 24"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DIAGNOSED",
+                "rootCause": "UNINITIALIZED_VARIABLE",
+                "recommendedFix": "Add DEFAULT FOR or initialize variable before use."
+}
+  /tools/hcm/bip/run-report:
+    post:
+      summary: Run BIP Report
+      description: Runs a BI Publisher report for payroll or benefits extract support and returns document metadata.
+      tags:
+        - BIP
+        - Report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "reportPath": "/Custom/AIOIC/Payroll/PayrollAuditReport.xdo",
+              "parameters": {
+                            "P_PAYROLL_NAME": "US Biweekly Payroll",
+                            "P_EFFECTIVE_DATE": "2026-06-15"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "REPORT_READY",
+                "documentId": "BIP-10001",
+                "fileName": "PayrollAuditReport_20260615.csv"
+}
+  /tools/hcm/bip/deliver:
+    post:
+      summary: Deliver BIP Report Output
+      description: Delivers BIP output to OIC stage, SFTP, REST API, or downstream system.
+      tags:
+        - BIP
+        - Delivery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "documentId": "BIP-10001",
+              "target": "SFTP",
+              "fileName": "PayrollAuditReport_20260615.csv"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DELIVERED",
+                "target": "SFTP",
+                "ackId": "SFTP-ACK-10001"
+}
+  /tools/outbound/transform:
+    post:
+      summary: Transform Extract Output
+      description: Transforms HCM Extract or BIP output into target system format and validates schema, counts, and control totals.
+      tags:
+        - Outbound
+        - Transform
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "sourceFile": "downloads/payroll_delta.csv",
+              "mappingName": "PAYROLL_VENDOR_V1",
+              "targetFormat": "CSV"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "TRANSFORMED",
+                "outputFile": "outbound/payroll_vendor_v1.csv",
+                "sourceCount": 1250,
+                "targetCount": 1250
+}
+  /tools/outbound/deliver:
+    post:
+      summary: Deliver Outbound File or Payload
+      description: Sends transformed output to SFTP, REST, queue, object storage, or target business application.
+      tags:
+        - Outbound
+        - Delivery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "outputFile": "outbound/payroll_vendor_v1.csv",
+              "targetConnection": "PAYROLL_VENDOR_SFTP"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DELIVERED",
+                "deliveryId": "DLV-1001",
+                "targetAck": "ACCEPTED"
+}
+  /tools/outbound/reconcile:
+    post:
+      summary: Reconcile Outbound Integration
+      description: Compares source count, transformed count, delivered count, accepted count, rejected count, and control totals.
+      tags:
+        - Reconciliation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "runId": "RUN-1001",
+              "sourceCount": 1250,
+              "transformedCount": 1250,
+              "acceptedCount": 1248,
+              "rejectedCount": 2
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "RECONCILED_WITH_EXCEPTIONS",
+                "difference": 2,
+                "exceptions": [
+                                {
+                                                "code": "TARGET_REJECT",
+                                                "count": 2
+                                }
+                ]
+}
+  /tools/inbound/hdl/load:
+    post:
+      summary: Load HDL Inbound File
+      description: Uploads, imports, monitors, and summarizes HCM Data Loader files such as element entries or benefits data.
+      tags:
+        - Inbound
+        - HDL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "fileName": "ElementEntries_20260615.zip",
+              "loadType": "ElementEntry",
+              "validateOnly": false
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "COMPLETED_WITH_ERRORS",
+                "loadedRecords": 198,
+                "failedRecords": 2
+}
+  /tools/inbound/ack/process:
+    post:
+      summary: Process Target Acknowledgement
+      description: Processes downstream ACK files or API responses and triggers reconciliation and retry if needed.
+      tags:
+        - Inbound
+        - ACK
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "ackFile": "ack/payroll_vendor_ack_20260615.csv",
+              "relatedRunId": "RUN-1001"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "ACK_PROCESSED",
+                "accepted": 1248,
+                "rejected": 2,
+                "retryRequired": true
+}
+  /engines/rules/evaluate:
+    post:
+      summary: Evaluate AI Rules
+      description: Evaluates governance, approval, masking, risk, and retry rules for a selected HCM automation run.
+      tags:
+        - Rules
+        - Governance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "ruleSet": "HCM_PAYROLL_WRITE_GUARDRAILS",
+              "context": {
+                            "action": "SUBMIT_PAYROLL_FLOW",
+                            "riskLevel": "HIGH",
+                            "mode": "AUTO_EXECUTE_LOW_RISK"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "decision": "BLOCK",
+                "reason": "High-risk payroll action requires human approval."
+}
+  /engines/rules:
+    get:
+      summary: List Rulesets
+      description: Lists configured rulesets for payroll, benefits, security, masking, retry, and approval governance.
+      tags:
+        - Rules
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "rulesets": [
+                                "HCM_PAYROLL_WRITE_GUARDRAILS",
+                                "HCM_PII_MASKING",
+                                "HCM_RETRY_POLICY"
+                ]
+}
+  /engines/agents/create:
+    post:
+      summary: Create Agent Definition
+      description: Creates a draft agent definition, sub-agent routing model, tool manifest, and prompt template binding.
+      tags:
+        - Agent Factory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "agentName": "Payroll Extract Architect Agent",
+              "module": "Payroll",
+              "tools": [
+                            "SearchKnowledgeBaseTool",
+                            "ValidateExtractDefinitionTool"
+              ]
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "AGENT_DRAFT_CREATED",
+                "agentId": "AGT-1001"
+}
+  /engines/agents/run:
+    post:
+      summary: Run Agent
+      description: Runs a selected agent or sub-agent with a prompt, payload, and tool-selection policy.
+      tags:
+        - Agent Factory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "agentId": "AGT-1001",
+              "prompt": "Validate this extract design.",
+              "payload": {
+                            "extractName": "AIOIC_PAYROLL_DELTA"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "COMPLETED",
+                "summary": "Extract design validation completed."
+}
+  /engines/memory/query:
+    post:
+      summary: Query Memory
+      description: Searches project memory, past runs, decisions, error fixes, and implementation patterns.
+      tags:
+        - Memory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "query": "previous fixes for uninitialized variable formula errors",
+              "module": "Payroll"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "matches": [
+                                {
+                                                "title": "Formula DEFAULT FOR fix",
+                                                "confidence": 0.94
+                                }
+                ]
+}
+  /engines/memory/upsert:
+    post:
+      summary: Save Memory Item
+      description: Stores reusable error fixes, design decisions, approval outcomes, mapping rules, and RAG feedback.
+      tags:
+        - Memory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "memoryType": "ERROR_FIX",
+              "title": "Formula DEFAULT FOR fix",
+              "content": "Add DEFAULT FOR for nullable DBIs."
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "SAVED",
+                "memoryId": "MEM-1001"
+}
+  /rag/query:
+    post:
+      summary: Run RAG Query
+      description: Searches HCM payroll/benefits policies, extract runbooks, Fast Formula examples, and OIC troubleshooting documents.
+      tags:
+        - RAG
+        - Knowledge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "SemanticSearchQuery": "How should I troubleshoot HCM Extract output delivery failure?",
+              "TextSearchQuery": "HCM Extract delivery WebCenter SFTP failure",
+              "maxResults": 5,
+              "augmentResponseWithSurroundingTextChunksCount": 2
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "RESULTS_FOUND",
+                "results": [
+                                {
+                                                "source": "HCM Extract Runbook",
+                                                "snippet": "Check delivery option, UCM document id, and integration name."
+                                }
+                ]
+}
+  /kg/search:
+    post:
+      summary: Knowledge Graph Search
+      description: Searches relationships between integrations, extracts, formulas, reports, connections, schedules, packages, and errors.
+      tags:
+        - KG
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "entityType": "Integration",
+              "query": "Payroll Extract Bulk Receive dependencies"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "nodes": [
+                                {
+                                                "id": "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+                                                "type": "Integration"
+                                }
+                ],
+                "edges": [
+                                {
+                                                "from": "Integration",
+                                                "to": "Connection",
+                                                "label": "USES"
+                                }
+                ]
+}
+  /recipes/hcm/run:
+    post:
+      summary: Run HCM Recipe
+      description: Runs a recipe from the HCM Recipe Library, including Payroll and Benefits recipes.
+      tags:
+        - Recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+              "mode": "ANALYZE_ONLY",
+              "payload": {
+                            "payPeriod": "2026-06-01 to 2026-06-15"
+              }
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "COMPLETED",
+                "summary": "Payroll reconciliation completed with 2 exceptions."
+}
+  /oic/packages/import:
+    post:
+      summary: Import OIC Package
+      description: Imports a real exported OIC .par package when connected to OIC; mock mode returns a simulated import result.
+      tags:
+        - OIC
+        - Package
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "packageFile": "AIOIC_HCM_PAYROLL_OUTBOUND_PKG.par",
+              "mode": "VALIDATE_ONLY"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "VALIDATED",
+                "packageName": "AIOIC_HCM_PAYROLL_OUTBOUND_PKG"
+}
+  /oic/integrations/activate:
+    post:
+      summary: Activate OIC Integration
+      description: Activates a selected integration after connection configuration and validation.
+      tags:
+        - OIC
+        - Activation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "integrationId": "AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "ACTIVATED",
+                "integrationId": "AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000"
+}
+  /testing/run-suite:
+    post:
+      summary: Run Test Suite
+      description: Runs smoke, contract, RAG, agent-routing, and approval guardrail tests.
+      tags:
+        - Testing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "suite": "HCM_PAYROLL_CORE_SMOKE",
+              "mode": "MOCK"
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "PASSED",
+                "total": 18,
+                "passed": 18,
+                "failed": 0
+}
+  /observability/runs:
+    get:
+      summary: List Automation Runs
+      description: Lists recent automation runs, statuses, durations, agents, exceptions, and links to audit logs.
+      tags:
+        - Observability
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "runs": [
+                                {
+                                                "runId": "RUN-1001",
+                                                "status": "COMPLETED",
+                                                "durationMs": 1240,
+                                                "module": "Payroll"
+                                }
+                ]
+}
+  /observability/root-cause:
+    post:
+      summary: Root Cause Analysis
+      description: Performs RCA on integration errors, extract failures, formula errors, and delivery/reconciliation issues.
+      tags:
+        - RCA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "runId": "RUN-1001",
+              "errorText": "Target rejected two records due to invalid department code."
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "DIAGNOSED",
+                "rootCause": "REFERENCE_DATA_MISMATCH",
+                "recommendedFix": "Update department mapping lookup and retry rejected records."
+}
+  /approvals/create:
+    post:
+      summary: Create Human Approval Request
+      description: Creates a human-in-the-loop approval request for high-risk payroll or benefits actions.
+      tags:
+        - Approvals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "action": "SUBMIT_PAYROLL_FLOW",
+              "riskLevel": "HIGH",
+              "summary": "Submit Calculate Payroll flow for US Biweekly Payroll."
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "PENDING_APPROVAL",
+                "approvalId": "APR-1001"
+}
+  /approvals/decision:
+    post:
+      summary: Submit Approval Decision
+      description: Approves or rejects a pending automation action.
+      tags:
+        - Approvals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+{
+              "approvalId": "APR-1001",
+              "decision": "APPROVED",
+              "comment": "Reviewed and approved."
+}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+{
+                "status": "APPROVED",
+                "nextAction": "CONTINUE_AUTOMATION"
+}

@@ -1,0 +1,25 @@
+{
+  "moduleCode": "WORKFORCE_LIFECYCLE",
+  "agents": [
+    {
+      "name": "Lifecycle Event Agent",
+      "toolScope": "WORKFORCE_LIFECYCLE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Approval Alignment Agent",
+      "toolScope": "WORKFORCE_LIFECYCLE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Downstream Sync Agent",
+      "toolScope": "WORKFORCE_LIFECYCLE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Exception Agent",
+      "toolScope": "WORKFORCE_LIFECYCLE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

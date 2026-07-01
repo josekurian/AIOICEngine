@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0027",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "RAG_QUERY",
+  "capabilityName": "RAG Query",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute RAG Query in ANALYZE_ONLY mode for sample AIOICEngine testing. Run semantic, text, and hybrid RAG queries for policies, runbooks, mappings, and fault history.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedTools": [
+      "RAGQueryTool"
+    ]
+  }
+}

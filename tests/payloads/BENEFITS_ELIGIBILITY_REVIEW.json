@@ -1,0 +1,11 @@
+{
+  "requestId": "BENEFITS_ELIGIBILITY_REVIEW-REQ-1001",
+  "capabilityCode": "BENEFITS_ELIGIBILITY_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

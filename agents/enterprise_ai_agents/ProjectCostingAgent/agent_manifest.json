@@ -1,0 +1,35 @@
+{
+  "agentName": "ProjectCostingAgent",
+  "capabilityCode": "PROJECT_COSTING_VALIDATION",
+  "name": "Project Costing Validation",
+  "endpoint": "/agent/aioic/project_costing/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Project cost collection, validation, and variance analysis",
+  "description": "Validate project costs, commitments, budgets, and transaction controls.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PROJECT_COSTING_VALIDATION-REQ-1001",
+    "capabilityCode": "PROJECT_COSTING_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate project costs, commitments, budgets, and transaction controls.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Project Costing Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ProjectCostingAgent"
+  }
+}

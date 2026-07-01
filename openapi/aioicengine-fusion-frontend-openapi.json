@@ -1,0 +1,201 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AIOICEngine Fusion Applications Frontend Gateway API",
+    "version": "2.0.0",
+    "description": "Unified mock/test API for Fusion Applications modules, AI Agents, AI Workflows, and preserved AIOICEngine capabilities."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8099"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/dashboard/summary": {
+      "get": {
+        "summary": "Dashboard summary",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fusion/applications": {
+      "get": {
+        "summary": "List Fusion Applications",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fusion/modules": {
+      "get": {
+        "summary": "List all Fusion modules",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/agents": {
+      "get": {
+        "summary": "List AI Agents",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/workflows": {
+      "get": {
+        "summary": "List AI Workflows",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/testing/menu-check": {
+      "get": {
+        "summary": "Frontend menu route check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/agents/{agentId}/run": {
+      "post": {
+        "summary": "Run AI Agent mock test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "moduleId": "erp-financials",
+                "moduleName": "Financials",
+                "application": "ERP",
+                "intent": "Validate and summarize current Financials readiness",
+                "context": {
+                  "environment": "DEV",
+                  "businessPeriod": "current",
+                  "runMode": "MOCK"
+                },
+                "requestedBy": "jose@hybridgenai.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/workflows/{workflowId}/run": {
+      "post": {
+        "summary": "Run AI Workflow mock test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "workflowId": "ERP-WF-001",
+                "moduleId": "erp-financials",
+                "mode": "MOCK",
+                "payload": {
+                  "moduleId": "erp-financials",
+                  "moduleName": "Financials",
+                  "application": "ERP",
+                  "intent": "Validate and summarize current Financials readiness",
+                  "context": {
+                    "environment": "DEV",
+                    "businessPeriod": "current",
+                    "runMode": "MOCK"
+                  },
+                  "requestedBy": "jose@hybridgenai.com"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fusion/modules/{moduleId}/test": {
+      "post": {
+        "summary": "Run module mock test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "id": "erp-financials",
+                "application": "ERP",
+                "applicationName": "Enterprise Resource Planning",
+                "name": "Financials",
+                "description": "Automates Financials operations in Oracle Fusion Enterprise Resource Planning using AIOICEngine, OIC governed tools, RAG, knowledge graph context, approvals, and observability.",
+                "agentId": "ERP-AGT-001",
+                "workflowId": "ERP-WF-001",
+                "capabilities": [
+                  "AI agent manifest and role-specific system prompt",
+                  "Module RAG query pack for policy, process, troubleshooting, and configuration knowledge",
+                  "Knowledge graph entity and relationship mapping",
+                  "OIC tool manifest for read, validate, submit, monitor, reconcile, retry, and summarize operations",
+                  "Sample request and response payloads",
+                  "Mock API testing and Swagger/OpenAPI examples",
+                  "Governance rules, approval gates, security checks, and audit events",
+                  "Observability events, exception classification, and root-cause summary",
+                  "Frontend module detail page with test buttons and linked agent/workflow"
+                ],
+                "menuPath": "Fusion Applications > ERP > Financials",
+                "apiEndpoint": "/api/fusion/modules/erp-financials/test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/testing/regression": {
+      "post": {
+        "summary": "Run mock regression test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

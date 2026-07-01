@@ -1,0 +1,86 @@
+{
+  "packagesDirectory": "packages",
+  "activationMode": "sync",
+  "packages": [
+    {
+      "packageName": "PKG_HCM_PAY_PRE_RUN_VALIDATION",
+      "type": "recipe",
+      "code": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "parFile": "packages/PKG_HCM_PAY_PRE_RUN_VALIDATION.par",
+      "integrations": [
+        "HCM_PAY_VALIDATE_READY|01.00.0000",
+        "HCM_PAY_GET_TIME_STATUS|01.00.0000",
+        "HCM_PAY_GET_CALC_CARDS|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_PAY_RECONCILIATION",
+      "type": "recipe",
+      "code": "PAYROLL_RECONCILIATION_RECIPE",
+      "parFile": "packages/PKG_HCM_PAY_RECONCILIATION.par",
+      "integrations": [
+        "HCM_PAY_RUN_RECON|01.00.0000",
+        "HCM_PAY_GET_EXTRACT|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_PAY_HDL_TRIAGE",
+      "type": "recipe",
+      "code": "PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE",
+      "parFile": "packages/PKG_HCM_PAY_HDL_TRIAGE.par",
+      "integrations": [
+        "HCM_PAY_HDL_VALIDATE|01.00.0000",
+        "HCM_PAY_HDL_LOAD|01.00.0000",
+        "HCM_PAY_HDL_STATUS|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_PAY_RAG_KB",
+      "type": "recipe",
+      "code": "PAYROLL_KNOWLEDGEBASE_RAG_RECIPE",
+      "parFile": "packages/PKG_HCM_PAY_RAG_KB.par",
+      "integrations": [
+        "HCM_PAY_KB_INGEST|01.00.0000",
+        "HCM_PAY_KB_SEARCH|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_HIRE_TO_PAYROLL_AI",
+      "type": "accelerator",
+      "code": "HIRE_TO_PAYROLL_ACCELERATOR",
+      "parFile": "packages/PKG_HCM_HIRE_TO_PAYROLL_AI.par",
+      "integrations": [
+        "HCM_PAY_HIRE_EVENT_PROCESS|01.00.0000",
+        "HCM_PAY_NEW_HIRE_READY|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_PAY_FAULT_REMEDIATE_AI",
+      "type": "technical-accelerator",
+      "code": "PAYROLL_FAULT_REMEDIATION_ACCELERATOR",
+      "parFile": "packages/PKG_HCM_PAY_FAULT_REMEDIATE_AI.par",
+      "integrations": [
+        "HCM_PAY_MONITOR_FAULTS|01.00.0000",
+        "HCM_PAY_FAULT_FIX|01.00.0000",
+        "HCM_PAY_RETRY|01.00.0000"
+      ],
+      "activate": true
+    },
+    {
+      "packageName": "PKG_HCM_PAY_EXEC_CONTROL_AI",
+      "type": "business-accelerator",
+      "code": "PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR",
+      "parFile": "packages/PKG_HCM_PAY_EXEC_CONTROL_AI.par",
+      "integrations": [
+        "HCM_PAY_EXEC_SUMMARY|01.00.0000",
+        "HCM_PAY_CONTROL_DASHBOARD|01.00.0000"
+      ],
+      "activate": true
+    }
+  ]
+}

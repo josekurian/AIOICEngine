@@ -1,0 +1,30 @@
+{
+  "moduleCode": "PAYROLL",
+  "agents": [
+    {
+      "name": "Payroll Validation Agent",
+      "toolScope": "PAYROLL",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Reconciliation Agent",
+      "toolScope": "PAYROLL",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Compliance Agent",
+      "toolScope": "PAYROLL",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Audit Agent",
+      "toolScope": "PAYROLL",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Exception Agent",
+      "toolScope": "PAYROLL",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

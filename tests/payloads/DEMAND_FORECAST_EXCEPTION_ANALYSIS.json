@@ -1,0 +1,11 @@
+{
+  "requestId": "DEMAND_FORECAST_EXCEPTION_ANALYSIS-REQ-1001",
+  "capabilityCode": "DEMAND_FORECAST_EXCEPTION_ANALYSIS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Detect demand forecast outliers, bias, volatility, and planning exceptions.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

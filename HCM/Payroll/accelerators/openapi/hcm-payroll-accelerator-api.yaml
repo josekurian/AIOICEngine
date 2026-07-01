@@ -1,0 +1,49 @@
+
+openapi: 3.0.1
+info:
+  title: AIOICEngine HCM Payroll Accelerator API
+  version: 1.0.0
+  description: Common OIC REST wrapper endpoint for HCM Payroll recipes and accelerator-style AI automation.
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/HCM_PAYROLL_AI_ACCELERATOR_WRAPPER/1.0
+paths:
+  /agent/hcm/payroll/accelerator/run:
+    post:
+      operationId: runHcmPayrollAccelerator
+      summary: Run an HCM Payroll recipe or accelerator through the OIC AI Agent wrapper
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [acceleratorCode, mode, userprompt]
+              properties:
+                requestId:
+                  type: string
+                conversationId:
+                  type: string
+                acceleratorCode:
+                  type: string
+                  enum:
+                    - PAYROLL_PRE_RUN_VALIDATION_RECIPE
+                    - PAYROLL_RECONCILIATION_RECIPE
+                    - PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE
+                    - PAYROLL_KNOWLEDGEBASE_RAG_RECIPE
+                    - HIRE_TO_PAYROLL_ACCELERATOR
+                    - PAYROLL_FAULT_REMEDIATION_ACCELERATOR
+                    - PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR
+                mode:
+                  type: string
+                  enum: [ANALYZE_ONLY, SUGGEST_ACTION, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]
+                payrollName:
+                  type: string
+                payPeriod:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: AI agent execution response

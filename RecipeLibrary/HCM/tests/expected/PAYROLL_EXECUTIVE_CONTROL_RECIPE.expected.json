@@ -1,0 +1,18 @@
+{
+  "statusContainsOneOf": [
+    "SUCCESS",
+    "ANALYSIS_COMPLETE",
+    "NEEDS_REVIEW",
+    "APPROVAL_REQUIRED",
+    "ANSWER_READY",
+    "MOCK_SUCCESS"
+  ],
+  "requiredFields": [
+    "requestId",
+    "conversationId",
+    "recipeCode",
+    "status",
+    "summary",
+    "humanApprovalRequired"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "hcm-run": {
+    "requestId": "REQ-1001",
+    "conversationId": "HCM-2026-001",
+    "module": "PAYROLL",
+    "capability": "PAYROLL_PRE_RUN_AUDIT",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate payroll readiness for the current pay period.",
+    "payload": {
+      "payrollName": "US Biweekly Payroll",
+      "payPeriod": "2026-06-01 to 2026-06-15"
+    }
+  },
+  "payroll-run": {
+    "requestId": "PAY-REQ-1001",
+    "conversationId": "PAYROLL-JUNE-2026",
+    "recipeCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+    "mode": "ANALYZE_ONLY",
+    "payrollName": "US Biweekly Payroll",
+    "payload": {
+      "includeCalculationCards": true,
+      "includeTimeCards": true,
+      "includeAbsences": true
+    }
+  },
+  "benefits-run": {
+    "requestId": "BEN-REQ-2001",
+    "conversationId": "BEN-OE-2026",
+    "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+    "mode": "ANALYZE_ONLY",
+    "payload": {
+      "programName": "US Benefits Program",
+      "planYear": "2026"
+    }
+  },
+  "workspace-run": {
+    "requestId": "WS-1001",
+    "action": "CREATE_EXTRACT_DESIGN",
+    "mode": "SUGGEST_ACTION",
+    "userprompt": "Create an extract design for payroll employee delta export to SFTP.",
+    "payload": {
+      "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+      "targetSystem": "Payroll Vendor"
+    }
+  },
+  "build-extract-submit": {
+    "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+    "flowInstanceName": "AIOIC_PAYROLL_EMP_DELTA_20260615",
+    "parameters": {
+      "EffectiveDate": "2026-06-15",
+      "PayrollName": "US Biweekly Payroll"
+    }
+  },
+  "extract-monitor": {
+    "flowInstanceId": "300100987654321"
+  },
+  "extract-download": {
+    "outputDocumentId": "UCMFA00012345",
+    "deliveryType": "UCM",
+    "fileName": "payroll_delta_20260615.zip"
+  },
+  "formula-generate": {
+    "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+    "formulaType": "Extract Rule",
+    "requirements": "Return Y for active payroll employees in the LDG and payroll period."
+  },
+  "formula-validate": {
+    "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+    "formulaText": "DEFAULT FOR PER_ASG_STATUS IS 'X'\nRETURN 'Y'"
+  },
+  "formula-diagnose": {
+    "formulaName": "AIOIC_PAYROLL_RULE",
+    "errorText": "Uninitialized Variable used at line 24"
+  },
+  "bip-run-report": {
+    "reportPath": "/Custom/AIOIC/Payroll/PayrollAuditReport.xdo",
+    "parameters": {
+      "P_PAYROLL_NAME": "US Biweekly Payroll",
+      "P_EFFECTIVE_DATE": "2026-06-15"
+    }
+  },
+  "bip-deliver-report": {
+    "documentId": "BIP-10001",
+    "target": "SFTP",
+    "fileName": "PayrollAuditReport_20260615.csv"
+  },
+  "outbound-transform": {
+    "sourceFile": "downloads/payroll_delta.csv",
+    "mappingName": "PAYROLL_VENDOR_V1",
+    "targetFormat": "CSV"
+  },
+  "outbound-deliver": {
+    "outputFile": "outbound/payroll_vendor_v1.csv",
+    "targetConnection": "PAYROLL_VENDOR_SFTP"
+  },
+  "outbound-reconcile": {
+    "runId": "RUN-1001",
+    "sourceCount": 1250,
+    "transformedCount": 1250,
+    "acceptedCount": 1248,
+    "rejectedCount": 2
+  },
+  "inbound-hdl-load": {
+    "fileName": "ElementEntries_20260615.zip",
+    "loadType": "ElementEntry",
+    "validateOnly": false
+  },
+  "inbound-ack-process": {
+    "ackFile": "ack/payroll_vendor_ack_20260615.csv",
+    "relatedRunId": "RUN-1001"
+  },
+  "rules-evaluate": {
+    "ruleSet": "HCM_PAYROLL_WRITE_GUARDRAILS",
+    "context": {
+      "action": "SUBMIT_PAYROLL_FLOW",
+      "riskLevel": "HIGH",
+      "mode": "AUTO_EXECUTE_LOW_RISK"
+    }
+  },
+  "rules-list": {},
+  "agent-create": {
+    "agentName": "Payroll Extract Architect Agent",
+    "module": "Payroll",
+    "tools": [
+      "SearchKnowledgeBaseTool",
+      "ValidateExtractDefinitionTool"
+    ]
+  },
+  "agent-run": {
+    "agentId": "AGT-1001",
+    "prompt": "Validate this extract design.",
+    "payload": {
+      "extractName": "AIOIC_PAYROLL_DELTA"
+    }
+  },
+  "memory-query": {
+    "query": "previous fixes for uninitialized variable formula errors",
+    "module": "Payroll"
+  },
+  "memory-upsert": {
+    "memoryType": "ERROR_FIX",
+    "title": "Formula DEFAULT FOR fix",
+    "content": "Add DEFAULT FOR for nullable DBIs."
+  },
+  "rag-query": {
+    "SemanticSearchQuery": "How should I troubleshoot HCM Extract output delivery failure?",
+    "TextSearchQuery": "HCM Extract delivery WebCenter SFTP failure",
+    "maxResults": 5,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  },
+  "kg-search": {
+    "entityType": "Integration",
+    "query": "Payroll Extract Bulk Receive dependencies"
+  },
+  "recipe-run": {
+    "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+    "mode": "ANALYZE_ONLY",
+    "payload": {
+      "payPeriod": "2026-06-01 to 2026-06-15"
+    }
+  },
+  "oic-package-import": {
+    "packageFile": "AIOIC_HCM_PAYROLL_OUTBOUND_PKG.par",
+    "mode": "VALIDATE_ONLY"
+  },
+  "oic-integration-activate": {
+    "integrationId": "AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000"
+  },
+  "testing-run-suite": {
+    "suite": "HCM_PAYROLL_CORE_SMOKE",
+    "mode": "MOCK"
+  },
+  "observability-runs": {},
+  "observability-root-cause": {
+    "runId": "RUN-1001",
+    "errorText": "Target rejected two records due to invalid department code."
+  },
+  "approval-create": {
+    "action": "SUBMIT_PAYROLL_FLOW",
+    "riskLevel": "HIGH",
+    "summary": "Submit Calculate Payroll flow for US Biweekly Payroll."
+  },
+  "approval-decision": {
+    "approvalId": "APR-1001",
+    "decision": "APPROVED",
+    "comment": "Reviewed and approved."
+  }
+}

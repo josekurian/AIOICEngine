@@ -1,0 +1,35 @@
+{
+  "agentName": "CustomerCreditRiskAgent",
+  "capabilityCode": "CUSTOMER_CREDIT_RISK_REVIEW",
+  "name": "Customer Credit Risk Review",
+  "endpoint": "/agent/aioic/customer_credit_risk/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Customer credit risk, limit, and hold recommendation",
+  "description": "Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "CUSTOMER_CREDIT_RISK_REVIEW-REQ-1001",
+    "capabilityCode": "CUSTOMER_CREDIT_RISK_REVIEW",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Customer Credit Risk Review completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "CustomerCreditRiskAgent"
+  }
+}

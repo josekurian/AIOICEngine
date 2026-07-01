@@ -1,0 +1,35 @@
+{
+  "agentName": "SupplierBankChangeAgent",
+  "capabilityCode": "SUPPLIER_BANK_CHANGE_REVIEW",
+  "name": "Supplier Bank Change Review",
+  "endpoint": "/agent/aioic/supplier_bank_change/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Supplier bank change review and approval evidence",
+  "description": "Assess bank account changes, fraud risk, verification evidence, and approval requirements.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "SUPPLIER_BANK_CHANGE_REVIEW-REQ-1001",
+    "capabilityCode": "SUPPLIER_BANK_CHANGE_REVIEW",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Assess bank account changes, fraud risk, verification evidence, and approval requirements.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Supplier Bank Change Review completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "SupplierBankChangeAgent"
+  }
+}

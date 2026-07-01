@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Fusion Applications",
+    "path": "/fusion-applications",
+    "children": [
+      {
+        "label": "ERP",
+        "path": "/fusion-applications/erp",
+        "count": 23
+      },
+      {
+        "label": "EPM",
+        "path": "/fusion-applications/epm",
+        "count": 7
+      },
+      {
+        "label": "SCM",
+        "path": "/fusion-applications/scm",
+        "count": 24
+      },
+      {
+        "label": "HCM",
+        "path": "/fusion-applications/hcm",
+        "count": 35
+      },
+      {
+        "label": "CX",
+        "path": "/fusion-applications/cx",
+        "count": 20
+      },
+      {
+        "label": "Common",
+        "path": "/fusion-applications/common",
+        "count": 10
+      }
+    ]
+  }
+]

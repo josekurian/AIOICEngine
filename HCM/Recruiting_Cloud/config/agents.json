@@ -1,0 +1,25 @@
+{
+  "moduleCode": "RECRUITING",
+  "agents": [
+    {
+      "name": "Recruiting Operations Agent",
+      "toolScope": "RECRUITING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Candidate Screening Support Agent",
+      "toolScope": "RECRUITING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Offer Validation Agent",
+      "toolScope": "RECRUITING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Job Board Integration Agent",
+      "toolScope": "RECRUITING",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

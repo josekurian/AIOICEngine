@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-BENEFITS_CARRIER_RECONCILIATION_RECIPE-001",
+  "conversationId": "HCM-BENEFITS-DEMO-001",
+  "module": "BENEFITS",
+  "recipeCode": "BENEFITS_CARRIER_RECONCILIATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "",
+  "payrollName": "",
+  "personNumber": "",
+  "userprompt": "Reconcile HCM benefits enrollments with carrier files",
+  "payload": {
+    "carrierName": "Aetna",
+    "fileName": "PayrollElementEntries_20260615.zip",
+    "planYear": "2026"
+  }
+}

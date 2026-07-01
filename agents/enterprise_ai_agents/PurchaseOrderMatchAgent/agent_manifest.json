@@ -1,0 +1,35 @@
+{
+  "agentName": "PurchaseOrderMatchAgent",
+  "capabilityCode": "PURCHASE_ORDER_MATCHING",
+  "name": "Purchase Order Matching",
+  "endpoint": "/agent/aioic/purchase_order_match/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Two-way and three-way purchase order invoice matching",
+  "description": "Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PURCHASE_ORDER_MATCHING-REQ-1001",
+    "capabilityCode": "PURCHASE_ORDER_MATCHING",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Purchase Order Matching completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "PurchaseOrderMatchAgent"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "AuditEvidenceAgent",
+  "capabilityCode": "AUDIT_EVIDENCE_AUTOMATION",
+  "name": "Audit Evidence Automation",
+  "endpoint": "/agent/aioic/audit_evidence/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Audit evidence collection and control narrative generation",
+  "description": "Collect audit evidence, summarize control operation, and prepare review-ready narratives.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "AUDIT_EVIDENCE_AUTOMATION-REQ-1001",
+    "capabilityCode": "AUDIT_EVIDENCE_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Collect audit evidence, summarize control operation, and prepare review-ready narratives.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Audit Evidence Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "AuditEvidenceAgent"
+  }
+}

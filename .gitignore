@@ -1,0 +1,17 @@
+**/.DS_Store
+.env
+*.log
+~$*
+**/~$*
+
+logs/*
+!logs/.gitkeep
+
+reports/output/*
+!reports/output/.gitkeep
+
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+venv/

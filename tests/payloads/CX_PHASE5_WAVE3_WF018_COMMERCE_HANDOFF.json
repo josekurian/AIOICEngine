@@ -1,0 +1,33 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-018",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Commerce Handoff",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Commerce",
+  "targetSystem": "Oracle CPQ",
+  "businessObject": "CommerceHandoff",
+  "userprompt": "Dry-run commerce cart to quote or order handoff.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-018",
+    "sourceObjectId": "CART-WAVE3-018",
+    "customerId": "ACCT-WAVE3-018",
+    "requestedAction": "commerce handoff to quote",
+    "correlationId": "CX-CORR-PHASE5-WF018",
+    "integrationPayload": {
+      "cartId": "CART-WAVE3-018",
+      "customerId": "ACCT-WAVE3-018",
+      "currency": "USD",
+      "lineItems": [
+        {
+          "itemNumber": "POWER-SERVICE-001",
+          "quantity": 1
+        }
+      ],
+      "opportunityId": "OPTY-WAVE3-018",
+      "accountNumber": "ACCT-WAVE3-018"
+    }
+  }
+}

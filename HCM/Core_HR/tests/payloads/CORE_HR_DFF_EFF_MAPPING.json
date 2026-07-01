@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-CORE_HR_DFF_EFF_MAPPING-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "CORE_HR",
+  "useCaseCode": "CORE_HR_DFF_EFF_MAPPING",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "DFF/EFF Mapping Recommendation for Core HR (Global Human Resources). Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations.",
+  "payload": {
+    "moduleName": "Core HR (Global Human Resources)",
+    "sampleObject": "Workers",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "CORE_HR CORE_HR_DFF_EFF_MAPPING DFF/EFF Mapping Recommendation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

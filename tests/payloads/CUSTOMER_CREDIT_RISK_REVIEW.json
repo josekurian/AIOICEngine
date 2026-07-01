@@ -1,0 +1,11 @@
+{
+  "requestId": "CUSTOMER_CREDIT_RISK_REVIEW-REQ-1001",
+  "capabilityCode": "CUSTOMER_CREDIT_RISK_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

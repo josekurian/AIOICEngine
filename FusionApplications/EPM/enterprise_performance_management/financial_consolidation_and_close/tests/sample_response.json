@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "EPM_FINANCIAL_CONSOLIDATION_AND_CLOSE_AGENT",
+  "module": "Financial Consolidation and Close",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-TL_SCHEDULE_EXCEPTION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "TIME_AND_LABOR",
+  "useCaseCode": "TL_SCHEDULE_EXCEPTION",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Schedule Exception Analysis for Time and Labor. Detect scheduling profile issues, missed punches, and labor costing anomalies.",
+  "payload": {
+    "moduleName": "Time and Labor",
+    "sampleObject": "Time Cards",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Detect scheduling profile issues, missed punches, and labor costing anomalies. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "TIME_AND_LABOR TL_SCHEDULE_EXCEPTION Schedule Exception Analysis",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "projectCode": "P2P_OIC_SAMPLE",
+  "canonicalObjects": {
+    "CanonicalRequisition": {
+      "requiredFields": [
+        "requisitionNumber",
+        "businessUnit",
+        "requester",
+        "costCenter",
+        "currency",
+        "lines"
+      ],
+      "lineFields": [
+        "lineNumber",
+        "itemNumber",
+        "description",
+        "quantity",
+        "unitPrice",
+        "chargeAccount"
+      ]
+    },
+    "ApprovalDecision": {
+      "fields": [
+        "approvalRuleId",
+        "status",
+        "approvers",
+        "approvalRequired",
+        "decisionTimestamp"
+      ]
+    },
+    "CanonicalPurchaseOrder": {
+      "derivedFrom": "CanonicalRequisition",
+      "fields": [
+        "purchaseOrderNumber",
+        "supplierNumber",
+        "supplierSite",
+        "shipToLocation",
+        "paymentTerms",
+        "lines"
+      ]
+    },
+    "SupplierAcknowledgment": {
+      "fields": [
+        "acknowledgmentNumber",
+        "purchaseOrderNumber",
+        "supplierStatus",
+        "confirmedDeliveryDate",
+        "acceptedLines"
+      ]
+    },
+    "CanonicalReceipt": {
+      "fields": [
+        "receiptNumber",
+        "purchaseOrderNumber",
+        "receiptDate",
+        "receivedLines"
+      ]
+    },
+    "CanonicalInvoice": {
+      "fields": [
+        "invoiceNumber",
+        "supplierNumber",
+        "purchaseOrderNumber",
+        "invoiceAmount",
+        "taxAmount",
+        "lines"
+      ]
+    },
+    "PaymentInstruction": {
+      "fields": [
+        "paymentReference",
+        "invoiceNumber",
+        "paymentAmount",
+        "paymentMethod",
+        "bankAccountToken"
+      ]
+    },
+    "AccountingEvent": {
+      "fields": [
+        "journalBatch",
+        "ledger",
+        "entries",
+        "status"
+      ]
+    }
+  },
+  "transformations": [
+    {
+      "name": "RequisitionToPurchaseOrder",
+      "source": "CanonicalRequisition",
+      "target": "CanonicalPurchaseOrder",
+      "rules": [
+        "Copy approved requisition lines to PO schedule lines.",
+        "Map requester cost center to charge account segments.",
+        "Derive supplier site, ship-to location, and payment terms from supplier profile."
+      ]
+    },
+    {
+      "name": "PurchaseOrderToSupplierDispatch",
+      "source": "CanonicalPurchaseOrder",
+      "target": "Supplier PO JSON, cXML OrderRequest, or EDI 850",
+      "rules": [
+        "Expose only supplier-safe PO fields.",
+        "Convert Fusion line numbers to supplier line references.",
+        "Preserve PO amount, delivery date, and item identifiers."
+      ]
+    },
+    {
+      "name": "InvoiceToPayablesImport",
+      "source": "CanonicalInvoice",
+      "target": "Fusion Payables Invoice",
+      "rules": [
+        "Validate supplier, PO, receipt, quantity, price, tax, and invoice total.",
+        "Place invoice on hold when tolerance checks fail.",
+        "Create approved invoice only after matching passes."
+      ]
+    },
+    {
+      "name": "PaymentToBankDispatch",
+      "source": "PaymentInstruction",
+      "target": "ISO20022 pain.001 or NACHA",
+      "rules": [
+        "Tokenize supplier bank account in audit output.",
+        "Include payment reference, amount, currency, and remittance data.",
+        "Emit bank batch id for tracking."
+      ]
+    }
+  ]
+}

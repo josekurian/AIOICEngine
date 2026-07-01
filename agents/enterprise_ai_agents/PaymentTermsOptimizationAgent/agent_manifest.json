@@ -1,0 +1,35 @@
+{
+  "agentName": "PaymentTermsOptimizationAgent",
+  "capabilityCode": "PAYMENT_TERMS_OPTIMIZATION",
+  "name": "Payment Terms Optimization",
+  "endpoint": "/agent/aioic/payment_terms_optimization/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Payment terms, discount, and due-date optimization",
+  "description": "Validate payment terms and identify early-payment discount or working-capital opportunities.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PAYMENT_TERMS_OPTIMIZATION-REQ-1001",
+    "capabilityCode": "PAYMENT_TERMS_OPTIMIZATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate payment terms and identify early-payment discount or working-capital opportunities.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Payment Terms Optimization completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "PaymentTermsOptimizationAgent"
+  }
+}

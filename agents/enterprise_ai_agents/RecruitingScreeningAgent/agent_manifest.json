@@ -1,0 +1,35 @@
+{
+  "agentName": "RecruitingScreeningAgent",
+  "capabilityCode": "RECRUITING_SCREENING_ASSIST",
+  "name": "Recruiting Screening Assist",
+  "endpoint": "/agent/aioic/recruiting_screening/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Candidate screening, requisition fit, and compliance support",
+  "description": "Summarize candidate fit, gaps, screening evidence, and compliance considerations.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "RECRUITING_SCREENING_ASSIST-REQ-1001",
+    "capabilityCode": "RECRUITING_SCREENING_ASSIST",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Summarize candidate fit, gaps, screening evidence, and compliance considerations.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Recruiting Screening Assist completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "RecruitingScreeningAgent"
+  }
+}

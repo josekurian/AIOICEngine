@@ -1,0 +1,28 @@
+{
+  "requestId": "CX_OPPORTUNITY_SUCCESS_STORY-REQ-1001",
+  "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Customer success stories and internal case studies generated from successful opportunities.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-CX-003",
+    "domain": "CX",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Opportunity",
+      "Account",
+      "Activity",
+      "Quote",
+      "Win/Loss Reason"
+    ],
+    "requestedOutcome": "Customer success stories and internal case studies generated from successful opportunities.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Sales enablement and marketing teams",
+      "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE"
+    }
+  }
+}

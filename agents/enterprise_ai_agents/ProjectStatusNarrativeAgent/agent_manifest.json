@@ -1,0 +1,92 @@
+{
+  "agentName": "ProjectStatusNarrativeAgent",
+  "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+  "name": "Project Status Narrative Agent",
+  "endpoint": "/agent/aioic/marketplace/project_status_narrative/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "marketplace": {
+    "listingId": "MP-ERP-002",
+    "domain": "ERP",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Project managers and PMO leaders",
+    "approvalRequired": false,
+    "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE",
+    "fusionObjects": [
+      "Project",
+      "Project Cost",
+      "Project Billing",
+      "Milestone",
+      "Resource Assignment"
+    ],
+    "kpis": [
+      "PM status report time saved",
+      "Risk visibility improvement",
+      "Stakeholder update consistency"
+    ]
+  },
+  "purpose": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+  "description": "Marketplace-ready ERP agent for Project status reports generated from cost, billing, milestone, resource, and risk data.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+    "Summarize schedule, cost, billing, and risk status",
+    "Flag blockers",
+    "Recommend recovery actions",
+    "Create stakeholder-ready draft"
+  ],
+  "sampleRequest": {
+    "requestId": "ERP_PROJECT_STATUS_NARRATIVE-REQ-1001",
+    "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+    "mode": "ANALYZE_ONLY",
+    "riskLevel": "READ_ONLY",
+    "userprompt": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-ERP-002",
+      "domain": "ERP",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Project",
+        "Project Cost",
+        "Project Billing",
+        "Milestone",
+        "Resource Assignment"
+      ],
+      "requestedOutcome": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+      "approvalRequired": false,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Project managers and PMO leaders",
+        "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "DRAFT_READY",
+    "summary": "Project Status Narrative Agent completed a governed marketplace dry run.",
+    "approvalRequired": false,
+    "agent": "ProjectStatusNarrativeAgent",
+    "marketplaceListingId": "MP-ERP-002",
+    "recommendedActions": [
+      "Summarize schedule, cost, billing, and risk status",
+      "Flag blockers",
+      "Recommend recovery actions",
+      "Create stakeholder-ready draft"
+    ],
+    "kpis": [
+      "PM status report time saved",
+      "Risk visibility improvement",
+      "Stakeholder update consistency"
+    ]
+  }
+}

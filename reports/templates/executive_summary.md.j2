@@ -1,0 +1,22 @@
+# Executive Summary: {{ topic }}
+
+## Status
+{{ status }}
+
+## Business Impact
+{{ businessImpact }}
+
+## Key Findings
+{% for item in findings %}
+- {{ item }}
+{% endfor %}
+
+## Decisions Needed
+{% for item in decisions %}
+- {{ item }}
+{% endfor %}
+
+## Next Actions
+{% for item in nextActions %}
+- {{ item }}
+{% endfor %}

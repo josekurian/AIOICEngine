@@ -1,0 +1,365 @@
+[
+  {
+    "section": "AI Engines",
+    "items": [
+      {
+        "id": "dashboard",
+        "label": "Dashboard",
+        "icon": "\u25a6",
+        "type": "dashboard"
+      },
+      {
+        "id": "ai-rules-engine",
+        "label": "AIRulesEngineO",
+        "icon": "\u2696",
+        "type": "engine",
+        "apis": [
+          "rules-evaluate",
+          "rules-list"
+        ]
+      },
+      {
+        "id": "ai-agent-factory",
+        "label": "AIAgentFactory",
+        "icon": "\ud83e\udd16",
+        "type": "engine",
+        "apis": [
+          "agent-create",
+          "agent-run"
+        ]
+      },
+      {
+        "id": "ai-memory-engine",
+        "label": "AIMemoryEngine",
+        "icon": "\ud83e\udde0",
+        "type": "engine",
+        "apis": [
+          "memory-query",
+          "memory-upsert"
+        ]
+      },
+      {
+        "id": "ai-knowledge-rag",
+        "label": "Knowledge + RAG",
+        "icon": "\ud83d\udd0e",
+        "type": "engine",
+        "apis": [
+          "rag-query",
+          "kg-search"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "HCM Modules",
+    "items": [
+      {
+        "id": "hcm-core-hr",
+        "label": "Core HR",
+        "icon": "\ud83d\udc64",
+        "type": "module",
+        "submenus": [
+          "Employee 360",
+          "Worker Delta Sync",
+          "New Hire Validation",
+          "Assignment Audit"
+        ]
+      },
+      {
+        "id": "hcm-workforce-structures",
+        "label": "Workforce Structures",
+        "icon": "\ud83c\udfe2",
+        "type": "module",
+        "submenus": [
+          "Legal Entity",
+          "Business Unit",
+          "Department",
+          "Jobs & Positions"
+        ]
+      },
+      {
+        "id": "hcm-lifecycle",
+        "label": "Workforce Lifecycle",
+        "icon": "\ud83d\udd01",
+        "type": "module",
+        "submenus": [
+          "Hire",
+          "Transfer",
+          "Promotion",
+          "Termination"
+        ]
+      },
+      {
+        "id": "hcm-absence",
+        "label": "Absence Management",
+        "icon": "\ud83c\udf34",
+        "type": "module",
+        "submenus": [
+          "Leave Plans",
+          "Accrual Audit",
+          "Payroll Impact",
+          "Absence Extracts"
+        ]
+      },
+      {
+        "id": "hcm-payroll",
+        "label": "Payroll",
+        "icon": "\ud83d\udcb5",
+        "type": "module",
+        "submenus": [
+          "Pre-run Validation",
+          "Flow Monitoring",
+          "Reconciliation",
+          "Payslip Explanation",
+          "Costing",
+          "Fast Formula",
+          "HCM Extracts"
+        ]
+      },
+      {
+        "id": "hcm-benefits",
+        "label": "Benefits",
+        "icon": "\ud83e\ude7a",
+        "type": "module",
+        "submenus": [
+          "Open Enrollment",
+          "Carrier Extracts",
+          "Carrier ACK",
+          "Life Event Audit",
+          "Deduction Payroll Sync"
+        ]
+      },
+      {
+        "id": "hcm-compensation",
+        "label": "Compensation",
+        "icon": "\ud83d\udcc8",
+        "type": "module",
+        "submenus": [
+          "Comp Cycle",
+          "Salary Sync",
+          "Bonus Review",
+          "Performance Sync"
+        ]
+      },
+      {
+        "id": "hcm-talent",
+        "label": "Talent Management",
+        "icon": "\u2b50",
+        "type": "module",
+        "submenus": [
+          "Performance",
+          "Talent Review",
+          "Career Development",
+          "Succession"
+        ]
+      },
+      {
+        "id": "hcm-recruiting",
+        "label": "Recruiting Cloud",
+        "icon": "\ud83e\uddf2",
+        "type": "module",
+        "submenus": [
+          "Requisition",
+          "Candidate",
+          "Offer",
+          "Hire Handoff"
+        ]
+      },
+      {
+        "id": "hcm-learning",
+        "label": "Learning Cloud",
+        "icon": "\ud83c\udf93",
+        "type": "module",
+        "submenus": [
+          "Courses",
+          "Certifications",
+          "Learning Paths",
+          "Compliance Training"
+        ]
+      },
+      {
+        "id": "hcm-time-labor",
+        "label": "Time and Labor",
+        "icon": "\u23f1",
+        "type": "module",
+        "submenus": [
+          "Time Cards",
+          "Overtime",
+          "Shift Differential",
+          "Payroll Transfer"
+        ]
+      },
+      {
+        "id": "hcm-health-safety",
+        "label": "Health and Safety",
+        "icon": "\ud83e\uddba",
+        "type": "module",
+        "submenus": [
+          "Incidents",
+          "Risk Assessment",
+          "Compliance Report"
+        ]
+      },
+      {
+        "id": "hcm-journeys",
+        "label": "Journeys / Oracle ME",
+        "icon": "\ud83e\udded",
+        "type": "module",
+        "submenus": [
+          "Onboarding",
+          "Crossboarding",
+          "Offboarding",
+          "Employee Experience"
+        ]
+      },
+      {
+        "id": "hcm-help-desk",
+        "label": "HR Help Desk",
+        "icon": "\ud83c\udfa7",
+        "type": "module",
+        "submenus": [
+          "Case Triage",
+          "Knowledge Search",
+          "SLA Monitoring"
+        ]
+      },
+      {
+        "id": "hcm-security",
+        "label": "Security and Roles",
+        "icon": "\ud83d\udd10",
+        "type": "module",
+        "submenus": [
+          "Role Audit",
+          "Data Security",
+          "Privilege Review",
+          "Access Certification"
+        ]
+      },
+      {
+        "id": "hcm-reporting",
+        "label": "Reporting and Analytics",
+        "icon": "\ud83d\udcca",
+        "type": "module",
+        "submenus": [
+          "OTBI",
+          "BI Publisher",
+          "HCM Extracts",
+          "Executive Summary"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Payroll Workspace",
+    "items": [
+      {
+        "id": "workspace-extracts",
+        "label": "HCM Extracts",
+        "icon": "\ud83d\udce4",
+        "type": "workspace",
+        "apis": [
+          "workspace-run",
+          "build-extract-submit",
+          "extract-monitor",
+          "extract-download"
+        ]
+      },
+      {
+        "id": "workspace-fast-formulas",
+        "label": "Fast Formulas",
+        "icon": "\u0192",
+        "type": "workspace",
+        "apis": [
+          "formula-generate",
+          "formula-validate",
+          "formula-diagnose"
+        ]
+      },
+      {
+        "id": "workspace-bip",
+        "label": "BIP Reports",
+        "icon": "\ud83e\uddfe",
+        "type": "workspace",
+        "apis": [
+          "bip-run-report",
+          "bip-deliver-report"
+        ]
+      },
+      {
+        "id": "workspace-outbound",
+        "label": "Outbound Integrations",
+        "icon": "\ud83d\udce1",
+        "type": "workspace",
+        "apis": [
+          "outbound-transform",
+          "outbound-deliver",
+          "outbound-reconcile"
+        ]
+      },
+      {
+        "id": "workspace-inbound",
+        "label": "Inbound Integrations",
+        "icon": "\ud83d\udce5",
+        "type": "workspace",
+        "apis": [
+          "inbound-hdl-load",
+          "inbound-ack-process"
+        ]
+      },
+      {
+        "id": "workspace-oic-packages",
+        "label": "OIC Packages & Recipes",
+        "icon": "\ud83d\udce6",
+        "type": "workspace",
+        "apis": [
+          "oic-package-import",
+          "oic-integration-activate",
+          "recipe-run"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Operations",
+    "items": [
+      {
+        "id": "test-console",
+        "label": "API Test Console",
+        "icon": "\ud83e\uddea",
+        "type": "utility"
+      },
+      {
+        "id": "api-docs",
+        "label": "API Documentation",
+        "icon": "\ud83d\udcda",
+        "type": "utility"
+      },
+      {
+        "id": "observability",
+        "label": "Observability",
+        "icon": "\ud83d\udce1",
+        "type": "utility",
+        "apis": [
+          "observability-runs",
+          "observability-root-cause"
+        ]
+      },
+      {
+        "id": "approvals",
+        "label": "Approvals",
+        "icon": "\u2705",
+        "type": "utility",
+        "apis": [
+          "approval-create",
+          "approval-decision"
+        ]
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "icon": "\u2699",
+        "type": "utility"
+      }
+    ]
+  }
+]

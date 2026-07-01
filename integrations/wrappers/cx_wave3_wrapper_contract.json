@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "phase": "Phase 5 - Channel, Data, and Reliability Wave 3",
+  "wrapper": "AIOIC_CX_WAVE3_WRAPPER",
+  "entryPoint": "/agent/aioic/run",
+  "integrationConfig": "config/cx_phase5_wave3_integrations.json",
+  "supportedIntegrations": [
+    "CX-OIC-014",
+    "CX-OIC-015",
+    "CX-OIC-016",
+    "CX-OIC-017",
+    "CX-OIC-018",
+    "CX-OIC-019",
+    "CX-OIC-020"
+  ],
+  "dryRunBehavior": [
+    "Resolve channel, customer-data, commerce, marketing, incentive, or reliability workflow route.",
+    "Load Wave 3 integration contracts for each primary OIC tool.",
+    "Validate supplied integrationPayload against required fields.",
+    "Return canonical mapping, operation, validation messages, and dry-run recommended action.",
+    "Require approval for customer merges, incentive adjustments, order handoff, and production remediation."
+  ]
+}

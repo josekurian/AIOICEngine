@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-HD_SLA_ESCALATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "HR_HELP_DESK",
+  "useCaseCode": "HD_SLA_ESCALATION",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "SLA Escalation Monitor for HR Help Desk. Monitor breached or at-risk HR service requests and escalate appropriately.",
+  "payload": {
+    "moduleName": "HR Help Desk",
+    "sampleObject": "Service Requests",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Monitor breached or at-risk HR service requests and escalate appropriately. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "HR_HELP_DESK HD_SLA_ESCALATION SLA Escalation Monitor",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "agentName": "ProcurementPolicyAdvisorAgent",
+  "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+  "name": "Real-Time Procurement Policy Advisor",
+  "endpoint": "/agent/aioic/marketplace/procurement_policy_advisor/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "WRITE_RISK",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "marketplace": {
+    "listingId": "MP-SCM-004",
+    "domain": "SCM",
+    "agentType": "AGENTIC",
+    "priority": "P2",
+    "buyer": "Procurement operations and compliance teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER",
+    "fusionObjects": [
+      "Requisition",
+      "Purchase Order",
+      "Supplier",
+      "Contract"
+    ],
+    "kpis": [
+      "Policy exception reduction",
+      "Maverick spend reduction",
+      "Approval rework reduction"
+    ]
+  },
+  "purpose": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+  "description": "Marketplace-ready SCM agent for Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "FaultCaptureTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+    "Check supplier, category, spend, and contract rules",
+    "Recommend compliant buying path",
+    "Block high-risk action until approval",
+    "Create audit evidence"
+  ],
+  "sampleRequest": {
+    "requestId": "SCM_PROCUREMENT_POLICY_ADVISOR-REQ-1001",
+    "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+    "mode": "SUBMIT_WITH_APPROVAL",
+    "riskLevel": "WRITE_RISK",
+    "userprompt": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-SCM-004",
+      "domain": "SCM",
+      "agentType": "AGENTIC",
+      "fusionObjects": [
+        "Requisition",
+        "Purchase Order",
+        "Supplier",
+        "Contract"
+      ],
+      "requestedOutcome": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Procurement operations and compliance teams",
+        "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Real-Time Procurement Policy Advisor completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "ProcurementPolicyAdvisorAgent",
+    "marketplaceListingId": "MP-SCM-004",
+    "recommendedActions": [
+      "Check supplier, category, spend, and contract rules",
+      "Recommend compliant buying path",
+      "Block high-risk action until approval",
+      "Create audit evidence"
+    ],
+    "kpis": [
+      "Policy exception reduction",
+      "Maverick spend reduction",
+      "Approval rework reduction"
+    ]
+  }
+}

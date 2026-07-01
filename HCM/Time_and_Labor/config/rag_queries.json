@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "TL_TIME_CARD_AUDIT",
+      "query": {
+        "SemanticSearchQuery": "Find missing, rejected, late, or unapproved time cards before payroll cutoff. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TIME_AND_LABOR TL_TIME_CARD_AUDIT Time Card Approval Audit",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TL_OVERTIME_VALIDATION",
+      "query": {
+        "SemanticSearchQuery": "Validate overtime and shift premiums against policy and worker eligibility. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TIME_AND_LABOR TL_OVERTIME_VALIDATION Overtime Policy Validation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TL_PAYROLL_TRANSFER",
+      "query": {
+        "SemanticSearchQuery": "Prepare and validate approved time data for payroll transfer. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TIME_AND_LABOR TL_PAYROLL_TRANSFER Time-to-Payroll Transfer",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "TL_SCHEDULE_EXCEPTION",
+      "query": {
+        "SemanticSearchQuery": "Detect scheduling profile issues, missed punches, and labor costing anomalies. for Time and Labor using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "TIME_AND_LABOR TL_SCHEDULE_EXCEPTION Schedule Exception Analysis",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

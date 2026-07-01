@@ -1,0 +1,823 @@
+[
+  {
+    "id": "hcm-run",
+    "group": "HCM Generic",
+    "method": "POST",
+    "path": "/agent/hcm/run",
+    "title": "Run Generic HCM AI Automation",
+    "description": "Routes an HCM module request to the correct AIOICEngine agent, module, recipe, or integration tool.",
+    "tags": [
+      "HCM",
+      "Agent"
+    ],
+    "request": {
+      "requestId": "REQ-1001",
+      "conversationId": "HCM-2026-001",
+      "module": "PAYROLL",
+      "capability": "PAYROLL_PRE_RUN_AUDIT",
+      "mode": "ANALYZE_ONLY",
+      "userprompt": "Validate payroll readiness for the current pay period.",
+      "payload": {
+        "payrollName": "US Biweekly Payroll",
+        "payPeriod": "2026-06-01 to 2026-06-15"
+      }
+    },
+    "response": {
+      "status": "NEEDS_REVIEW",
+      "summary": "Validation completed with blockers and warnings.",
+      "riskLevel": "MEDIUM",
+      "agentActions": [
+        "Selected Payroll Validation Agent",
+        "Checked RAG policy",
+        "Prepared exception summary"
+      ]
+    }
+  },
+  {
+    "id": "payroll-run",
+    "group": "Payroll",
+    "method": "POST",
+    "path": "/agent/hcm/payroll/run",
+    "title": "Run Payroll Recipe or Agent",
+    "description": "Runs payroll AI automation recipes including pre-run validation, reconciliation, flow monitoring, payslip explanation, and costing analysis.",
+    "tags": [
+      "Payroll",
+      "Recipe"
+    ],
+    "request": {
+      "requestId": "PAY-REQ-1001",
+      "conversationId": "PAYROLL-JUNE-2026",
+      "recipeCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "mode": "ANALYZE_ONLY",
+      "payrollName": "US Biweekly Payroll",
+      "payload": {
+        "includeCalculationCards": true,
+        "includeTimeCards": true,
+        "includeAbsences": true
+      }
+    },
+    "response": {
+      "status": "NEEDS_REVIEW",
+      "summary": "4 unapproved time cards and 2 missing tax cards found.",
+      "exceptions": [
+        {
+          "type": "TIME_CARD_PENDING",
+          "count": 4
+        }
+      ],
+      "humanApprovalRequired": false
+    }
+  },
+  {
+    "id": "benefits-run",
+    "group": "Benefits",
+    "method": "POST",
+    "path": "/agent/hcm/benefits/run",
+    "title": "Run Benefits Recipe or Agent",
+    "description": "Runs Benefits AI automation recipes such as carrier reconciliation, open enrollment readiness, life event audit, and payroll deduction sync.",
+    "tags": [
+      "Benefits",
+      "Recipe"
+    ],
+    "request": {
+      "requestId": "BEN-REQ-2001",
+      "conversationId": "BEN-OE-2026",
+      "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+      "mode": "ANALYZE_ONLY",
+      "payload": {
+        "programName": "US Benefits Program",
+        "planYear": "2026"
+      }
+    },
+    "response": {
+      "status": "READY_WITH_WARNINGS",
+      "summary": "Open enrollment setup is mostly ready; 3 rate validation warnings found.",
+      "warnings": [
+        "Missing communication template for one plan"
+      ]
+    }
+  },
+  {
+    "id": "workspace-run",
+    "group": "Payroll Workspace",
+    "method": "POST",
+    "path": "/agent/hcm/payroll/workspace/run",
+    "title": "Run Payroll Workspace Agent",
+    "description": "Coordinates sub-agents for HCM Extracts, Fast Formulas, BIP Reports, troubleshooting, audit, and release tasks.",
+    "tags": [
+      "Workspace",
+      "Extract",
+      "Formula"
+    ],
+    "request": {
+      "requestId": "WS-1001",
+      "action": "CREATE_EXTRACT_DESIGN",
+      "mode": "SUGGEST_ACTION",
+      "userprompt": "Create an extract design for payroll employee delta export to SFTP.",
+      "payload": {
+        "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+        "targetSystem": "Payroll Vendor"
+      }
+    },
+    "response": {
+      "status": "DESIGN_READY",
+      "summary": "Extract design spec created with data groups, records, attributes, delivery and tests.",
+      "artifacts": [
+        "extract_spec.json",
+        "formula_requirements.md"
+      ]
+    }
+  },
+  {
+    "id": "build-extract-submit",
+    "group": "HCM Extract Build",
+    "method": "POST",
+    "path": "/tools/hcm/extract/submit",
+    "title": "Submit HCM Extract Flow",
+    "description": "Submits an HCM Extract flow using OIC HCM Adapter, REST wrapper, or a configured HCM flow pattern tool.",
+    "tags": [
+      "Extract",
+      "OIC Tool"
+    ],
+    "request": {
+      "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+      "flowInstanceName": "AIOIC_PAYROLL_EMP_DELTA_20260615",
+      "parameters": {
+        "EffectiveDate": "2026-06-15",
+        "PayrollName": "US Biweekly Payroll"
+      }
+    },
+    "response": {
+      "status": "SUBMITTED",
+      "flowInstanceId": "300100987654321",
+      "flowInstanceName": "AIOIC_PAYROLL_EMP_DELTA_20260615"
+    }
+  },
+  {
+    "id": "extract-monitor",
+    "group": "HCM Extract Build",
+    "method": "GET",
+    "path": "/tools/hcm/extract/runs/{flowInstanceId}",
+    "title": "Monitor HCM Extract Run",
+    "description": "Returns status, checklist tasks, output document id, and errors for an HCM Extract flow instance.",
+    "tags": [
+      "Extract",
+      "Monitor"
+    ],
+    "request": {
+      "flowInstanceId": "300100987654321"
+    },
+    "response": {
+      "status": "SUCCEEDED",
+      "flowInstanceId": "300100987654321",
+      "outputDocumentId": "UCMFA00012345",
+      "checklist": [
+        {
+          "task": "Generate Data",
+          "status": "SUCCEEDED"
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-download",
+    "group": "HCM Extract Build",
+    "method": "POST",
+    "path": "/tools/hcm/extract/download",
+    "title": "Download HCM Extract Output",
+    "description": "Downloads an extract output from UCM/WebCenter Content, SFTP, or the configured HCM Adapter extract-bulk operation.",
+    "tags": [
+      "Extract",
+      "UCM",
+      "SFTP"
+    ],
+    "request": {
+      "outputDocumentId": "UCMFA00012345",
+      "deliveryType": "UCM",
+      "fileName": "payroll_delta_20260615.zip"
+    },
+    "response": {
+      "status": "DOWNLOADED",
+      "localFile": "downloads/payroll_delta_20260615.zip",
+      "recordCount": 1250
+    }
+  },
+  {
+    "id": "formula-generate",
+    "group": "Fast Formula",
+    "method": "POST",
+    "path": "/tools/hcm/fast-formula/generate",
+    "title": "Generate Fast Formula Draft",
+    "description": "Creates a Fast Formula draft from requirements and validates expected inputs, outputs, contexts, and DBIs.",
+    "tags": [
+      "Fast Formula",
+      "Generate"
+    ],
+    "request": {
+      "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+      "formulaType": "Extract Rule",
+      "requirements": "Return Y for active payroll employees in the LDG and payroll period."
+    },
+    "response": {
+      "status": "DRAFT_CREATED",
+      "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+      "warnings": [
+        "Validate DBI names in target pod before compile."
+      ]
+    }
+  },
+  {
+    "id": "formula-validate",
+    "group": "Fast Formula",
+    "method": "POST",
+    "path": "/tools/hcm/fast-formula/validate",
+    "title": "Validate Fast Formula",
+    "description": "Performs static checks for common formula issues and optionally calls Fusion compile tooling when configured.",
+    "tags": [
+      "Fast Formula",
+      "Validate"
+    ],
+    "request": {
+      "formulaName": "AIOIC_PAYROLL_ACTIVE_EMPLOYEE_RULE",
+      "formulaText": "DEFAULT FOR PER_ASG_STATUS IS 'X'\nRETURN 'Y'"
+    },
+    "response": {
+      "status": "VALIDATED_WITH_WARNINGS",
+      "issues": [
+        {
+          "severity": "WARN",
+          "message": "No explicit input section detected."
+        }
+      ]
+    }
+  },
+  {
+    "id": "formula-diagnose",
+    "group": "Fast Formula",
+    "method": "POST",
+    "path": "/tools/hcm/fast-formula/diagnose",
+    "title": "Diagnose Formula Error",
+    "description": "Classifies formula execution or compile errors and recommends fixes.",
+    "tags": [
+      "Fast Formula",
+      "Troubleshoot"
+    ],
+    "request": {
+      "formulaName": "AIOIC_PAYROLL_RULE",
+      "errorText": "Uninitialized Variable used at line 24"
+    },
+    "response": {
+      "status": "DIAGNOSED",
+      "rootCause": "UNINITIALIZED_VARIABLE",
+      "recommendedFix": "Add DEFAULT FOR or initialize variable before use."
+    }
+  },
+  {
+    "id": "bip-run-report",
+    "group": "BI Publisher",
+    "method": "POST",
+    "path": "/tools/hcm/bip/run-report",
+    "title": "Run BIP Report",
+    "description": "Runs a BI Publisher report for payroll or benefits extract support and returns document metadata.",
+    "tags": [
+      "BIP",
+      "Report"
+    ],
+    "request": {
+      "reportPath": "/Custom/AIOIC/Payroll/PayrollAuditReport.xdo",
+      "parameters": {
+        "P_PAYROLL_NAME": "US Biweekly Payroll",
+        "P_EFFECTIVE_DATE": "2026-06-15"
+      }
+    },
+    "response": {
+      "status": "REPORT_READY",
+      "documentId": "BIP-10001",
+      "fileName": "PayrollAuditReport_20260615.csv"
+    }
+  },
+  {
+    "id": "bip-deliver-report",
+    "group": "BI Publisher",
+    "method": "POST",
+    "path": "/tools/hcm/bip/deliver",
+    "title": "Deliver BIP Report Output",
+    "description": "Delivers BIP output to OIC stage, SFTP, REST API, or downstream system.",
+    "tags": [
+      "BIP",
+      "Delivery"
+    ],
+    "request": {
+      "documentId": "BIP-10001",
+      "target": "SFTP",
+      "fileName": "PayrollAuditReport_20260615.csv"
+    },
+    "response": {
+      "status": "DELIVERED",
+      "target": "SFTP",
+      "ackId": "SFTP-ACK-10001"
+    }
+  },
+  {
+    "id": "outbound-transform",
+    "group": "Outbound",
+    "method": "POST",
+    "path": "/tools/outbound/transform",
+    "title": "Transform Extract Output",
+    "description": "Transforms HCM Extract or BIP output into target system format and validates schema, counts, and control totals.",
+    "tags": [
+      "Outbound",
+      "Transform"
+    ],
+    "request": {
+      "sourceFile": "downloads/payroll_delta.csv",
+      "mappingName": "PAYROLL_VENDOR_V1",
+      "targetFormat": "CSV"
+    },
+    "response": {
+      "status": "TRANSFORMED",
+      "outputFile": "outbound/payroll_vendor_v1.csv",
+      "sourceCount": 1250,
+      "targetCount": 1250
+    }
+  },
+  {
+    "id": "outbound-deliver",
+    "group": "Outbound",
+    "method": "POST",
+    "path": "/tools/outbound/deliver",
+    "title": "Deliver Outbound File or Payload",
+    "description": "Sends transformed output to SFTP, REST, queue, object storage, or target business application.",
+    "tags": [
+      "Outbound",
+      "Delivery"
+    ],
+    "request": {
+      "outputFile": "outbound/payroll_vendor_v1.csv",
+      "targetConnection": "PAYROLL_VENDOR_SFTP"
+    },
+    "response": {
+      "status": "DELIVERED",
+      "deliveryId": "DLV-1001",
+      "targetAck": "ACCEPTED"
+    }
+  },
+  {
+    "id": "outbound-reconcile",
+    "group": "Outbound",
+    "method": "POST",
+    "path": "/tools/outbound/reconcile",
+    "title": "Reconcile Outbound Integration",
+    "description": "Compares source count, transformed count, delivered count, accepted count, rejected count, and control totals.",
+    "tags": [
+      "Reconciliation"
+    ],
+    "request": {
+      "runId": "RUN-1001",
+      "sourceCount": 1250,
+      "transformedCount": 1250,
+      "acceptedCount": 1248,
+      "rejectedCount": 2
+    },
+    "response": {
+      "status": "RECONCILED_WITH_EXCEPTIONS",
+      "difference": 2,
+      "exceptions": [
+        {
+          "code": "TARGET_REJECT",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "inbound-hdl-load",
+    "group": "Inbound",
+    "method": "POST",
+    "path": "/tools/inbound/hdl/load",
+    "title": "Load HDL Inbound File",
+    "description": "Uploads, imports, monitors, and summarizes HCM Data Loader files such as element entries or benefits data.",
+    "tags": [
+      "Inbound",
+      "HDL"
+    ],
+    "request": {
+      "fileName": "ElementEntries_20260615.zip",
+      "loadType": "ElementEntry",
+      "validateOnly": false
+    },
+    "response": {
+      "status": "COMPLETED_WITH_ERRORS",
+      "loadedRecords": 198,
+      "failedRecords": 2
+    }
+  },
+  {
+    "id": "inbound-ack-process",
+    "group": "Inbound",
+    "method": "POST",
+    "path": "/tools/inbound/ack/process",
+    "title": "Process Target Acknowledgement",
+    "description": "Processes downstream ACK files or API responses and triggers reconciliation and retry if needed.",
+    "tags": [
+      "Inbound",
+      "ACK"
+    ],
+    "request": {
+      "ackFile": "ack/payroll_vendor_ack_20260615.csv",
+      "relatedRunId": "RUN-1001"
+    },
+    "response": {
+      "status": "ACK_PROCESSED",
+      "accepted": 1248,
+      "rejected": 2,
+      "retryRequired": true
+    }
+  },
+  {
+    "id": "rules-evaluate",
+    "group": "AIRulesEngineO",
+    "method": "POST",
+    "path": "/engines/rules/evaluate",
+    "title": "Evaluate AI Rules",
+    "description": "Evaluates governance, approval, masking, risk, and retry rules for a selected HCM automation run.",
+    "tags": [
+      "Rules",
+      "Governance"
+    ],
+    "request": {
+      "ruleSet": "HCM_PAYROLL_WRITE_GUARDRAILS",
+      "context": {
+        "action": "SUBMIT_PAYROLL_FLOW",
+        "riskLevel": "HIGH",
+        "mode": "AUTO_EXECUTE_LOW_RISK"
+      }
+    },
+    "response": {
+      "decision": "BLOCK",
+      "reason": "High-risk payroll action requires human approval."
+    }
+  },
+  {
+    "id": "rules-list",
+    "group": "AIRulesEngineO",
+    "method": "GET",
+    "path": "/engines/rules",
+    "title": "List Rulesets",
+    "description": "Lists configured rulesets for payroll, benefits, security, masking, retry, and approval governance.",
+    "tags": [
+      "Rules"
+    ],
+    "request": {},
+    "response": {
+      "rulesets": [
+        "HCM_PAYROLL_WRITE_GUARDRAILS",
+        "HCM_PII_MASKING",
+        "HCM_RETRY_POLICY"
+      ]
+    }
+  },
+  {
+    "id": "agent-create",
+    "group": "AIAgentFactory",
+    "method": "POST",
+    "path": "/engines/agents/create",
+    "title": "Create Agent Definition",
+    "description": "Creates a draft agent definition, sub-agent routing model, tool manifest, and prompt template binding.",
+    "tags": [
+      "Agent Factory"
+    ],
+    "request": {
+      "agentName": "Payroll Extract Architect Agent",
+      "module": "Payroll",
+      "tools": [
+        "SearchKnowledgeBaseTool",
+        "ValidateExtractDefinitionTool"
+      ]
+    },
+    "response": {
+      "status": "AGENT_DRAFT_CREATED",
+      "agentId": "AGT-1001"
+    }
+  },
+  {
+    "id": "agent-run",
+    "group": "AIAgentFactory",
+    "method": "POST",
+    "path": "/engines/agents/run",
+    "title": "Run Agent",
+    "description": "Runs a selected agent or sub-agent with a prompt, payload, and tool-selection policy.",
+    "tags": [
+      "Agent Factory"
+    ],
+    "request": {
+      "agentId": "AGT-1001",
+      "prompt": "Validate this extract design.",
+      "payload": {
+        "extractName": "AIOIC_PAYROLL_DELTA"
+      }
+    },
+    "response": {
+      "status": "COMPLETED",
+      "summary": "Extract design validation completed."
+    }
+  },
+  {
+    "id": "memory-query",
+    "group": "AIMemoryEngine",
+    "method": "POST",
+    "path": "/engines/memory/query",
+    "title": "Query Memory",
+    "description": "Searches project memory, past runs, decisions, error fixes, and implementation patterns.",
+    "tags": [
+      "Memory"
+    ],
+    "request": {
+      "query": "previous fixes for uninitialized variable formula errors",
+      "module": "Payroll"
+    },
+    "response": {
+      "matches": [
+        {
+          "title": "Formula DEFAULT FOR fix",
+          "confidence": 0.94
+        }
+      ]
+    }
+  },
+  {
+    "id": "memory-upsert",
+    "group": "AIMemoryEngine",
+    "method": "POST",
+    "path": "/engines/memory/upsert",
+    "title": "Save Memory Item",
+    "description": "Stores reusable error fixes, design decisions, approval outcomes, mapping rules, and RAG feedback.",
+    "tags": [
+      "Memory"
+    ],
+    "request": {
+      "memoryType": "ERROR_FIX",
+      "title": "Formula DEFAULT FOR fix",
+      "content": "Add DEFAULT FOR for nullable DBIs."
+    },
+    "response": {
+      "status": "SAVED",
+      "memoryId": "MEM-1001"
+    }
+  },
+  {
+    "id": "rag-query",
+    "group": "Knowledge + RAG",
+    "method": "POST",
+    "path": "/rag/query",
+    "title": "Run RAG Query",
+    "description": "Searches HCM payroll/benefits policies, extract runbooks, Fast Formula examples, and OIC troubleshooting documents.",
+    "tags": [
+      "RAG",
+      "Knowledge"
+    ],
+    "request": {
+      "SemanticSearchQuery": "How should I troubleshoot HCM Extract output delivery failure?",
+      "TextSearchQuery": "HCM Extract delivery WebCenter SFTP failure",
+      "maxResults": 5,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    "response": {
+      "status": "RESULTS_FOUND",
+      "results": [
+        {
+          "source": "HCM Extract Runbook",
+          "snippet": "Check delivery option, UCM document id, and integration name."
+        }
+      ]
+    }
+  },
+  {
+    "id": "kg-search",
+    "group": "Knowledge + RAG",
+    "method": "POST",
+    "path": "/kg/search",
+    "title": "Knowledge Graph Search",
+    "description": "Searches relationships between integrations, extracts, formulas, reports, connections, schedules, packages, and errors.",
+    "tags": [
+      "KG"
+    ],
+    "request": {
+      "entityType": "Integration",
+      "query": "Payroll Extract Bulk Receive dependencies"
+    },
+    "response": {
+      "nodes": [
+        {
+          "id": "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+          "type": "Integration"
+        }
+      ],
+      "edges": [
+        {
+          "from": "Integration",
+          "to": "Connection",
+          "label": "USES"
+        }
+      ]
+    }
+  },
+  {
+    "id": "recipe-run",
+    "group": "Recipes",
+    "method": "POST",
+    "path": "/recipes/hcm/run",
+    "title": "Run HCM Recipe",
+    "description": "Runs a recipe from the HCM Recipe Library, including Payroll and Benefits recipes.",
+    "tags": [
+      "Recipe"
+    ],
+    "request": {
+      "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+      "mode": "ANALYZE_ONLY",
+      "payload": {
+        "payPeriod": "2026-06-01 to 2026-06-15"
+      }
+    },
+    "response": {
+      "status": "COMPLETED",
+      "summary": "Payroll reconciliation completed with 2 exceptions."
+    }
+  },
+  {
+    "id": "oic-package-import",
+    "group": "OIC Packages",
+    "method": "POST",
+    "path": "/oic/packages/import",
+    "title": "Import OIC Package",
+    "description": "Imports a real exported OIC .par package when connected to OIC; mock mode returns a simulated import result.",
+    "tags": [
+      "OIC",
+      "Package"
+    ],
+    "request": {
+      "packageFile": "AIOIC_HCM_PAYROLL_OUTBOUND_PKG.par",
+      "mode": "VALIDATE_ONLY"
+    },
+    "response": {
+      "status": "VALIDATED",
+      "packageName": "AIOIC_HCM_PAYROLL_OUTBOUND_PKG"
+    }
+  },
+  {
+    "id": "oic-integration-activate",
+    "group": "OIC Packages",
+    "method": "POST",
+    "path": "/oic/integrations/activate",
+    "title": "Activate OIC Integration",
+    "description": "Activates a selected integration after connection configuration and validation.",
+    "tags": [
+      "OIC",
+      "Activation"
+    ],
+    "request": {
+      "integrationId": "AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000"
+    },
+    "response": {
+      "status": "ACTIVATED",
+      "integrationId": "AIOIC_HCM_EXTRACT_BULK_RECEIVE|01.00.0000"
+    }
+  },
+  {
+    "id": "testing-run-suite",
+    "group": "Testing",
+    "method": "POST",
+    "path": "/testing/run-suite",
+    "title": "Run Test Suite",
+    "description": "Runs smoke, contract, RAG, agent-routing, and approval guardrail tests.",
+    "tags": [
+      "Testing"
+    ],
+    "request": {
+      "suite": "HCM_PAYROLL_CORE_SMOKE",
+      "mode": "MOCK"
+    },
+    "response": {
+      "status": "PASSED",
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  {
+    "id": "observability-runs",
+    "group": "Observability",
+    "method": "GET",
+    "path": "/observability/runs",
+    "title": "List Automation Runs",
+    "description": "Lists recent automation runs, statuses, durations, agents, exceptions, and links to audit logs.",
+    "tags": [
+      "Observability"
+    ],
+    "request": {},
+    "response": {
+      "runs": [
+        {
+          "runId": "RUN-1001",
+          "status": "COMPLETED",
+          "durationMs": 1240,
+          "module": "Payroll"
+        }
+      ]
+    }
+  },
+  {
+    "id": "observability-root-cause",
+    "group": "Observability",
+    "method": "POST",
+    "path": "/observability/root-cause",
+    "title": "Root Cause Analysis",
+    "description": "Performs RCA on integration errors, extract failures, formula errors, and delivery/reconciliation issues.",
+    "tags": [
+      "RCA"
+    ],
+    "request": {
+      "runId": "RUN-1001",
+      "errorText": "Target rejected two records due to invalid department code."
+    },
+    "response": {
+      "status": "DIAGNOSED",
+      "rootCause": "REFERENCE_DATA_MISMATCH",
+      "recommendedFix": "Update department mapping lookup and retry rejected records."
+    }
+  },
+  {
+    "id": "approval-create",
+    "group": "Approvals",
+    "method": "POST",
+    "path": "/approvals/create",
+    "title": "Create Human Approval Request",
+    "description": "Creates a human-in-the-loop approval request for high-risk payroll or benefits actions.",
+    "tags": [
+      "Approvals"
+    ],
+    "request": {
+      "action": "SUBMIT_PAYROLL_FLOW",
+      "riskLevel": "HIGH",
+      "summary": "Submit Calculate Payroll flow for US Biweekly Payroll."
+    },
+    "response": {
+      "status": "PENDING_APPROVAL",
+      "approvalId": "APR-1001"
+    }
+  },
+  {
+    "id": "approval-decision",
+    "group": "Approvals",
+    "method": "POST",
+    "path": "/approvals/decision",
+    "title": "Submit Approval Decision",
+    "description": "Approves or rejects a pending automation action.",
+    "tags": [
+      "Approvals"
+    ],
+    "request": {
+      "approvalId": "APR-1001",
+      "decision": "APPROVED",
+      "comment": "Reviewed and approved."
+    },
+    "response": {
+      "status": "APPROVED",
+      "nextAction": "CONTINUE_AUTOMATION"
+    }
+  },
+  {
+    "id": "erp-primavera-p6-run",
+    "group": "ERP Project Management",
+    "method": "POST",
+    "path": "/agent/fusion/erp/primavera_p6_integration/run",
+    "title": "Run ERP Primavera P6 Integration Agent",
+    "description": "Validates and summarizes Oracle Fusion ERP project controls integration with Oracle Primavera P6 EPPM or Primavera Cloud.",
+    "tags": [
+      "ERP",
+      "Project Management",
+      "Primavera P6",
+      "OIC"
+    ],
+    "request": {
+      "requestId": "P6-REQ-1001",
+      "conversationId": "ERP-P6-CAP-10042",
+      "moduleName": "Primavera P6 Integration",
+      "action": "VALIDATE_AND_SUMMARIZE",
+      "mode": "ANALYZE_ONLY",
+      "payload": {
+        "erpProjectNumber": "CAP-10042",
+        "p6ProjectId": "P6-CAP-10042",
+        "includeCriticalPath": true,
+        "includeCostVariance": true,
+        "includeBaselineValidation": true
+      }
+    },
+    "response": {
+      "status": "NEEDS_REVIEW",
+      "summary": "Primavera P6 integration readiness completed with mapping, schedule, and cost exceptions.",
+      "approvalRequired": false,
+      "correlationId": "AIOIC-P6-REQ-1001"
+    }
+  }
+]

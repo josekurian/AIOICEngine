@@ -1,0 +1,35 @@
+{
+  "agentName": "ExpenseReceiptAuditAgent",
+  "capabilityCode": "EXPENSE_RECEIPT_AUDIT",
+  "name": "Expense Receipt Audit",
+  "endpoint": "/agent/aioic/expense_receipt_audit/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Expense receipt OCR and policy audit",
+  "description": "Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "EXPENSE_RECEIPT_AUDIT-REQ-1001",
+    "capabilityCode": "EXPENSE_RECEIPT_AUDIT",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Expense Receipt Audit completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ExpenseReceiptAuditAgent"
+  }
+}

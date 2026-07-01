@@ -1,0 +1,41 @@
+{
+  "source": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT.csv",
+  "target": "ExternalPayrollEmployeeDelta.json",
+  "mappings": [
+    {
+      "source": "PersonNumber",
+      "target": "employeeId",
+      "required": true
+    },
+    {
+      "source": "FirstName",
+      "target": "firstName",
+      "required": true
+    },
+    {
+      "source": "LastName",
+      "target": "lastName",
+      "required": true
+    },
+    {
+      "source": "PayrollName",
+      "target": "payroll.name",
+      "required": true
+    },
+    {
+      "source": "EffectiveDate",
+      "target": "effectiveDate",
+      "required": true
+    },
+    {
+      "source": "ChangeType",
+      "target": "changeReason",
+      "required": false
+    }
+  ],
+  "validationRules": [
+    "PersonNumber not null",
+    "EffectiveDate ISO date",
+    "PayrollName in lookup"
+  ]
+}

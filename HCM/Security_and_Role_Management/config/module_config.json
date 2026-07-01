@@ -1,0 +1,34 @@
+{
+  "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+  "name": "Security and Role Management",
+  "domain": "Common Technologies",
+  "criticality": "Critical",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Security_and_Role_Management",
+  "primaryObjects": [
+    "Job Roles",
+    "Duty Roles",
+    "Data Roles",
+    "Security Profiles",
+    "Privileges",
+    "User Provisioning",
+    "SoD Rules"
+  ],
+  "agents": [
+    "HCM Security Agent",
+    "Role Mining Agent",
+    "SoD Compliance Agent",
+    "Access Review Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

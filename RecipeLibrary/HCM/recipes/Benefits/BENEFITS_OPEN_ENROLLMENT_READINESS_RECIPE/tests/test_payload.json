@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE-001",
+  "conversationId": "HCM-BENEFITS-DEMO-001",
+  "module": "BENEFITS",
+  "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "",
+  "payrollName": "",
+  "personNumber": "",
+  "userprompt": "Validate open enrollment setup, eligibility profiles, rates, plans, programs, and communications",
+  "payload": {
+    "programName": "US Benefits Program",
+    "openEnrollmentPeriod": "2026 OE"
+  }
+}

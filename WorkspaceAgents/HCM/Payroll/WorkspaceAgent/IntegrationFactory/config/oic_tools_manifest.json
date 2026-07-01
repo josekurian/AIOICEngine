@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "toolName": "SubmitHCMExtractFlowTool",
+      "risk": "MEDIUM"
+    },
+    {
+      "toolName": "ReceiveHCMExtractBulkDataTool",
+      "risk": "MEDIUM"
+    },
+    {
+      "toolName": "RunBIPReportTool",
+      "risk": "LOW"
+    },
+    {
+      "toolName": "PackageFastFormulaHDLTool",
+      "risk": "MEDIUM"
+    },
+    {
+      "toolName": "LoadHDLTool",
+      "risk": "HIGH"
+    },
+    {
+      "toolName": "TransformExtractOutputTool",
+      "risk": "MEDIUM"
+    },
+    {
+      "toolName": "DeliverOutboundFileTool",
+      "risk": "HIGH"
+    },
+    {
+      "toolName": "ReconcileOutboundRunTool",
+      "risk": "MEDIUM"
+    },
+    {
+      "toolName": "RetryFailedIntegrationTool",
+      "risk": "HIGH"
+    },
+    {
+      "toolName": "CreateHumanApprovalTaskTool",
+      "risk": "HIGH"
+    }
+  ]
+}

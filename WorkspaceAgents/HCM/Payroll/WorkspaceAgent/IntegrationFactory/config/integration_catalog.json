@@ -1,0 +1,134 @@
+[
+  {
+    "integrationCode": "AIOIC_PAY_EXTRACT_SUBMIT_MONITOR",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Submit HCM Extract, monitor flow, capture document metadata and persist run state.",
+    "risk": "MEDIUM",
+    "aiAgent": "Extract Runtime Monitor Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "HCM Adapter Receive Files, map lastProcessedDocumentId, Stage File read in segments, transform and route.",
+    "risk": "MEDIUM",
+    "aiAgent": "Extract Validation Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_EXTRACT_TO_SFTP",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Validate payroll extract, PGP encrypt, deliver to SFTP, receive ack and reconcile.",
+    "risk": "HIGH",
+    "aiAgent": "Reconciliation Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_EXTRACT_TO_REST",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Transform HCM Extract output to target JSON and post to external REST with retry and replay.",
+    "risk": "HIGH",
+    "aiAgent": "Exception Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_BIP_REPORT_OUTBOUND",
+    "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_BIP_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Payroll",
+    "pattern": "Run BI Publisher report, download output, use BIP templates for totals/formatting, deliver to target.",
+    "risk": "MEDIUM",
+    "aiAgent": "BIP Report Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_FF_HDL_DEPLOY",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_FF_DEPLOYMENT_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Package Fast Formula as HDL, upload to UCM, run Import and Load, monitor and summarize errors.",
+    "risk": "HIGH",
+    "aiAgent": "Fast Formula Author Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_INBOUND_HDL_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Accept approved payroll adjustment payloads, generate HDL ElementEntry.dat, load and reconcile.",
+    "risk": "CRITICAL",
+    "aiAgent": "Validation and Approval Agent"
+  },
+  {
+    "integrationCode": "AIOIC_PAY_INBOUND_ACK_RETRY",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_ACK_RETRY_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Receive target acknowledgements, classify rejects, create retry payloads and route approvals.",
+    "risk": "HIGH",
+    "aiAgent": "Exception Agent"
+  },
+  {
+    "integrationCode": "AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+    "projectCode": "AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT",
+    "package": "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Benefits",
+    "pattern": "Run benefits carrier extract, validate enrollment records, transform to carrier file, deliver securely.",
+    "risk": "HIGH",
+    "aiAgent": "Benefits Carrier Agent"
+  },
+  {
+    "integrationCode": "AIOIC_BEN_BIP_ENROLLMENT_REPORT",
+    "projectCode": "AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT",
+    "package": "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Benefits",
+    "pattern": "Run benefits enrollment BIP report for audit and reconcile with carrier extract output.",
+    "risk": "MEDIUM",
+    "aiAgent": "Benefits Audit Agent"
+  },
+  {
+    "integrationCode": "AIOIC_BEN_CARRIER_ACK_INBOUND",
+    "projectCode": "AIOIC_HCM_BENEFITS_INBOUND_PROJECT",
+    "package": "AIOIC_BENEFITS_INBOUND_ACK_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Benefits",
+    "pattern": "Process carrier acknowledgement/error files, classify errors and route correction tasks.",
+    "risk": "HIGH",
+    "aiAgent": "Benefits Exception Agent"
+  },
+  {
+    "integrationCode": "AIOIC_HCM_AI_WORKSPACE_RUNNER",
+    "projectCode": "AIOIC_HCM_AI_AUTOMATION_PROJECT",
+    "package": "AIOIC_HCM_AI_AGENT_TOOLS_PKG",
+    "type": "REST Trigger",
+    "direction": "Shared",
+    "module": "Shared",
+    "pattern": "Unified AI endpoint for design, validation, test, audit, troubleshooting, remediation and monitoring.",
+    "risk": "MEDIUM",
+    "aiAgent": "Workspace Orchestrator Agent"
+  }
+]

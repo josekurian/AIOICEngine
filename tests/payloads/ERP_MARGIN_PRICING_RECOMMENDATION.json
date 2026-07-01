@@ -1,0 +1,28 @@
+{
+  "requestId": "ERP_MARGIN_PRICING_RECOMMENDATION-REQ-1001",
+  "capabilityCode": "ERP_MARGIN_PRICING_RECOMMENDATION",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "CRITICAL",
+  "userprompt": "Continuous margin analysis and recommended pricing adjustments.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-ERP-004",
+    "domain": "ERP",
+    "agentType": "PREDICTIVE_AGENTIC",
+    "fusionObjects": [
+      "Revenue",
+      "Cost",
+      "Price List",
+      "Customer",
+      "Product"
+    ],
+    "requestedOutcome": "Continuous margin analysis and recommended pricing adjustments.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Finance, revenue operations, pricing teams",
+      "oicIntegrationPattern": "ANALYTICS_ADAPTER + FUSION_ERP_ADAPTER + APPROVAL_GATE"
+    }
+  }
+}

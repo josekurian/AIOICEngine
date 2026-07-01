@@ -1,0 +1,21 @@
+{
+  "agent_name": "Common_HUMAN_IN_THE_LOOP_APPROVALS_AGENT",
+  "application": "Common",
+  "group": "Suite Shared Services",
+  "module": "Human in the Loop Approvals",
+  "endpoint": "/agent/fusion/common/human_in_the_loop_approvals/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

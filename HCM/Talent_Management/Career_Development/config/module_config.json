@@ -1,0 +1,34 @@
+{
+  "moduleCode": "CAREER_DEVELOPMENT",
+  "name": "Career Development",
+  "domain": "Talent Management",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Talent_Management/Career_Development",
+  "primaryObjects": [
+    "Career Paths",
+    "Development Goals",
+    "Skills",
+    "Mentoring",
+    "Gigs",
+    "Opportunities",
+    "Learning Recommendations"
+  ],
+  "agents": [
+    "Career Path Agent",
+    "Skills Gap Agent",
+    "Learning Recommendation Agent",
+    "Opportunity Marketplace Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

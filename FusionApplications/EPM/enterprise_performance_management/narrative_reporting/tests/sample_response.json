@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "EPM_NARRATIVE_REPORTING_AGENT",
+  "module": "Narrative Reporting",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

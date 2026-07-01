@@ -1,0 +1,35 @@
+{
+  "agentName": "BenefitsEligibilityAgent",
+  "capabilityCode": "BENEFITS_ELIGIBILITY_REVIEW",
+  "name": "Benefits Eligibility Review",
+  "endpoint": "/agent/aioic/benefits_eligibility/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Benefits eligibility and enrollment exception review",
+  "description": "Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "BENEFITS_ELIGIBILITY_REVIEW-REQ-1001",
+    "capabilityCode": "BENEFITS_ELIGIBILITY_REVIEW",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Benefits Eligibility Review completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "BenefitsEligibilityAgent"
+  }
+}

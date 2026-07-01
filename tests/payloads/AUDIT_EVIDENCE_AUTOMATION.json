@@ -1,0 +1,11 @@
+{
+  "requestId": "AUDIT_EVIDENCE_AUTOMATION-REQ-1001",
+  "capabilityCode": "AUDIT_EVIDENCE_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Collect audit evidence, summarize control operation, and prepare review-ready narratives.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

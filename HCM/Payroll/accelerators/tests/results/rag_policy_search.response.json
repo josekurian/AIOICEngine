@@ -1,0 +1,18 @@
+{
+  "requestId": "PAY-ACC-004",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_KNOWLEDGEBASE_RAG_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "timestamp": "2026-06-18T00:42:19.112467+00:00",
+  "agentActions": [
+    "Validated request",
+    "Selected payroll tools",
+    "Applied guardrails",
+    "Generated response"
+  ],
+  "status": "ANSWER_READY",
+  "summary": "RAG search found matching payroll cutoff policy and late correction exception rules.",
+  "recommendedNextAction": "Apply cutoff rule or route to payroll manager."
+}

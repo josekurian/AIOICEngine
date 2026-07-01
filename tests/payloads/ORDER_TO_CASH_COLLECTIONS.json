@@ -1,0 +1,11 @@
+{
+  "requestId": "ORDER_TO_CASH_COLLECTIONS-REQ-1001",
+  "capabilityCode": "ORDER_TO_CASH_COLLECTIONS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Prioritize collections, explain overdue drivers, and draft customer outreach with account context.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

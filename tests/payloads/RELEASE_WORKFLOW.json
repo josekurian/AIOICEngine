@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0020",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "RELEASE_WORKFLOW",
+  "capabilityName": "Release Workflow",
+  "riskLevel": "DRAFT",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Release Workflow in CREATE_DRAFT mode for sample AIOICEngine testing. Generate release plan, pre-checks, deployment steps, and go/no-go summary.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ReleaseAgent",
+    "expectedTools": [
+      "CreateReleasePlanTool",
+      "CreateReleaseNotesTool"
+    ]
+  }
+}

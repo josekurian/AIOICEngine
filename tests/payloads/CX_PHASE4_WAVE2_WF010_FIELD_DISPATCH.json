@@ -1,0 +1,31 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-010",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Field Dispatch",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Service",
+  "targetSystem": "Oracle Fusion Field Service",
+  "businessObject": "FieldActivity",
+  "userprompt": "Dry-run service to field dispatch and parts readiness.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-010",
+    "sourceObjectId": "SR-WAVE2-010",
+    "customerId": "ACCT-WAVE2-010",
+    "requestedAction": "Create field activity draft",
+    "correlationId": "CX-CORR-PHASE4-WF010",
+    "integrationPayload": {
+      "serviceRequestNumber": "SR-WAVE2-010",
+      "customerId": "ACCT-WAVE2-010",
+      "address": "100 Industrial Way, Dallas, TX",
+      "activityType": "Onsite Repair",
+      "requestedDate": "2026-07-01",
+      "activityId": "ACT-WAVE2-010",
+      "itemNumber": "BATTERY-PACK-001",
+      "quantity": 1,
+      "organizationCode": "DAL"
+    }
+  }
+}

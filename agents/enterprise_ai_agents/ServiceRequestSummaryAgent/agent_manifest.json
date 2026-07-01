@@ -1,0 +1,90 @@
+{
+  "agentName": "ServiceRequestSummaryAgent",
+  "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+  "name": "CX Service Request Summary Agent",
+  "endpoint": "/agent/aioic/marketplace/service_request_summary/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "marketplace": {
+    "listingId": "MP-CX-001",
+    "domain": "CX",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Customer service operations and support teams",
+    "approvalRequired": false,
+    "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT",
+    "fusionObjects": [
+      "Service Request",
+      "Interaction",
+      "Customer",
+      "Asset"
+    ],
+    "kpis": [
+      "Average handle time reduction",
+      "Escalation handoff quality",
+      "First contact resolution support"
+    ]
+  },
+  "purpose": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+  "description": "Marketplace-ready CX agent for Summaries of long service request histories, customer context, open issues, and resolution state.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Summaries of long service request histories, customer context, open issues, and resolution state.",
+    "Summarize case history",
+    "List open commitments",
+    "Suggest next support action",
+    "Prepare escalation brief"
+  ],
+  "sampleRequest": {
+    "requestId": "CX_SERVICE_REQUEST_SUMMARY-REQ-1001",
+    "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+    "mode": "ANALYZE_ONLY",
+    "riskLevel": "READ_ONLY",
+    "userprompt": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-CX-001",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Service Request",
+        "Interaction",
+        "Customer",
+        "Asset"
+      ],
+      "requestedOutcome": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+      "approvalRequired": false,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Customer service operations and support teams",
+        "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "DRAFT_READY",
+    "summary": "CX Service Request Summary Agent completed a governed marketplace dry run.",
+    "approvalRequired": false,
+    "agent": "ServiceRequestSummaryAgent",
+    "marketplaceListingId": "MP-CX-001",
+    "recommendedActions": [
+      "Summarize case history",
+      "List open commitments",
+      "Suggest next support action",
+      "Prepare escalation brief"
+    ],
+    "kpis": [
+      "Average handle time reduction",
+      "Escalation handoff quality",
+      "First contact resolution support"
+    ]
+  }
+}

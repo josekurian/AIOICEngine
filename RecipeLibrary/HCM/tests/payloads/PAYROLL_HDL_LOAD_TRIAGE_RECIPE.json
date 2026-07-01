@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-PAYROLL_HDL_LOAD_TRIAGE_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_HDL_LOAD_TRIAGE_RECIPE",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Validate HDL payloads, submit data load, monitor status, and classify errors",
+  "payload": {
+    "fileName": "PayrollElementEntries_20260615.zip",
+    "loadType": "ElementEntry"
+  }
+}

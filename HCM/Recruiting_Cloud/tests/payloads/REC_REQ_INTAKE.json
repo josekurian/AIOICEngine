@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-REC_REQ_INTAKE-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "RECRUITING",
+  "useCaseCode": "REC_REQ_INTAKE",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Requisition Intake Validation for Recruiting Cloud. Validate job requisition data, approvals, job/position alignment, and posting readiness.",
+  "payload": {
+    "moduleName": "Recruiting Cloud",
+    "sampleObject": "Requisitions",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate job requisition data, approvals, job/position alignment, and posting readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "RECRUITING REC_REQ_INTAKE Requisition Intake Validation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

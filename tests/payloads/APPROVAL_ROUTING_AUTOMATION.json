@@ -1,0 +1,11 @@
+{
+  "requestId": "APPROVAL_ROUTING_AUTOMATION-REQ-1001",
+  "capabilityCode": "APPROVAL_ROUTING_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

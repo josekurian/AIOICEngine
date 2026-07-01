@@ -1,0 +1,35 @@
+{
+  "agentName": "SpendPolicyComplianceAgent",
+  "capabilityCode": "SPEND_POLICY_COMPLIANCE",
+  "name": "Spend Policy Compliance",
+  "endpoint": "/agent/aioic/spend_policy_compliance/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Spend policy, contract, and approval compliance analysis",
+  "description": "Check invoice and purchase activity against spend policies, contract terms, limits, and approval rules.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "SPEND_POLICY_COMPLIANCE-REQ-1001",
+    "capabilityCode": "SPEND_POLICY_COMPLIANCE",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Check invoice and purchase activity against spend policies, contract terms, limits, and approval rules.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Spend Policy Compliance completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "SpendPolicyComplianceAgent"
+  }
+}

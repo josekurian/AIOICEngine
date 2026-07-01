@@ -1,0 +1,20 @@
+{
+  "integrationCode": "AIOIC_PAY_FF_HDL_DEPLOY",
+  "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+  "package": "AIOIC_PAYROLL_FF_DEPLOYMENT_PKG",
+  "type": "App Driven Orchestration",
+  "direction": "Inbound",
+  "module": "Payroll",
+  "pattern": "Package Fast Formula as HDL, upload to UCM, run Import and Load, monitor and summarize errors.",
+  "risk": "HIGH",
+  "aiAgent": "Fast Formula Author Agent",
+  "recommendedSteps": [
+    "Create OIC integration shell",
+    "Configure trigger/schedule and connections",
+    "Add HCM/REST/SFTP/BIP/Stage File actions",
+    "Create mapper and lookups",
+    "Add fault handler/retry/audit",
+    "Run unit/mock/e2e tests",
+    "Export as .par and store in packages/oic_par"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "moduleCode": "WORKFORCE_LIFECYCLE",
+  "name": "Workforce Lifecycle Management",
+  "domain": "Human Resources",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Workforce_Lifecycle_Management",
+  "primaryObjects": [
+    "Hires",
+    "Transfers",
+    "Promotions",
+    "Assignments",
+    "Managers",
+    "Terminations",
+    "Approvals"
+  ],
+  "agents": [
+    "Lifecycle Event Agent",
+    "Approval Alignment Agent",
+    "Downstream Sync Agent",
+    "Exception Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

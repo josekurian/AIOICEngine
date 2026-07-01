@@ -1,0 +1,35 @@
+{
+  "agentName": "SupplierIdentityValidationAgent",
+  "capabilityCode": "SUPPLIER_IDENTITY_VALIDATION",
+  "name": "Supplier Identity Validation",
+  "endpoint": "/agent/aioic/supplier_identity_validation/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Supplier identity, site, bank, and tax profile validation",
+  "description": "Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "SUPPLIER_IDENTITY_VALIDATION-REQ-1001",
+    "capabilityCode": "SUPPLIER_IDENTITY_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Supplier Identity Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "SupplierIdentityValidationAgent"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-06-18T06:04:38.630666+00:00",
+  "source": "MOCK",
+  "dbis": [
+    {
+      "name": "PER_PER_PERSON_NUMBER",
+      "dataType": "TEXT",
+      "contexts": [
+        "PERSON_ID",
+        "EFFECTIVE_DATE"
+      ]
+    },
+    {
+      "name": "PER_ASG_ASSIGNMENT_NUMBER",
+      "dataType": "TEXT",
+      "contexts": [
+        "HR_ASSIGNMENT_ID",
+        "EFFECTIVE_DATE"
+      ]
+    }
+  ],
+  "formulaTypes": [
+    {
+      "name": "Extract Rule",
+      "requiredInputs": [
+        "EFFECTIVE_DATE"
+      ]
+    }
+  ],
+  "extracts": [
+    {
+      "name": "AIOIC Payroll Employee Delta Extract"
+    }
+  ]
+}

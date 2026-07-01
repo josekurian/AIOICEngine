@@ -1,0 +1,90 @@
+{
+  "agentName": "ItemCatalogContentAgent",
+  "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+  "name": "Item Catalog Content Generation Agent",
+  "endpoint": "/agent/aioic/marketplace/item_catalog_content/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-SCM-003",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Product information management and supply chain data teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE",
+    "fusionObjects": [
+      "Item",
+      "Item Class",
+      "Specification",
+      "Catalog"
+    ],
+    "kpis": [
+      "Catalog enrichment throughput",
+      "Search success rate",
+      "Data steward acceptance rate"
+    ]
+  },
+  "purpose": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+  "description": "Marketplace-ready SCM agent for Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+    "Generate item long description",
+    "Suggest searchable attributes",
+    "Detect duplicate or incomplete catalog data",
+    "Submit draft for data steward review"
+  ],
+  "sampleRequest": {
+    "requestId": "SCM_ITEM_CATALOG_CONTENT_GENERATION-REQ-1001",
+    "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-SCM-003",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Item",
+        "Item Class",
+        "Specification",
+        "Catalog"
+      ],
+      "requestedOutcome": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Product information management and supply chain data teams",
+        "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Item Catalog Content Generation Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "ItemCatalogContentAgent",
+    "marketplaceListingId": "MP-SCM-003",
+    "recommendedActions": [
+      "Generate item long description",
+      "Suggest searchable attributes",
+      "Detect duplicate or incomplete catalog data",
+      "Submit draft for data steward review"
+    ],
+    "kpis": [
+      "Catalog enrichment throughput",
+      "Search success rate",
+      "Data steward acceptance rate"
+    ]
+  }
+}

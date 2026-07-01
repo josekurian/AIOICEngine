@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LIFECYCLE_PROMOTION_COMP-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_LIFECYCLE",
+  "useCaseCode": "LIFECYCLE_PROMOTION_COMP",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Promotion Compensation Impact for Workforce Lifecycle Management. Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals.",
+  "payload": {
+    "moduleName": "Workforce Lifecycle Management",
+    "sampleObject": "Hires",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_PROMOTION_COMP Promotion Compensation Impact",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

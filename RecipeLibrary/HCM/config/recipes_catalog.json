@@ -1,0 +1,695 @@
+{
+  "library": "AIOICEngine HCM Recipe Library",
+  "version": "01.00.0000",
+  "generatedAt": "2026-06-18T01:06:48.758785Z",
+  "recipes": [
+    {
+      "recipeCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_PRE_RUN_VALIDATION",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Validate payroll readiness before Calculate Payroll",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "GetPayrollRelationshipsTool",
+        "GetCalculationCardsTool",
+        "GetElementEntriesTool",
+        "GetTimeCardsTool",
+        "GetAbsencesTool",
+        "SearchPayrollKnowledgeBaseTool",
+        "CreatePayrollExceptionTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "payrollName",
+        "payPeriod",
+        "legislativeDataGroup"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_FLOW_MONITORING_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_FLOW_MONITORING",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Monitor payroll flow status, checklist failures, and corrective actions",
+      "riskLevel": "LOW",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "MonitorPayrollFlowTool",
+        "GetPayrollFlowChecklistTool",
+        "SearchPayrollErrorCatalogTool",
+        "CreatePayrollExceptionReportTool"
+      ],
+      "requiredPayloadFields": [
+        "flowInstanceName",
+        "flowInstanceId"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_RECONCILIATION",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Reconcile payroll results to prior period, costing, GL, payments, and payslip totals",
+      "riskLevel": "HIGH",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "RunHCMExtractTool",
+        "GetPayslipSummaryTool",
+        "GetPayrollCostingResultsTool",
+        "ComparePayrollTotalsTool",
+        "SearchPayrollKnowledgeBaseTool"
+      ],
+      "requiredPayloadFields": [
+        "payrollName",
+        "payPeriod",
+        "comparisonPeriod"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_HDL_LOAD_TRIAGE_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_HDL_LOAD_TRIAGE",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Validate HDL payloads, submit data load, monitor status, and classify errors",
+      "riskLevel": "HIGH",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "ValidateHDLFileTool",
+        "LoadHDLFileTool",
+        "MonitorHDLDataSetTool",
+        "ClassifyHDLErrorTool",
+        "CreatePayrollExceptionReportTool"
+      ],
+      "requiredPayloadFields": [
+        "fileName",
+        "loadType"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_RETRO_PAY_ANALYSIS_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_RETRO_PAY_ANALYSIS",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Analyze retroactive changes and expected retro pay impact",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "GetWorkerDetailsTool",
+        "GetElementEntriesTool",
+        "GetPayrollRelationshipTool",
+        "SearchRetroPayPolicyTool",
+        "CreateHumanReviewTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "personNumber",
+        "retroStartDate",
+        "retroReason"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_TAX_CARD_AUDIT_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_TAX_CARD_AUDIT",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Detect missing or invalid payroll tax calculation cards",
+      "riskLevel": "HIGH",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "GetPayrollRelationshipTool",
+        "GetCalculationCardsTool",
+        "SearchPayrollTaxPolicyTool",
+        "CreatePayrollExceptionReportTool"
+      ],
+      "requiredPayloadFields": [
+        "payrollName",
+        "payPeriod",
+        "country"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_ELEMENT_ENTRY_GUARDRAIL_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_ELEMENT_GUARDRAIL",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Review bonus, allowance, deduction, garnishment, and adjustment entries before processing",
+      "riskLevel": "HIGH",
+      "defaultMode": "SUBMIT_WITH_APPROVAL",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "GetWorkerDetailsTool",
+        "GetElementEntriesTool",
+        "ValidateElementEligibilityTool",
+        "SearchPayrollPolicyTool",
+        "CreateHumanReviewTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "personNumber",
+        "elementName",
+        "amount",
+        "effectiveDate"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_COSTING_EXCEPTION_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_COSTING_EXCEPTION",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Analyze payroll costing failures and missing cost-center/project values",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "MonitorPayrollFlowTool",
+        "GetPayrollCostingErrorsTool",
+        "GetCostCenterMappingTool",
+        "SearchCostingRunbookTool",
+        "CreatePayrollExceptionReportTool"
+      ],
+      "requiredPayloadFields": [
+        "flowInstanceId",
+        "payPeriod"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_PAYSLIP_EXPLANATION_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_PAYSLIP_EXPLANATION",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Explain payslip changes to HR service desk with masked sensitive information",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "GetPayslipSummaryTool",
+        "GetElementEntriesTool",
+        "ComparePayslipsTool",
+        "SearchPayrollKnowledgeBaseTool"
+      ],
+      "requiredPayloadFields": [
+        "personNumber",
+        "currentPayPeriod",
+        "compareToPayPeriod"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "PAYROLL_EXECUTIVE_CONTROL_RECIPE",
+      "packageName": "AIOIC_HCM_PAYROLL_EXEC_CONTROL",
+      "version": "01.00.0000",
+      "module": "HCM Payroll",
+      "domain": "Payroll",
+      "description": "Generate daily payroll control dashboard and executive summary",
+      "riskLevel": "LOW",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/payroll/run",
+      "oicTools": [
+        "MonitorPayrollFlowTool",
+        "RunPayrollControlExtractTool",
+        "SearchPayrollRunbookTool",
+        "GenerateExecutiveSummaryTool",
+        "SendPayrollNotificationTool"
+      ],
+      "requiredPayloadFields": [
+        "runDate",
+        "payrollName"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+      "packageName": "AIOIC_HCM_BENEFITS_OE_READINESS",
+      "version": "01.00.0000",
+      "module": "HCM Benefits",
+      "domain": "Benefits",
+      "description": "Validate open enrollment setup, eligibility profiles, rates, plans, programs, and communications",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/benefits/run",
+      "oicTools": [
+        "GetBenefitProgramsTool",
+        "GetBenefitPlansTool",
+        "GetEligibilityProfilesTool",
+        "SearchBenefitsKnowledgeBaseTool",
+        "CreateBenefitsExceptionTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "programName",
+        "openEnrollmentPeriod"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "BENEFITS_CARRIER_RECONCILIATION_RECIPE",
+      "packageName": "AIOIC_HCM_BENEFITS_CARRIER_RECON",
+      "version": "01.00.0000",
+      "module": "HCM Benefits",
+      "domain": "Benefits",
+      "description": "Reconcile HCM benefits enrollments with carrier files",
+      "riskLevel": "HIGH",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/benefits/run",
+      "oicTools": [
+        "GetBenefitsEnrollmentsTool",
+        "ReadCarrierFileTool",
+        "CompareCarrierEnrollmentTool",
+        "SearchBenefitsKnowledgeBaseTool",
+        "CreateBenefitsExceptionTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "carrierName",
+        "fileName",
+        "planYear"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "BENEFITS_LIFE_EVENT_AUDIT_RECIPE",
+      "packageName": "AIOIC_HCM_BENEFITS_LIFE_EVENT_AUDIT",
+      "version": "01.00.0000",
+      "module": "HCM Benefits",
+      "domain": "Benefits",
+      "description": "Validate life events such as marriage, birth, divorce, and loss of coverage",
+      "riskLevel": "HIGH",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/benefits/run",
+      "oicTools": [
+        "GetLifeEventsTool",
+        "GetBenefitsEnrollmentsTool",
+        "ValidateLifeEventDocumentsTool",
+        "SearchBenefitsComplianceTool",
+        "CreateHumanReviewTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "personNumber",
+        "lifeEventType",
+        "eventDate"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "BENEFITS_DEDUCTION_PAYROLL_SYNC_RECIPE",
+      "packageName": "AIOIC_HCM_BENEFITS_PAYROLL_SYNC",
+      "version": "01.00.0000",
+      "module": "HCM Benefits",
+      "domain": "Benefits",
+      "description": "Ensure benefits deductions flow correctly to payroll element entries",
+      "riskLevel": "HIGH",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": true,
+      "entryEndpoint": "/agent/hcm/benefits/run",
+      "oicTools": [
+        "GetBenefitsEnrollmentsTool",
+        "GetElementEntriesTool",
+        "CompareDeductionSetupTool",
+        "SearchPayrollBenefitsPolicyTool",
+        "CreateExceptionTaskTool"
+      ],
+      "requiredPayloadFields": [
+        "payrollName",
+        "payPeriod",
+        "benefitProgram"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    },
+    {
+      "recipeCode": "BENEFITS_EMPLOYEE_COPILOT_RECIPE",
+      "packageName": "AIOIC_HCM_BENEFITS_EMPLOYEE_COPILOT",
+      "version": "01.00.0000",
+      "module": "HCM Benefits",
+      "domain": "Benefits",
+      "description": "Answer employee benefits questions using plan documents and enrollment data",
+      "riskLevel": "MEDIUM",
+      "defaultMode": "ANALYZE_ONLY",
+      "requiresHumanApproval": false,
+      "entryEndpoint": "/agent/hcm/benefits/run",
+      "oicTools": [
+        "GetBenefitsEnrollmentsTool",
+        "SearchBenefitsPlanDocumentsTool",
+        "MaskSensitiveDataTool",
+        "CreateHRHelpDeskCaseTool"
+      ],
+      "requiredPayloadFields": [
+        "personNumber",
+        "question"
+      ],
+      "aiCapabilities": [
+        "OIC_AI_AGENT_ACTION",
+        "PROMPT_TEMPLATE",
+        "RAG_QUERY",
+        "TOOL_ORCHESTRATION",
+        "HITL_APPROVAL",
+        "AUDIT_LOGGING"
+      ],
+      "openAICapabilities": [
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "classification",
+        "summarization",
+        "evaluation",
+        "guardrails"
+      ],
+      "testTags": [
+        "mock",
+        "contract",
+        "rag",
+        "governance"
+      ]
+    }
+  ]
+}

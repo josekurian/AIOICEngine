@@ -1,0 +1,35 @@
+{
+  "agentName": "FraudRiskScoringAgent",
+  "capabilityCode": "FRAUD_RISK_SCORING",
+  "name": "Fraud Risk Scoring",
+  "endpoint": "/agent/aioic/fraud_risk_scoring/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Supplier invoice fraud and anomaly risk scoring",
+  "description": "Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "FRAUD_RISK_SCORING-REQ-1001",
+    "capabilityCode": "FRAUD_RISK_SCORING",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Fraud Risk Scoring completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "FraudRiskScoringAgent"
+  }
+}

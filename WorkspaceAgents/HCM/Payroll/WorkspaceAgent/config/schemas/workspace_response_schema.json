@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCM Payroll Workspace Agent Response",
+  "type": "object",
+  "required": [
+    "requestId",
+    "status",
+    "summary",
+    "riskLevel",
+    "humanApprovalRequired"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "selectedSubAgent": {
+      "type": "string"
+    },
+    "riskLevel": {
+      "type": "string"
+    },
+    "humanApprovalRequired": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "toolPlan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendedFix": {
+      "type": "string"
+    },
+    "nextActions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auditEvidence": {
+      "type": "object"
+    }
+  }
+}

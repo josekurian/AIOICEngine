@@ -1,0 +1,12 @@
+{
+  "policyCode": "HCM_PAYROLL_WORKSPACE_GOVERNANCE_POLICY",
+  "controls": [
+    "Mask employee identifiers, salary, tax, and bank data in general summaries.",
+    "Keep raw logs in secure storage and provide only redacted excerpts to agents.",
+    "Use prompt-template versions and keep audit evidence for each run.",
+    "Require static analysis and test evidence before formula deployment.",
+    "Require extract validation and test run evidence before production scheduling.",
+    "Use rollback plans for extract delivery changes and formula releases.",
+    "Separate DEV, TEST, and PROD credentials and package promotion gates."
+  ]
+}

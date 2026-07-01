@@ -1,0 +1,161 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine HCM AI Agent API
+  version: 1.0.0
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/HCM_AI_AGENT_WRAPPER/1.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Send an HCM prompt or structured HCM task to AIOICEngine
+      operationId: runHcmAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                requestId:
+                  type: string
+                conversationId:
+                  type: string
+                moduleCode:
+                  type: string
+                  enum:
+                    - CORE_HR
+                    - WORKFORCE_STRUCTURES
+                    - WORKFORCE_LIFECYCLE
+                    - ABSENCE_MANAGEMENT
+                    - PAYROLL
+                    - BENEFITS
+                    - COMPENSATION
+                    - PERFORMANCE_MANAGEMENT
+                    - TALENT_REVIEW
+                    - CAREER_DEVELOPMENT
+                    - RECRUITING
+                    - LEARNING
+                    - TIME_AND_LABOR
+                    - WORKFORCE_HEALTH_SAFETY
+                    - EMPLOYEE_EXPERIENCE
+                    - HR_HELP_DESK
+                    - SECURITY_ROLE_MANAGEMENT
+                    - REPORTING_ANALYTICS
+                useCaseCode:
+                  type: string
+                  enum:
+                    - CORE_HR_EMPLOYEE_360
+                    - CORE_HR_NEW_HIRE_SYNC
+                    - CORE_HR_TERMINATION_EVENT
+                    - CORE_HR_DFF_EFF_MAPPING
+                    - WF_STRUCT_HIERARCHY_AUDIT
+                    - WF_STRUCT_POSITION_SYNC
+                    - WF_STRUCT_SECURITY_IMPACT
+                    - WF_STRUCT_LOOKUP_OPTIMIZE
+                    - LIFECYCLE_HIRE_TO_PAYROLL
+                    - LIFECYCLE_TRANSFER_SYNC
+                    - LIFECYCLE_PROMOTION_COMP
+                    - LIFECYCLE_TERMINATION_CHECKLIST
+                    - ABSENCE_ACCRUAL_AUDIT
+                    - ABSENCE_PAYROLL_IMPACT
+                    - ABSENCE_POLICY_QA
+                    - ABSENCE_EXCEPTION_REMEDIATION
+                    - PAYROLL_PRE_RUN_AUDIT
+                    - PAYROLL_FLOW_SUBMIT
+                    - PAYROLL_RECONCILIATION
+                    - PAYROLL_VARIANCE_ANALYSIS
+                    - PAYROLL_FAULT_REMEDIATION
+                    - BENEFITS_OPEN_ENROLLMENT_AUDIT
+                    - BENEFITS_LIFE_EVENT_SYNC
+                    - BENEFITS_CARRIER_RECON
+                    - BENEFITS_DEDUCTION_VALIDATION
+                    - COMP_CYCLE_READINESS
+                    - COMP_SALARY_CHANGE_SYNC
+                    - COMP_BONUS_RECON
+                    - COMP_PAY_EQUITY_REVIEW
+                    - PERF_CYCLE_READINESS
+                    - PERF_RATING_COMP_SYNC
+                    - PERF_GOAL_QUALITY
+                    - PERF_EXCEPTION_MONITOR
+                    - TALENT_REVIEW_PREP
+                    - TALENT_SUCCESSION_GAP
+                    - TALENT_POOL_SYNC
+                    - TALENT_RETENTION_INSIGHTS
+                    - CAREER_SKILLS_GAP
+                    - CAREER_LEARNING_SYNC
+                    - CAREER_OPPORTUNITY_MATCH
+                    - CAREER_PATH_RAG_QA
+                    - REC_REQ_INTAKE
+                    - REC_CANDIDATE_SYNC
+                    - REC_OFFER_VALIDATION
+                    - REC_HIRE_HANDOFF
+                    - LEARN_COMPLIANCE_ASSIGN
+                    - LEARN_CERT_EXPIRY
+                    - LEARN_SKILL_RECOMMEND
+                    - LEARN_CONTENT_RAG
+                    - TL_TIME_CARD_AUDIT
+                    - TL_OVERTIME_VALIDATION
+                    - TL_PAYROLL_TRANSFER
+                    - TL_SCHEDULE_EXCEPTION
+                    - WHS_INCIDENT_TRIAGE
+                    - WHS_CORRECTIVE_ACTION_MONITOR
+                    - WHS_TRAINING_LINK
+                    - WHS_COMPLIANCE_REPORT
+                    - EXP_ONBOARDING_JOURNEY
+                    - EXP_OFFBOARDING_JOURNEY
+                    - EXP_EMPLOYEE_COPILOT
+                    - EXP_JOURNEY_ANALYTICS
+                    - HD_CASE_TRIAGE
+                    - HD_KNOWLEDGE_ANSWER
+                    - HD_SLA_ESCALATION
+                    - HD_CASE_ROOT_CAUSE
+                    - SEC_ROLE_ACCESS_REVIEW
+                    - SEC_SECURITY_MIGRATION
+                    - SEC_SOD_DETECTION
+                    - SEC_ROLE_REQUEST_APPROVAL
+                    - RPT_REPORT_DISCOVERY
+                    - RPT_EXTRACT_EXECUTION
+                    - RPT_EXECUTIVE_SUMMARY
+                    - RPT_ANALYTICS_RECON
+                mode:
+                  type: string
+                  enum: [ANALYZE_ONLY, SUGGEST_ACTION, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]
+                businessUnit:
+                  type: string
+                legalEmployer:
+                  type: string
+                legislativeDataGroup:
+                  type: string
+                personNumber:
+                  type: string
+                assignmentNumber:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: HCM agent response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId:
+                    type: string
+                  moduleCode:
+                    type: string
+                  useCaseCode:
+                    type: string
+                  status:
+                    type: string
+                  summary:
+                    type: string
+                  recommendedNextAction:
+                    type: string
+                  agentActions:
+                    type: array
+                    items:
+                      type: string

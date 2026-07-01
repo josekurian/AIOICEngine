@@ -1,0 +1,33 @@
+{
+  "moduleCode": "ABSENCE_MANAGEMENT",
+  "name": "Absence Management",
+  "domain": "Workforce Management",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Absence_Management",
+  "primaryObjects": [
+    "Absences",
+    "Absence Plans",
+    "Accrual Balances",
+    "Eligibility Profiles",
+    "Schedules",
+    "Payroll Impacts"
+  ],
+  "agents": [
+    "Absence Policy Agent",
+    "Accrual Validation Agent",
+    "Payroll Impact Agent",
+    "Leave Compliance Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

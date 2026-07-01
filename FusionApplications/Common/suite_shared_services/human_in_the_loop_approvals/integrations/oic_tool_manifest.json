@@ -1,0 +1,21 @@
+{
+  "module": "Human in the Loop Approvals",
+  "application": "Common",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "Common_HUMAN_IN_THE_LOOP_APPROVALS_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/common/human_in_the_loop_approvals/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

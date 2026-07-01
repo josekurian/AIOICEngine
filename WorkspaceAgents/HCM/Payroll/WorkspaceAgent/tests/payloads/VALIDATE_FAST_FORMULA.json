@@ -1,0 +1,15 @@
+{
+  "requestId": "REQ-VALIDATE_FAST_FORMULA-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "VALIDATE_FAST_FORMULA",
+  "mode": "ANALYZE_ONLY",
+  "environment": "DEV",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Static analyze this Fast Formula and identify deployment risks.",
+  "payload": {
+    "formulaFile": "samples/fast_formulas/AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES.ff"
+  },
+  "artifactType": "FAST_FORMULA",
+  "formulaName": "AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES",
+  "formulaType": "Extract Criteria Rule"
+}

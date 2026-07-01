@@ -1,0 +1,3 @@
+PersonNumber,AssignmentNumber,PayrollName,EffectiveDate,ChangeType,RegularEarnings
+100001,E100001,US Biweekly Payroll,2026-06-15,UPDATE,2500.00
+100002,E100002,US Biweekly Payroll,2026-06-15,NEW,3100.00

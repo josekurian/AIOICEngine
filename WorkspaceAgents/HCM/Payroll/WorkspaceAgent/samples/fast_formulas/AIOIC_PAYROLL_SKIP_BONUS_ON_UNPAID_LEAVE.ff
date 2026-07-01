@@ -1,0 +1,15 @@
+/* Formula: AIOIC_PAYROLL_SKIP_BONUS_ON_UNPAID_LEAVE
+   Type: Payroll Skip Rule
+   Purpose: Skip bonus if employee assignment status indicates unpaid leave.
+*/
+DEFAULT FOR PER_ASG_ASSIGNMENT_STATUS_TYPE IS 'INACTIVE'
+
+l_status = PER_ASG_ASSIGNMENT_STATUS_TYPE
+l_skip = 'N'
+
+IF (l_status = 'UNPAID_LEAVE') THEN
+(
+  l_skip = 'Y'
+)
+
+RETURN l_skip

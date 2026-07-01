@@ -1,0 +1,27 @@
+{
+  "requestId": "CX-PHASE6-AGENT-REQ-001",
+  "conversationId": "CX-PHASE6-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 6 Agent Enablement Sample",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "AIOICEngine",
+  "targetSystem": "Oracle Fusion Cloud CX",
+  "businessObject": "Customer360",
+  "userprompt": "Validate Phase 6 agent profile loading for the Customer 360 Agent.",
+  "payload": {
+    "scope": "cx_phase6_agents",
+    "workflowId": "CX-WF-016",
+    "agentId": "CX-AGT-016",
+    "sourceObjectId": "ACCT-PHASE6-001",
+    "customerId": "ACCT-PHASE6-001",
+    "requestedAction": "Load agent profile and summarize customer 360 readiness",
+    "correlationId": "CX-CORR-PHASE6-001",
+    "integrationPayload": {
+      "customerId": "ACCT-PHASE6-001",
+      "requestingRole": "AccountExecutive",
+      "orderNumber": "ORDER-PHASE6-001",
+      "accountNumber": "ACCT-PHASE6-001"
+    }
+  }
+}

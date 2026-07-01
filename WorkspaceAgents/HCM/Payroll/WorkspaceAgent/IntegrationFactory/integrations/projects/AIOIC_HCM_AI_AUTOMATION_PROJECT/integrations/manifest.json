@@ -1,0 +1,13 @@
+[
+  {
+    "integrationCode": "AIOIC_HCM_AI_WORKSPACE_RUNNER",
+    "projectCode": "AIOIC_HCM_AI_AUTOMATION_PROJECT",
+    "package": "AIOIC_HCM_AI_AGENT_TOOLS_PKG",
+    "type": "REST Trigger",
+    "direction": "Shared",
+    "module": "Shared",
+    "pattern": "Unified AI endpoint for design, validation, test, audit, troubleshooting, remediation and monitoring.",
+    "risk": "MEDIUM",
+    "aiAgent": "Workspace Orchestrator Agent"
+  }
+]

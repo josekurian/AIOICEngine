@@ -1,0 +1,37 @@
+{
+  "code": "HIRE_TO_PAYROLL_ACCELERATOR",
+  "type": "accelerator",
+  "name": "Hire to Payroll Accelerator",
+  "packageName": "PKG_HCM_HIRE_TO_PAYROLL_AI",
+  "purpose": "End-to-end new hire to payroll readiness flow from HCM Atom events to payroll relationship, tax card, payment method, salary and time readiness checks.",
+  "riskLevel": "mixed",
+  "integrations": [
+    "HCM_PAY_HIRE_EVENT_PROCESS|01.00.0000",
+    "HCM_PAY_NEW_HIRE_READY|01.00.0000"
+  ],
+  "tools": [
+    "HCMAtomFeedPoller",
+    "GetWorker",
+    "GetPayrollRelationship",
+    "ValidateTaxCard",
+    "ValidatePaymentMethod",
+    "CreateHumanReviewTask"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "hire_to_payroll"
+  ]
+}

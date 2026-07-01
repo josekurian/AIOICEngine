@@ -1,0 +1,35 @@
+{
+  "agentName": "SupplierStatementReconciliationAgent",
+  "capabilityCode": "SUPPLIER_STATEMENT_RECONCILIATION",
+  "name": "Supplier Statement Reconciliation",
+  "endpoint": "/agent/aioic/supplier_statement_reconciliation/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Supplier statement and AP subledger reconciliation",
+  "description": "Reconcile supplier statements with open invoices, payments, credits, holds, and disputes.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "SUPPLIER_STATEMENT_RECONCILIATION-REQ-1001",
+    "capabilityCode": "SUPPLIER_STATEMENT_RECONCILIATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Reconcile supplier statements with open invoices, payments, credits, holds, and disputes.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Supplier Statement Reconciliation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "SupplierStatementReconciliationAgent"
+  }
+}

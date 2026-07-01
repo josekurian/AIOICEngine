@@ -1,0 +1,21 @@
+{
+  "requestId": "AIOIC-REQ-0010",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "OIC_FAULT_REMEDIATION",
+  "capabilityName": "OIC Fault Remediation",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute OIC Fault Remediation in ANALYZE_ONLY mode for sample AIOICEngine testing. Classify failed OIC instances and recommend fixes.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ExceptionAgent",
+    "expectedTools": [
+      "GetOICFaultTool",
+      "SearchRunbookTool",
+      "RecommendFixTool"
+    ]
+  }
+}

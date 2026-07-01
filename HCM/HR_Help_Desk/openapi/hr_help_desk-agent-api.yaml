@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: HR Help Desk AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run HR Help Desk AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [HR_HELP_DESK]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - HD_CASE_TRIAGE
+                    - HD_KNOWLEDGE_ANSWER
+                    - HD_SLA_ESCALATION
+                    - HD_CASE_ROOT_CAUSE
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

@@ -1,0 +1,27 @@
+{
+  "requestId": "HCM_ONBOARDING_JOURNEY_CONCIERGE-REQ-1001",
+  "capabilityCode": "HCM_ONBOARDING_JOURNEY_CONCIERGE",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "userprompt": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-HCM-004",
+    "domain": "HCM",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Worker",
+      "Journey",
+      "Document Record",
+      "Checklist Task"
+    ],
+    "requestedOutcome": "End-to-end onboarding guidance, policy explanation, document submission, and orientation scheduling.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "HR shared services and onboarding teams",
+      "oicIntegrationPattern": "ORCHESTRATION_WORKFLOW + FUSION_HCM_ADAPTER + CALENDAR_CONNECTOR + APPROVAL_GATE"
+    }
+  }
+}

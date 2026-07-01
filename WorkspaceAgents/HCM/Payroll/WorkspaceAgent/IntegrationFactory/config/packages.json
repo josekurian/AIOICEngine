@@ -1,0 +1,78 @@
+[
+  {
+    "packageName": "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+      "AIOIC_BEN_BIP_ENROLLMENT_REPORT"
+    ]
+  },
+  {
+    "packageName": "AIOIC_BENEFITS_INBOUND_ACK_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_BEN_CARRIER_ACK_INBOUND"
+    ]
+  },
+  {
+    "packageName": "AIOIC_HCM_AI_AGENT_TOOLS_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_HCM_AI_WORKSPACE_RUNNER"
+    ]
+  },
+  {
+    "packageName": "AIOIC_PAYROLL_ACK_RETRY_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_PAY_INBOUND_ACK_RETRY"
+    ]
+  },
+  {
+    "packageName": "AIOIC_PAYROLL_BIP_OUTBOUND_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_PAY_BIP_REPORT_OUTBOUND"
+    ]
+  },
+  {
+    "packageName": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_PAY_EXTRACT_SUBMIT_MONITOR",
+      "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+      "AIOIC_PAY_EXTRACT_TO_SFTP",
+      "AIOIC_PAY_EXTRACT_TO_REST"
+    ]
+  },
+  {
+    "packageName": "AIOIC_PAYROLL_FF_DEPLOYMENT_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_PAY_FF_HDL_DEPLOY"
+    ]
+  },
+  {
+    "packageName": "AIOIC_PAYROLL_INBOUND_HDL_PKG",
+    "type": "blueprint_package",
+    "deployableParIncluded": false,
+    "description": "Blueprint package only. Add real OIC-exported .par/.iar package for import automation.",
+    "integrations": [
+      "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND"
+    ]
+  }
+]

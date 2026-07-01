@@ -1,0 +1,102 @@
+{
+  "projectCode": "P2P_OIC_SAMPLE",
+  "defaultMode": "DRY_RUN",
+  "currency": "USD",
+  "approvalRules": [
+    {
+      "ruleId": "P2P-APR-LOW",
+      "description": "Requisitions up to 5000 are routed to the cost center manager.",
+      "maxAmount": 5000,
+      "approvers": [
+        "Cost Center Manager"
+      ],
+      "autoApproveInDryRun": true
+    },
+    {
+      "ruleId": "P2P-APR-MID",
+      "description": "Requisitions above 5000 and up to 25000 require department director approval.",
+      "minAmount": 5000.01,
+      "maxAmount": 25000,
+      "approvers": [
+        "Cost Center Manager",
+        "Department Director"
+      ],
+      "autoApproveInDryRun": false
+    },
+    {
+      "ruleId": "P2P-APR-HIGH",
+      "description": "Requisitions above 25000 require finance controller approval.",
+      "minAmount": 25000.01,
+      "approvers": [
+        "Cost Center Manager",
+        "Department Director",
+        "Finance Controller"
+      ],
+      "autoApproveInDryRun": false
+    }
+  ],
+  "matchingRules": {
+    "defaultMatchType": "THREE_WAY",
+    "quantityTolerancePercent": 0,
+    "unitPriceTolerancePercent": 2,
+    "invoiceAmountTolerance": 5,
+    "taxTolerance": 2,
+    "blockPaymentOnMismatch": true
+  },
+  "oicEndpoints": {
+    "erpRequisition": "/fscmRestApi/resources/latest/purchaseRequisitions",
+    "erpPurchaseOrder": "/fscmRestApi/resources/latest/purchaseOrders",
+    "supplierPurchaseOrderDispatch": "/oic/p2p/supplier/poDispatch",
+    "receivingReceiptImport": "/fscmRestApi/resources/latest/receivingReceiptRequests",
+    "apInvoiceImport": "/fscmRestApi/resources/latest/payablesInvoices",
+    "bankPaymentDispatch": "/oic/p2p/bank/paymentDispatch",
+    "glJournalImport": "/fscmRestApi/resources/latest/journals"
+  },
+  "transformations": {
+    "poDispatchFormats": [
+      "JSON",
+      "cXML",
+      "EDI_850"
+    ],
+    "supplierAcknowledgmentFormats": [
+      "JSON",
+      "cXML",
+      "EDI_855"
+    ],
+    "invoiceFormats": [
+      "JSON",
+      "UBL",
+      "EDI_810"
+    ],
+    "paymentFormats": [
+      "ISO20022_PAIN_001",
+      "NACHA"
+    ]
+  },
+  "errorHandling": {
+    "globalFaultHandler": true,
+    "errorTable": "SampleProjects/procure_to_pay_oic/runtime/error_table.jsonl",
+    "retryableSteps": [
+      "SUPPLIER_ACKNOWLEDGMENT",
+      "INVOICE_VALIDATION",
+      "PAYMENT_PROCESSING"
+    ],
+    "deadLetterAfterAttempts": 3
+  },
+  "observability": {
+    "auditLog": "SampleProjects/procure_to_pay_oic/runtime/audit_events.jsonl",
+    "emitBusinessIdentifiers": [
+      "requisitionNumber",
+      "purchaseOrderNumber",
+      "receiptNumber",
+      "invoiceNumber",
+      "paymentReference",
+      "correlationId"
+    ],
+    "slaMinutes": {
+      "approval": 240,
+      "supplierAcknowledgment": 1440,
+      "paymentDispatch": 120
+    }
+  }
+}

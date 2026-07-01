@@ -1,0 +1,10 @@
+{
+  "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+  "knowledgeBase": "HCM_BENEFITS_KB",
+  "query": {
+    "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Validate open enrollment setup, eligibility profiles, rates, plans, programs, and communications",
+    "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+    "maxResults": 8,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

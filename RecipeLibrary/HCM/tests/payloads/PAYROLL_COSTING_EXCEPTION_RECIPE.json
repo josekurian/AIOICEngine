@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-PAYROLL_COSTING_EXCEPTION_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_COSTING_EXCEPTION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Analyze payroll costing failures and missing cost-center/project values",
+  "payload": {
+    "flowInstanceId": "300100626346624",
+    "payPeriod": "2026-06-01 to 2026-06-15"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "actionCode": "CREATE_EXTRACT_DESIGN",
+    "description": "Generate an HCM Extract design spec from requirements."
+  },
+  {
+    "actionCode": "VALIDATE_EXTRACT_DESIGN",
+    "description": "Validate extract data groups, records, attributes, filters, delivery options, security, and performance."
+  },
+  {
+    "actionCode": "TEST_EXTRACT_RUN",
+    "description": "Run or simulate extract preview/test and validate output structure."
+  },
+  {
+    "actionCode": "MONITOR_EXTRACT_RUN",
+    "description": "Monitor extract flow status, diagnostics, logs, and delivery result."
+  },
+  {
+    "actionCode": "TROUBLESHOOT_EXTRACT_FAILURE",
+    "description": "Analyze failed extract run and recommend a fix."
+  },
+  {
+    "actionCode": "GENERATE_FAST_FORMULA",
+    "description": "Generate a Fast Formula draft for payroll, skip rule, proration, validation, or extract criteria."
+  },
+  {
+    "actionCode": "VALIDATE_FAST_FORMULA",
+    "description": "Static-analyze formula text for common errors and deployment risks."
+  },
+  {
+    "actionCode": "TEST_FAST_FORMULA",
+    "description": "Generate and run formula test cases."
+  },
+  {
+    "actionCode": "DIAGNOSE_FORMULA_ERROR",
+    "description": "Classify formula execution error and recommend remediation."
+  },
+  {
+    "actionCode": "AUDIT_EXTRACT_AND_FORMULA",
+    "description": "Audit an extract/formula workspace for approvals, PII, test evidence, and release readiness."
+  },
+  {
+    "actionCode": "RELEASE_WORKSPACE_ARTIFACTS",
+    "description": "Prepare versioned release package after approval."
+  },
+  {
+    "actionCode": "EXECUTIVE_SUMMARY",
+    "description": "Generate leadership summary for payroll extract/formula automation outcomes."
+  }
+]

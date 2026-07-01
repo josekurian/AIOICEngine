@@ -1,0 +1,25 @@
+{
+  "moduleCode": "CAREER_DEVELOPMENT",
+  "agents": [
+    {
+      "name": "Career Path Agent",
+      "toolScope": "CAREER_DEVELOPMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Skills Gap Agent",
+      "toolScope": "CAREER_DEVELOPMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Learning Recommendation Agent",
+      "toolScope": "CAREER_DEVELOPMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Opportunity Marketplace Agent",
+      "toolScope": "CAREER_DEVELOPMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

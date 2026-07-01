@@ -1,0 +1,14 @@
+{
+  "requestId": "REQ-AUDIT_EXTRACT_AND_FORMULA-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "AUDIT_EXTRACT_AND_FORMULA",
+  "mode": "ANALYZE_ONLY",
+  "environment": "TEST",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Audit workspace artifacts and determine if they are release-ready.",
+  "payload": {
+    "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT",
+    "formulaName": "AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES"
+  },
+  "artifactType": "BOTH"
+}

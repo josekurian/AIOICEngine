@@ -1,0 +1,35 @@
+{
+  "agentName": "EmployeeHelpDeskAgent",
+  "capabilityCode": "EMPLOYEE_HELP_DESK_TRIAGE",
+  "name": "Employee Help Desk Triage",
+  "endpoint": "/agent/aioic/employee_help_desk/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Employee help desk triage and guided response drafting",
+  "description": "Triage employee service requests and draft policy-grounded responses.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "EMPLOYEE_HELP_DESK_TRIAGE-REQ-1001",
+    "capabilityCode": "EMPLOYEE_HELP_DESK_TRIAGE",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Triage employee service requests and draft policy-grounded responses.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Employee Help Desk Triage completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "EmployeeHelpDeskAgent"
+  }
+}

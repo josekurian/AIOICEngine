@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "phase": "Phase 3 - Integration Build Wave 1",
+  "tools": [
+    {
+      "name": "CXLeadCaptureAndEnrichmentTool",
+      "integrationId": "CX-OIC-001",
+      "integrationCode": "AIOIC_CX_001_LEAD_CAPTURE_AND_ENRICHMENT",
+      "method": "POST",
+      "path": "/tools/cx/leads/capture-enrich"
+    },
+    {
+      "name": "CXAccountContactMasterSyncTool",
+      "integrationId": "CX-OIC-002",
+      "integrationCode": "AIOIC_CX_002_ACCOUNT_AND_CONTACT_MASTER_SYNC",
+      "method": "POST",
+      "path": "/tools/cx/customer/sync-account-contact"
+    },
+    {
+      "name": "CXOpportunityToCPQQuoteTool",
+      "integrationId": "CX-OIC-003",
+      "integrationCode": "AIOIC_CX_003_OPPORTUNITY_TO_CPQ_QUOTE",
+      "method": "POST",
+      "path": "/tools/cx/cpq/create-quote-draft"
+    },
+    {
+      "name": "CXCPQApprovalDocumentTool",
+      "integrationId": "CX-OIC-004",
+      "integrationCode": "AIOIC_CX_004_CPQ_APPROVAL_AND_DOCUMENT_GENERATION",
+      "method": "POST",
+      "path": "/tools/cx/cpq/approval-document"
+    },
+    {
+      "name": "CXQuoteToERPOrderTool",
+      "integrationId": "CX-OIC-005",
+      "integrationCode": "AIOIC_CX_005_QUOTE_TO_ERP_ORDER",
+      "method": "POST",
+      "path": "/tools/cx/orders/create-from-quote",
+      "requiresApproval": true
+    },
+    {
+      "name": "CXOrderShipmentInvoiceVisibilityTool",
+      "integrationId": "CX-OIC-006",
+      "integrationCode": "AIOIC_CX_006_ORDER_SHIPMENT_INVOICE_VISIBILITY",
+      "method": "POST",
+      "path": "/tools/cx/orders/visibility"
+    }
+  ]
+}

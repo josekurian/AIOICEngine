@@ -1,0 +1,25 @@
+{
+  "moduleCode": "CORE_HR",
+  "agents": [
+    {
+      "name": "CoreHR Data Quality Agent",
+      "toolScope": "CORE_HR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Employee Lifecycle Agent",
+      "toolScope": "CORE_HR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Person Data Compliance Agent",
+      "toolScope": "CORE_HR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "HCM Event Router Agent",
+      "toolScope": "CORE_HR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

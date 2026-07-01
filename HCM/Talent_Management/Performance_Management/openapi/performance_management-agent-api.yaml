@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Performance Management AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Performance Management AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [PERFORMANCE_MANAGEMENT]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - PERF_CYCLE_READINESS
+                    - PERF_RATING_COMP_SYNC
+                    - PERF_GOAL_QUALITY
+                    - PERF_EXCEPTION_MONITOR
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

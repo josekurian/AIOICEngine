@@ -1,0 +1,11 @@
+{
+  "requestId": "DUPLICATE_INVOICE_DETECTION-REQ-1001",
+  "capabilityCode": "DUPLICATE_INVOICE_DETECTION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

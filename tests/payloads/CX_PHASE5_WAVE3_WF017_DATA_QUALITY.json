@@ -1,0 +1,29 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-017",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Data Quality",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "CDM",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "DataQualityFinding",
+  "userprompt": "Dry-run duplicate customer data remediation.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-017",
+    "sourceObjectId": "DQ-WAVE3-017",
+    "customerId": "ACCT-WAVE3-017",
+    "requestedAction": "customer merge recommendation",
+    "correlationId": "CX-CORR-PHASE5-WF017",
+    "integrationPayload": {
+      "candidateRecordIds": ["ACCT-WAVE3-017-A", "ACCT-WAVE3-017-B"],
+      "matchRule": "NAME_EMAIL_ADDRESS",
+      "stewardQueue": "CX_DATA_STEWARDS",
+      "accountName": "Example Industrial",
+      "primaryContactEmail": "steward@example.com",
+      "sourceSystem": "CDM",
+      "sourceObjectId": "DQ-WAVE3-017"
+    }
+  }
+}

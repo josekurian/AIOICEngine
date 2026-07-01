@@ -1,0 +1,33 @@
+{
+  "moduleCode": "PERFORMANCE_MANAGEMENT",
+  "name": "Performance Management",
+  "domain": "Talent Management",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Talent_Management/Performance_Management",
+  "primaryObjects": [
+    "Goals",
+    "Performance Documents",
+    "Ratings",
+    "Check-ins",
+    "Feedback",
+    "Compensation Inputs"
+  ],
+  "agents": [
+    "Performance Cycle Agent",
+    "Goal Quality Agent",
+    "Rating Calibration Agent",
+    "Compensation Signal Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

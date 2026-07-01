@@ -1,0 +1,94 @@
+{
+  "agentName": "Customer360HandoffAgent",
+  "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+  "name": "Customer 360 Handoff Assistant",
+  "endpoint": "/agent/aioic/marketplace/customer360_handoff/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-CX-004",
+    "domain": "CX",
+    "agentType": "AGENTIC",
+    "priority": "P1",
+    "buyer": "Customer service, account management, support operations",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT",
+    "fusionObjects": [
+      "Account",
+      "Contact",
+      "Order",
+      "Service Request",
+      "Interaction"
+    ],
+    "kpis": [
+      "Handoff preparation time",
+      "Escalation context completeness",
+      "Customer repeat explanation reduction"
+    ]
+  },
+  "purpose": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+  "description": "Marketplace-ready CX agent for Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "FaultCaptureTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+    "Compile customer 360 packet",
+    "Summarize current risk and sentiment",
+    "Recommend handoff or escalation action",
+    "Create follow-up task draft"
+  ],
+  "sampleRequest": {
+    "requestId": "CX_CUSTOMER_360_HANDOFF_ASSISTANT-REQ-1001",
+    "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-CX-004",
+      "domain": "CX",
+      "agentType": "AGENTIC",
+      "fusionObjects": [
+        "Account",
+        "Contact",
+        "Order",
+        "Service Request",
+        "Interaction"
+      ],
+      "requestedOutcome": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Customer service, account management, support operations",
+        "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Customer 360 Handoff Assistant completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "Customer360HandoffAgent",
+    "marketplaceListingId": "MP-CX-004",
+    "recommendedActions": [
+      "Compile customer 360 packet",
+      "Summarize current risk and sentiment",
+      "Recommend handoff or escalation action",
+      "Create follow-up task draft"
+    ],
+    "kpis": [
+      "Handoff preparation time",
+      "Escalation context completeness",
+      "Customer repeat explanation reduction"
+    ]
+  }
+}

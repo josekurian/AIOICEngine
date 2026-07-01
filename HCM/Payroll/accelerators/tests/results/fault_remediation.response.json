@@ -1,0 +1,18 @@
+{
+  "requestId": "PAY-ACC-006",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_FAULT_REMEDIATION_ACCELERATOR",
+  "mode": "SUGGEST_ACTION",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "timestamp": "2026-06-18T00:42:18.865348+00:00",
+  "agentActions": [
+    "Validated request",
+    "Selected payroll tools",
+    "Applied guardrails",
+    "Generated response"
+  ],
+  "status": "SUGGEST_ACTION",
+  "summary": "Connection timeout likely transient. Safe retry is recommended only if integration is idempotent.",
+  "recommendedNextAction": "Request approval for retry or inspect connection health."
+}

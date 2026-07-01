@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LEARN_SKILL_RECOMMEND-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "LEARNING",
+  "useCaseCode": "LEARN_SKILL_RECOMMEND",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Skills-based Learning Recommendation for Learning Cloud. Recommend learning based on skills gaps, role changes, and career goals.",
+  "payload": {
+    "moduleName": "Learning Cloud",
+    "sampleObject": "Courses",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Recommend learning based on skills gaps, role changes, and career goals. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "LEARNING LEARN_SKILL_RECOMMEND Skills-based Learning Recommendation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

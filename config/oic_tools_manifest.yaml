@@ -1,0 +1,200 @@
+tools:
+  - name: DiscoverOICMetadataTool
+    integration: AIOIC_DISCOVER_METADATA
+    method: POST
+    path: /tools/discover/oic-metadata
+    description: Retrieves OIC integration, connection, lookup, schedule, package, and project metadata.
+  - name: DiscoverCXPhase1MetadataTool
+    integration: AIOIC_CX_PHASE1_DISCOVER_METADATA
+    method: POST
+    path: /tools/discover/cx-phase1-metadata
+    description: Builds the Oracle CX Phase 1 discovery baseline for the 20 OIC integrations, 20 AI agents, 20 AI workflows, supervisor workspace agents, Fusion objects, business events, and RAG/KG seed records.
+  - name: CXLeadCaptureAndEnrichmentTool
+    integration: AIOIC_CX_001_LEAD_CAPTURE_AND_ENRICHMENT
+    method: POST
+    path: /tools/cx/leads/capture-enrich
+    description: Wave 1 dry-run tool for CX-OIC-001 lead capture, enrichment, duplicate check, and Oracle Sales lead readiness.
+  - name: CXAccountContactMasterSyncTool
+    integration: AIOIC_CX_002_ACCOUNT_AND_CONTACT_MASTER_SYNC
+    method: POST
+    path: /tools/cx/customer/sync-account-contact
+    description: Wave 1 dry-run tool for CX-OIC-002 account/contact synchronization, duplicate detection, and survivorship evidence.
+  - name: CXOpportunityToCPQQuoteTool
+    integration: AIOIC_CX_003_OPPORTUNITY_TO_CPQ_QUOTE
+    method: POST
+    path: /tools/cx/cpq/create-quote-draft
+    description: Wave 1 dry-run tool for CX-OIC-003 opportunity-to-CPQ quote draft creation.
+  - name: CXCPQApprovalDocumentTool
+    integration: AIOIC_CX_004_CPQ_APPROVAL_AND_DOCUMENT_GENERATION
+    method: POST
+    path: /tools/cx/cpq/approval-document
+    description: Wave 1 dry-run tool for CX-OIC-004 CPQ approval packet and quote document generation.
+  - name: CXQuoteToERPOrderTool
+    integration: AIOIC_CX_005_QUOTE_TO_ERP_ORDER
+    method: POST
+    path: /tools/cx/orders/create-from-quote
+    description: Wave 1 approval-controlled dry-run tool for CX-OIC-005 quote-to-ERP-order handoff.
+    requiresApproval: true
+  - name: CXOrderShipmentInvoiceVisibilityTool
+    integration: AIOIC_CX_006_ORDER_SHIPMENT_INVOICE_VISIBILITY
+    method: POST
+    path: /tools/cx/orders/visibility
+    description: Wave 1 dry-run tool for CX-OIC-006 order, shipment, and invoice visibility in CX.
+  - name: CXServiceRequestIntakeClassificationTool
+    integration: AIOIC_CX_007_SERVICE_REQUEST_INTAKE_AND_CLASSIFICATION
+    method: POST
+    path: /tools/cx/service/intake-classify
+    description: Wave 2 dry-run tool for CX-OIC-007 service request intake, classification, and routing.
+  - name: CXKnowledgeRecommendationResponseTool
+    integration: AIOIC_CX_008_KNOWLEDGE_RECOMMENDATION_AND_RESPONSE_DRAFTING
+    method: POST
+    path: /tools/cx/service/knowledge-response
+    description: Wave 2 dry-run tool for CX-OIC-008 knowledge recommendation and cited response drafting.
+  - name: CXEntitlementWarrantyVerificationTool
+    integration: AIOIC_CX_009_ENTITLEMENT_AND_WARRANTY_VERIFICATION
+    method: POST
+    path: /tools/cx/service/entitlement-check
+    description: Wave 2 dry-run tool for CX-OIC-009 entitlement, warranty, contract, subscription, and SLA verification.
+  - name: CXFieldServiceDispatchSyncTool
+    integration: AIOIC_CX_010_FIELD_SERVICE_DISPATCH_AND_WORK_ORDER_SYNC
+    method: POST
+    path: /tools/cx/field/dispatch-sync
+    description: Wave 2 dry-run tool for CX-OIC-010 field dispatch and work order synchronization.
+  - name: CXPartsAvailabilityReservationTool
+    integration: AIOIC_CX_011_PARTS_AVAILABILITY_AND_RESERVATION
+    method: POST
+    path: /tools/cx/field/parts-availability
+    description: Wave 2 dry-run tool for CX-OIC-011 service parts availability and reservation readiness.
+  - name: CXSubscriptionActivationRenewalTool
+    integration: AIOIC_CX_012_SUBSCRIPTION_ACTIVATION_AND_RENEWAL
+    method: POST
+    path: /tools/cx/subscriptions/activate-renew
+    description: Wave 2 approval-controlled dry-run tool for CX-OIC-012 subscription activation and renewal.
+    requiresApproval: true
+  - name: CXDigitalCustomerServiceDeflectionTool
+    integration: AIOIC_CX_013_DIGITAL_CUSTOMER_SERVICE_DEFLECTION
+    method: POST
+    path: /tools/cx/digital-service/deflect
+    description: Wave 2 dry-run tool for CX-OIC-013 digital customer service deflection and escalation.
+  - name: CXPartnerDealRegistrationPRMSyncTool
+    integration: AIOIC_CX_014_PARTNER_DEAL_REGISTRATION_AND_PRM_SYNC
+    method: POST
+    path: /tools/cx/partners/deal-registration
+    description: Wave 3 dry-run tool for CX-OIC-014 partner deal registration, PRM sync, and conflict evidence.
+  - name: CXIncentiveCompensationCreditFeedTool
+    integration: AIOIC_CX_015_INCENTIVE_COMPENSATION_CREDIT_FEED
+    method: POST
+    path: /tools/cx/incentives/credit-feed
+    description: Wave 3 dry-run tool for CX-OIC-015 incentive compensation credit feed and exception evidence.
+  - name: CXCustomer360AggregationTool
+    integration: AIOIC_CX_016_CUSTOMER_360_AGGREGATION
+    method: POST
+    path: /tools/cx/customer/360
+    description: Wave 3 dry-run tool for CX-OIC-016 role-aware customer 360 aggregation.
+  - name: CXDataQualityDuplicateResolutionTool
+    integration: AIOIC_CX_017_CX_DATA_QUALITY_AND_DUPLICATE_RESOLUTION
+    method: POST
+    path: /tools/cx/data-quality/duplicate-resolution
+    description: Wave 3 approval-controlled dry-run tool for CX-OIC-017 duplicate resolution and customer data stewardship.
+    requiresApproval: true
+  - name: CXCommerceCartQuoteOrderHandoffTool
+    integration: AIOIC_CX_018_COMMERCE_CART_QUOTE_AND_ORDER_HANDOFF
+    method: POST
+    path: /tools/cx/commerce/handoff
+    description: Wave 3 dry-run tool for CX-OIC-018 commerce cart to quote or order handoff.
+  - name: CXMarketingNurtureCampaignFeedbackTool
+    integration: AIOIC_CX_019_MARKETING_NURTURE_AND_CAMPAIGN_FEEDBACK
+    method: POST
+    path: /tools/cx/marketing/campaign-feedback
+    description: Wave 3 dry-run tool for CX-OIC-019 campaign response sync and sales follow-up recommendation.
+  - name: CXOICFaultMonitoringRemediationTool
+    integration: AIOIC_CX_020_CX_OIC_FAULT_MONITORING_AND_REMEDIATION
+    method: POST
+    path: /tools/cx/oic/fault-remediation
+    description: Wave 3 approval-controlled dry-run tool for CX-OIC-020 fault classification and remediation evidence.
+    requiresApproval: true
+  - name: KnowledgeBaseSearchTool
+    integration: AIOIC_KB_SEARCH
+    method: POST
+    path: /tools/knowledge/search
+    description: Runs semantic, text, or hybrid knowledge base search.
+  - name: KnowledgeGraphSearchTool
+    integration: AIOIC_KG_SEARCH
+    method: POST
+    path: /tools/kg/search
+    description: Traverses metadata, dependency, fault, and policy graph.
+  - name: GetPayrollRelationshipTool
+    integration: PAY_GET_PAYROLL_RELATIONSHIP
+    method: POST
+    path: /tools/payroll/relationship
+  - name: GetCalculationCardsTool
+    integration: PAY_GET_CALCULATION_CARDS
+    method: POST
+    path: /tools/payroll/calculation-cards
+  - name: GetTimeCardStatusTool
+    integration: PAY_GET_TIMECARDS
+    method: POST
+    path: /tools/payroll/timecards
+  - name: GetAbsencesTool
+    integration: PAY_GET_ABSENCES
+    method: POST
+    path: /tools/payroll/absences
+  - name: GetOICFaultTool
+    integration: AIOIC_GET_FAULT
+    method: POST
+    path: /tools/oic/fault
+  - name: RetryIntegrationTool
+    integration: AIOIC_RETRY_INSTANCE
+    method: POST
+    path: /tools/oic/retry
+    requiresApproval: true
+  - name: ApplyRemediationTool
+    integration: AIOIC_APPLY_REMEDIATION
+    method: POST
+    path: /tools/oic/remediate
+    requiresApproval: true
+  - name: GenerateExecutiveSummaryTool
+    integration: AIOIC_EXEC_SUMMARY
+    method: POST
+    path: /tools/report/executive-summary
+  - name: DiscoverERPProjectControlsTool
+    integration: ERP_PROJECT_CONTROLS_DISCOVERY
+    method: POST
+    path: /tools/erp/projects/discover
+    description: Retrieves ERP project, task, budget, commitment, actual cost, forecast, and project control metadata.
+  - name: DiscoverPrimaveraP6ProjectTool
+    integration: PRIMAVERA_P6_PROJECT_DISCOVERY
+    method: POST
+    path: /tools/primavera/p6/projects/discover
+    description: Retrieves Primavera P6 EPPM or Primavera Cloud project, WBS, activity, milestone, calendar, resource, baseline, and earned value metadata.
+  - name: ValidateERPP6MappingTool
+    integration: ERP_P6_MAPPING_VALIDATE
+    method: POST
+    path: /tools/primavera/p6/mappings/validate
+    description: Validates ERP project controls mappings to Primavera P6 schedule and cost objects.
+  - name: AnalyzeP6ScheduleHealthTool
+    integration: PRIMAVERA_P6_SCHEDULE_HEALTH
+    method: POST
+    path: /tools/primavera/p6/schedule-health/analyze
+    description: Analyzes critical path drift, baseline freshness, schedule health, earned value gaps, and cost variance.
+  - name: SubmitERPP6SyncDraftTool
+    integration: ERP_P6_SYNC_DRAFT_SUBMIT
+    method: POST
+    path: /tools/primavera/p6/sync/submit-draft
+    description: Creates an approval-gated draft synchronization package for ERP-to-P6 or P6-to-ERP updates.
+    requiresApproval: true
+  - name: GovernanceEvaluateTool
+    integration: AIOIC_GOVERNANCE_EVALUATE
+    method: POST
+    path: /tools/governance/evaluate
+    description: Evaluates risk, execution mode, controls, and approval policy.
+  - name: ApprovalCreateTool
+    integration: AIOIC_APPROVAL_CREATE
+    method: POST
+    path: /tools/approvals/create
+    description: Creates approval tasks with evidence for human review.
+  - name: ObservabilityLogTool
+    integration: AIOIC_OBSERVABILITY_LOG
+    method: POST
+    path: /tools/observability/log
+    description: Writes tool calls, decisions, latency, correlation ids, and audit metadata.

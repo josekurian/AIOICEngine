@@ -1,0 +1,4 @@
+<ExtractDefinition name="AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT" type="HR Archive">
+  <DeliveryOptions><DeliveryOption type="WebCenter Content" integrationName="AIOIC_PAYROLL_DELTA_UCM" outputName="AIOIC_PAYROLL_EMPLOYEE_DELTA.xml"/></DeliveryOptions>
+  <DataGroups><DataGroup name="Person" userEntity="PER_EXT_SEC_PERSON_UE" root="true"><Filter>Extract Person System Person Type = 'EMP'</Filter><Record name="PersonDetails"><Attribute name="PersonNumber" dbi="Person Number"/><Attribute name="FirstName" dbi="Person First Name"/><Attribute name="LastName" dbi="Person Last Name"/></Record><DataGroup name="Assignment" userEntity="PER_EXT_SEC_ASSIGNMENT_UE"><Record name="PayrollAssignment"><Attribute name="AssignmentNumber" dbi="Assignment Number"/><Attribute name="PayrollName" dbi="Payroll Name"/><Attribute name="DerivedPayGroup" formula="AIOIC_EXTRACT_PAY_GROUP_FF"/></Record></DataGroup></DataGroup></DataGroups>
+</ExtractDefinition>

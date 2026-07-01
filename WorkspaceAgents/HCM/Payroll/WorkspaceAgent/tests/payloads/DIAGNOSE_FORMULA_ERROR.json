@@ -1,0 +1,15 @@
+{
+  "requestId": "REQ-DIAGNOSE_FORMULA_ERROR-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "DIAGNOSE_FORMULA_ERROR",
+  "mode": "ANALYZE_ONLY",
+  "environment": "TEST",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Diagnose this formula execution error and recommend code or data fix.",
+  "payload": {
+    "errorMessage": "No Data Found raised for PER_ASG_ASSIGNMENT_STATUS_TYPE"
+  },
+  "artifactType": "FAST_FORMULA",
+  "formulaName": "AIOIC_PAYROLL_SKIP_BONUS_ON_UNPAID_LEAVE",
+  "formulaType": "Payroll Skip Rule"
+}

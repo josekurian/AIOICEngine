@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LIFECYCLE_TERMINATION_CHECKLIST-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_LIFECYCLE",
+  "useCaseCode": "LIFECYCLE_TERMINATION_CHECKLIST",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Termination Checklist Automation for Workforce Lifecycle Management. Generate termination workflow, final pay dependencies, access removal and downstream notifications.",
+  "payload": {
+    "moduleName": "Workforce Lifecycle Management",
+    "sampleObject": "Hires",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Generate termination workflow, final pay dependencies, access removal and downstream notifications. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_TERMINATION_CHECKLIST Termination Checklist Automation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

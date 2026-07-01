@@ -1,0 +1,18 @@
+{
+  "requestId": "TEST-AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+  "conversationId": "HCM-INTEGRATION-FACTORY-TEST",
+  "action": "DESIGN_OR_RUN_INTEGRATION",
+  "integrationCode": "AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "integrationCode": "AIOIC_BEN_CARRIER_EXTRACT_OUTBOUND",
+    "projectCode": "AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT",
+    "package": "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Outbound",
+    "module": "Benefits",
+    "pattern": "Run benefits carrier extract, validate enrollment records, transform to carrier file, deliver securely.",
+    "risk": "HIGH",
+    "aiAgent": "Benefits Carrier Agent"
+  }
+}

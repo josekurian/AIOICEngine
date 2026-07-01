@@ -1,0 +1,90 @@
+{
+  "agentName": "BusinessReportNarrativeAgent",
+  "capabilityCode": "ERP_BUSINESS_REPORT_NARRATIVE",
+  "name": "ERP Business Report Narrative Agent",
+  "endpoint": "/agent/aioic/marketplace/business_report_narrative/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "marketplace": {
+    "listingId": "MP-ERP-001",
+    "domain": "ERP",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Finance leadership, FP&A, accounting operations",
+    "approvalRequired": false,
+    "oicIntegrationPattern": "BIP_REPORT + FUSION_ERP_ADAPTER + ANALYTICS_CONTEXT",
+    "fusionObjects": [
+      "Financial Report",
+      "Ledger",
+      "Account Balance",
+      "Budget"
+    ],
+    "kpis": [
+      "Report commentary cycle time",
+      "Anomaly explanation coverage",
+      "Finance review efficiency"
+    ]
+  },
+  "purpose": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+  "description": "Marketplace-ready ERP agent for Narrative explanations, insights, and recommendations on top of raw financial reports.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+    "Generate variance narrative",
+    "Explain drivers and anomalies",
+    "Recommend follow-up actions",
+    "Prepare executive summary"
+  ],
+  "sampleRequest": {
+    "requestId": "ERP_BUSINESS_REPORT_NARRATIVE-REQ-1001",
+    "capabilityCode": "ERP_BUSINESS_REPORT_NARRATIVE",
+    "mode": "ANALYZE_ONLY",
+    "riskLevel": "READ_ONLY",
+    "userprompt": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-ERP-001",
+      "domain": "ERP",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Financial Report",
+        "Ledger",
+        "Account Balance",
+        "Budget"
+      ],
+      "requestedOutcome": "Narrative explanations, insights, and recommendations on top of raw financial reports.",
+      "approvalRequired": false,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Finance leadership, FP&A, accounting operations",
+        "oicIntegrationPattern": "BIP_REPORT + FUSION_ERP_ADAPTER + ANALYTICS_CONTEXT"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "DRAFT_READY",
+    "summary": "ERP Business Report Narrative Agent completed a governed marketplace dry run.",
+    "approvalRequired": false,
+    "agent": "BusinessReportNarrativeAgent",
+    "marketplaceListingId": "MP-ERP-001",
+    "recommendedActions": [
+      "Generate variance narrative",
+      "Explain drivers and anomalies",
+      "Recommend follow-up actions",
+      "Prepare executive summary"
+    ],
+    "kpis": [
+      "Report commentary cycle time",
+      "Anomaly explanation coverage",
+      "Finance review efficiency"
+    ]
+  }
+}

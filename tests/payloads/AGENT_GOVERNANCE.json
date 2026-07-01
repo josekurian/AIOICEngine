@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0022",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "AGENT_GOVERNANCE",
+  "capabilityName": "Agent Governance",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Agent Governance in ANALYZE_ONLY mode for sample AIOICEngine testing. Enforce policies for tools, modes, approvals, logging, and sensitive data.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ComplianceAgent",
+    "expectedTools": [
+      "EvaluateGovernancePolicyTool"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "CashForecastImpactAgent",
+  "capabilityCode": "CASH_FORECAST_IMPACT_ANALYSIS",
+  "name": "Cash Forecast Impact Analysis",
+  "endpoint": "/agent/aioic/cash_forecast_impact/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "AP cash forecast and payment timing impact analysis",
+  "description": "Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "CASH_FORECAST_IMPACT_ANALYSIS-REQ-1001",
+    "capabilityCode": "CASH_FORECAST_IMPACT_ANALYSIS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Cash Forecast Impact Analysis completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "CashForecastImpactAgent"
+  }
+}

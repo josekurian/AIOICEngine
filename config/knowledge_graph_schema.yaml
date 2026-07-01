@@ -1,0 +1,37 @@
+nodes:
+  - Agent
+  - Tool
+  - Integration
+  - Connection
+  - Lookup
+  - Schedule
+  - Package
+  - Endpoint
+  - FusionObject
+  - PayrollFlow
+  - Mapping
+  - Fault
+  - RootCause
+  - Remediation
+  - Policy
+  - Runbook
+  - TestCase
+  - Release
+  - Approval
+  - Evaluation
+relationships:
+  - [Agent, OWNS_CAPABILITY, Capability]
+  - [Agent, USES_TOOL, Tool]
+  - [Tool, IMPLEMENTED_BY, Integration]
+  - [Integration, USES_CONNECTION, Connection]
+  - [Integration, USES_LOOKUP, Lookup]
+  - [Integration, CALLS_ENDPOINT, Endpoint]
+  - [Integration, MAPS_OBJECT, FusionObject]
+  - [Fault, OCCURRED_IN, Integration]
+  - [Fault, HAS_ROOT_CAUSE, RootCause]
+  - [RootCause, RESOLVED_BY, Remediation]
+  - [Policy, GOVERNS, Capability]
+  - [Runbook, DOCUMENTS, Remediation]
+  - [TestCase, VALIDATES, Capability]
+  - [Release, CONTAINS, Package]
+  - [Approval, APPROVES, Remediation]

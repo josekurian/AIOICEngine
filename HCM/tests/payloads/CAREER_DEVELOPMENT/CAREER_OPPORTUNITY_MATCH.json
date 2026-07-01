@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-CAREER_OPPORTUNITY_MATCH-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "CAREER_DEVELOPMENT",
+  "useCaseCode": "CAREER_OPPORTUNITY_MATCH",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Opportunity Match Assistant for Career Development. Match employees to gigs, mentors, roles, and development journeys.",
+  "payload": {
+    "moduleName": "Career Development",
+    "sampleObject": "Career Paths",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Match employees to gigs, mentors, roles, and development journeys. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_OPPORTUNITY_MATCH Opportunity Match Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "ragQueries": [
+    {
+      "recipeCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Validate payroll readiness before Calculate Payroll",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_FLOW_MONITORING_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Monitor payroll flow status, checklist failures, and corrective actions",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Reconcile payroll results to prior period, costing, GL, payments, and payslip totals",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_HDL_LOAD_TRIAGE_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Validate HDL payloads, submit data load, monitor status, and classify errors",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_RETRO_PAY_ANALYSIS_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Analyze retroactive changes and expected retro pay impact",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_TAX_CARD_AUDIT_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Detect missing or invalid payroll tax calculation cards",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_ELEMENT_ENTRY_GUARDRAIL_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Review bonus, allowance, deduction, garnishment, and adjustment entries before processing",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_COSTING_EXCEPTION_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Analyze payroll costing failures and missing cost-center/project values",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_PAYSLIP_EXPLANATION_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Explain payslip changes to HR service desk with masked sensitive information",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "PAYROLL_EXECUTIVE_CONTROL_RECIPE",
+      "knowledgeBase": "HCM_PAYROLL_KB",
+      "query": {
+        "SemanticSearchQuery": "Find payroll policy, configuration, and runbook guidance for: Generate daily payroll control dashboard and executive summary",
+        "TextSearchQuery": "payroll validation runbook HCM payroll configuration error exception",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "BENEFITS_OPEN_ENROLLMENT_READINESS_RECIPE",
+      "knowledgeBase": "HCM_BENEFITS_KB",
+      "query": {
+        "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Validate open enrollment setup, eligibility profiles, rates, plans, programs, and communications",
+        "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "BENEFITS_CARRIER_RECONCILIATION_RECIPE",
+      "knowledgeBase": "HCM_BENEFITS_KB",
+      "query": {
+        "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Reconcile HCM benefits enrollments with carrier files",
+        "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "BENEFITS_LIFE_EVENT_AUDIT_RECIPE",
+      "knowledgeBase": "HCM_BENEFITS_KB",
+      "query": {
+        "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Validate life events such as marriage, birth, divorce, and loss of coverage",
+        "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "BENEFITS_DEDUCTION_PAYROLL_SYNC_RECIPE",
+      "knowledgeBase": "HCM_BENEFITS_KB",
+      "query": {
+        "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Ensure benefits deductions flow correctly to payroll element entries",
+        "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "recipeCode": "BENEFITS_EMPLOYEE_COPILOT_RECIPE",
+      "knowledgeBase": "HCM_BENEFITS_KB",
+      "query": {
+        "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Answer employee benefits questions using plan documents and enrollment data",
+        "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

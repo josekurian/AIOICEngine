@@ -1,0 +1,33 @@
+{
+  "moduleCode": "TALENT_REVIEW",
+  "name": "Talent Review",
+  "domain": "Talent Management",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Talent_Management/Talent_Review",
+  "primaryObjects": [
+    "Talent Reviews",
+    "Talent Pools",
+    "Succession Plans",
+    "Potential Ratings",
+    "Risk of Loss",
+    "Readiness"
+  ],
+  "agents": [
+    "Talent Review Agent",
+    "Succession Planning Agent",
+    "Skills Signal Agent",
+    "Retention Risk Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

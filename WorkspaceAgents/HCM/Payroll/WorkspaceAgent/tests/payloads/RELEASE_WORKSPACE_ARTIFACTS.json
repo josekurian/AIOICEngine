@@ -1,0 +1,13 @@
+{
+  "requestId": "REQ-RELEASE_WORKSPACE_ARTIFACTS-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "RELEASE_WORKSPACE_ARTIFACTS",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "environment": "TEST",
+  "approvalStatus": "PENDING",
+  "userprompt": "Prepare release package after approvals and test evidence are complete.",
+  "payload": {
+    "releaseVersion": "01.00.0000"
+  },
+  "artifactType": "WORKSPACE"
+}

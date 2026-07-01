@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-EXP_JOURNEY_ANALYTICS-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "EMPLOYEE_EXPERIENCE",
+  "useCaseCode": "EXP_JOURNEY_ANALYTICS",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Journey Completion Analytics for Employee Experience (Journeys / ME). Analyze journey completion rates, bottlenecks, and overdue tasks.",
+  "payload": {
+    "moduleName": "Employee Experience (Journeys / ME)",
+    "sampleObject": "Journeys",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Analyze journey completion rates, bottlenecks, and overdue tasks. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_JOURNEY_ANALYTICS Journey Completion Analytics",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

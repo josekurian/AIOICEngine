@@ -1,0 +1,21 @@
+{
+  "requestId": "CX-PHASE2-RUNTIME-REQ-0002",
+  "conversationId": "CX-PHASE2-CONV-0001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 2 Foundation Runtime Approval",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle CPQ",
+  "targetSystem": "Oracle ERP Order Management",
+  "businessObject": "Quote",
+  "userprompt": "Submit approved quote to ERP order creation through the CX runtime with approval evidence.",
+  "payload": {
+    "scope": "cx_phase2_runtime",
+    "workflowId": "CX-WF-005",
+    "businessObject": "Quote",
+    "sourceObjectId": "QUOTE-DRYRUN-0005",
+    "customerId": "ACCT-DRYRUN-0005",
+    "requestedAction": "order creation from approved quote",
+    "correlationId": "CX-CORR-PHASE2-APPROVAL-0002"
+  }
+}

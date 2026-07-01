@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "WHS_INCIDENT_TRIAGE",
+      "query": {
+        "SemanticSearchQuery": "Classify incidents, recommend next actions, and route severe cases to safety teams. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_INCIDENT_TRIAGE Safety Incident Triage",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "WHS_CORRECTIVE_ACTION_MONITOR",
+      "query": {
+        "SemanticSearchQuery": "Track overdue corrective actions and escalate unresolved safety risks. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_CORRECTIVE_ACTION_MONITOR Corrective Action Monitor",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "WHS_TRAINING_LINK",
+      "query": {
+        "SemanticSearchQuery": "Recommend or assign safety training based on incident category and policy. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_TRAINING_LINK Safety Training Linkage",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "WHS_COMPLIANCE_REPORT",
+      "query": {
+        "SemanticSearchQuery": "Generate compliance summary across incidents, actions, and training completion. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_COMPLIANCE_REPORT Safety Compliance Report",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

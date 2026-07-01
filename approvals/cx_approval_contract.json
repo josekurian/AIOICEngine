@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "approvalQueue": "approvals/queue/cx_approval_requests.jsonl",
+  "requiredFields": [
+    "approvalId",
+    "requestId",
+    "conversationId",
+    "workflowId",
+    "agentId",
+    "requestedAction",
+    "riskLevel",
+    "mode",
+    "reasons",
+    "evidence",
+    "status",
+    "createdAt"
+  ],
+  "statuses": [
+    "PENDING_APPROVAL",
+    "APPROVED",
+    "REJECTED",
+    "CANCELLED",
+    "EXPIRED"
+  ],
+  "defaultApproversByDomain": {
+    "Sales": "Sales Operations Owner",
+    "Service": "Service Operations Owner",
+    "CPQ": "CPQ Platform Owner",
+    "Field Service": "Field Service Operations Owner",
+    "Data Governance": "Customer Data Steward",
+    "Integration Operations": "OIC Platform Owner",
+    "Executive CX": "CX Program Sponsor"
+  }
+}

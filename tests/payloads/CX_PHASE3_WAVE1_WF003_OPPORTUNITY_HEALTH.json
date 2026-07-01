@@ -1,0 +1,27 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-003",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 Opportunity Health",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Sales",
+  "targetSystem": "AIOICEngine CX Runtime",
+  "businessObject": "Opportunity",
+  "userprompt": "Dry-run opportunity health review using lead and customer 360 context.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-003",
+    "sourceObjectId": "OPTY-WAVE1-003",
+    "customerId": "ACCT-WAVE1-003",
+    "requestedAction": "Analyze opportunity health",
+    "correlationId": "CX-CORR-PHASE3-WF003",
+    "integrationPayload": {
+      "leadSource": "Partner",
+      "email": "sponsor@example.com",
+      "companyName": "Example Industrial",
+      "firstName": "Sam",
+      "lastName": "Sponsor"
+    }
+  }
+}

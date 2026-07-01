@@ -1,0 +1,76 @@
+{
+  "module": "Primavera P6 Integration",
+  "nodes": [
+    "ERPProject",
+    "ERPProjectTask",
+    "ERPProjectBudget",
+    "ERPCommitment",
+    "ERPActualCost",
+    "ERPForecast",
+    "P6Project",
+    "P6WBS",
+    "P6Activity",
+    "P6Milestone",
+    "P6Calendar",
+    "P6Resource",
+    "P6Baseline",
+    "P6EarnedValue",
+    "OICIntegration",
+    "OICConnection",
+    "OICLookup",
+    "ApprovalPolicy",
+    "IntegrationFault"
+  ],
+  "relationships": [
+    {
+      "from": "ERPProject",
+      "type": "SYNCS_TO",
+      "to": "P6Project"
+    },
+    {
+      "from": "ERPProjectTask",
+      "type": "MAPS_TO",
+      "to": "P6Activity"
+    },
+    {
+      "from": "ERPProjectBudget",
+      "type": "CONTROLS",
+      "to": "P6Baseline"
+    },
+    {
+      "from": "ERPActualCost",
+      "type": "RECONCILES_WITH",
+      "to": "P6EarnedValue"
+    },
+    {
+      "from": "OICIntegration",
+      "type": "USES",
+      "to": "OICConnection"
+    },
+    {
+      "from": "OICIntegration",
+      "type": "NORMALIZES_WITH",
+      "to": "OICLookup"
+    },
+    {
+      "from": "IntegrationFault",
+      "type": "AFFECTS",
+      "to": "ERPProject"
+    },
+    {
+      "from": "IntegrationFault",
+      "type": "AFFECTS",
+      "to": "P6Project"
+    },
+    {
+      "from": "ApprovalPolicy",
+      "type": "GATES_WRITE_TO",
+      "to": "ERPProject"
+    },
+    {
+      "from": "ApprovalPolicy",
+      "type": "GATES_WRITE_TO",
+      "to": "P6Project"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "moduleCode": "REPORTING_ANALYTICS",
+  "agents": [
+    {
+      "name": "Reporting Discovery Agent",
+      "toolScope": "REPORTING_ANALYTICS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Analytics QA Agent",
+      "toolScope": "REPORTING_ANALYTICS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Executive Summary Agent",
+      "toolScope": "REPORTING_ANALYTICS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Extract Automation Agent",
+      "toolScope": "REPORTING_ANALYTICS",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "application": "SCM",
+  "module": "Supply Planning",
+  "action": "VALIDATE_AND_SUMMARIZE",
+  "payload": {
+    "businessUnit": "Vision Operations",
+    "environment": "DEV",
+    "request": "Run module readiness validation and recommend next steps."
+  }
+}

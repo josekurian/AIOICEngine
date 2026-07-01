@@ -1,0 +1,25 @@
+{
+  "moduleCode": "HR_HELP_DESK",
+  "agents": [
+    {
+      "name": "HR Case Triage Agent",
+      "toolScope": "HR_HELP_DESK",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Knowledge Retrieval Agent",
+      "toolScope": "HR_HELP_DESK",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "SLA Monitor Agent",
+      "toolScope": "HR_HELP_DESK",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Case Resolution Agent",
+      "toolScope": "HR_HELP_DESK",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

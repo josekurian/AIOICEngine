@@ -1,0 +1,33 @@
+{
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "name": "Workforce Health and Safety",
+  "domain": "Workforce Management",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Workforce_Health_and_Safety",
+  "primaryObjects": [
+    "Incidents",
+    "Hazards",
+    "Risk Assessments",
+    "Corrective Actions",
+    "Safety Training",
+    "Compliance Reports"
+  ],
+  "agents": [
+    "Safety Incident Agent",
+    "Risk Assessment Agent",
+    "Corrective Action Agent",
+    "Safety Compliance Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "agentName": "EmployeeGoalCreationAgent",
+  "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+  "name": "Employee Goal Creation Agent",
+  "endpoint": "/agent/aioic/marketplace/employee_goal_creation/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "WRITE_RISK",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "marketplace": {
+    "listingId": "MP-HCM-003",
+    "domain": "HCM",
+    "agentType": "GENERATIVE_AGENTIC",
+    "priority": "P1",
+    "buyer": "HR business partners and managers",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE",
+    "fusionObjects": [
+      "Worker",
+      "Goals",
+      "Performance Document",
+      "Organization Goal"
+    ],
+    "kpis": [
+      "Goal creation cycle time",
+      "Goal alignment score",
+      "Manager acceptance rate"
+    ]
+  },
+  "purpose": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+  "description": "Marketplace-ready HCM agent for Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+    "Draft SMART goals",
+    "Map goals to organization objectives",
+    "Recommend success measures",
+    "Submit draft after manager approval"
+  ],
+  "sampleRequest": {
+    "requestId": "HCM_EMPLOYEE_GOAL_CREATION-REQ-1001",
+    "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+    "mode": "SUBMIT_WITH_APPROVAL",
+    "riskLevel": "WRITE_RISK",
+    "userprompt": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-HCM-003",
+      "domain": "HCM",
+      "agentType": "GENERATIVE_AGENTIC",
+      "fusionObjects": [
+        "Worker",
+        "Goals",
+        "Performance Document",
+        "Organization Goal"
+      ],
+      "requestedOutcome": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "HR business partners and managers",
+        "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Employee Goal Creation Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "EmployeeGoalCreationAgent",
+    "marketplaceListingId": "MP-HCM-003",
+    "recommendedActions": [
+      "Draft SMART goals",
+      "Map goals to organization objectives",
+      "Recommend success measures",
+      "Submit draft after manager approval"
+    ],
+    "kpis": [
+      "Goal creation cycle time",
+      "Goal alignment score",
+      "Manager acceptance rate"
+    ]
+  }
+}

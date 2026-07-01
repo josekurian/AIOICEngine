@@ -1,0 +1,21 @@
+{
+  "module": "Financial Reporting Compliance",
+  "application": "ERP",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "ERP_FINANCIAL_REPORTING_COMPLIANCE_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/erp/financial_reporting_compliance/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

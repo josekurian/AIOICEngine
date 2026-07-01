@@ -1,0 +1,11 @@
+{
+  "requestId": "INVENTORY_REPLENISHMENT_ANALYSIS-REQ-1001",
+  "capabilityCode": "INVENTORY_REPLENISHMENT_ANALYSIS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

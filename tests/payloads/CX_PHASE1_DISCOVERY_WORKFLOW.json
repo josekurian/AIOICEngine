@@ -1,0 +1,22 @@
+{
+  "requestId": "CX-PHASE1-DISCOVERY-REQ-0001",
+  "conversationId": "CX-PHASE1-CONV-0001",
+  "capabilityCode": "DISCOVERY_WORKFLOW",
+  "capabilityName": "CX Phase 1 Discovery Workflow",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Cloud CX",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "CX Automation Baseline",
+  "userprompt": "Discover the Oracle CX Phase 1 metadata baseline for 20 OIC integrations, 20 AI agents, 20 workflows, supervisor workspace agents, sub-agents, assistants, Fusion objects, and OIC dependencies.",
+  "payload": {
+    "scope": "cx_phase1",
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedTools": [
+      "DiscoverCXPhase1MetadataTool",
+      "KnowledgeGraphSearchTool",
+      "ObservabilityLogTool"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIOICEngine Frontend</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">AI</div><div><h1>AIOICEngine</h1><p>HCM AI Automation Console</p></div></div>
+      <div class="search-box"><input id="navSearch" placeholder="Search modules, APIs..." /></div>
+      <nav id="sideNav"></nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">Oracle HCM · OIC · AI Automation</div><h2 id="pageTitle">Dashboard</h2><p id="pageSubtitle">Test APIs, review documentation, and run HCM automation templates.</p></div>
+        <div class="env-card"><label>API Base URL</label><input id="apiBaseUrl" value="http://localhost:8099" /><button id="saveBaseUrl" class="btn secondary">Save</button></div>
+      </header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

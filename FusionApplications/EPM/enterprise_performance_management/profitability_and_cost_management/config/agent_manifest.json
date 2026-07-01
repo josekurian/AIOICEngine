@@ -1,0 +1,21 @@
+{
+  "agent_name": "EPM_PROFITABILITY_AND_COST_MANAGEMENT_AGENT",
+  "application": "EPM",
+  "group": "Enterprise Performance Management",
+  "module": "Profitability and Cost Management",
+  "endpoint": "/agent/fusion/epm/profitability_and_cost_management/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

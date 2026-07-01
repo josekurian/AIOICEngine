@@ -1,0 +1,22 @@
+{
+  "requestId": "AIOIC-REQ-0005",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "PAYROLL_VALIDATION",
+  "capabilityName": "Payroll Validation",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Payroll",
+  "userprompt": "Execute Payroll Validation in ANALYZE_ONLY mode for sample AIOICEngine testing. Validate payroll readiness, missing cards, time/absence issues, and blockers.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ValidationAgent",
+    "expectedTools": [
+      "GetPayrollRelationshipTool",
+      "GetCalculationCardsTool",
+      "GetTimeCardStatusTool",
+      "GetAbsencesTool"
+    ]
+  }
+}

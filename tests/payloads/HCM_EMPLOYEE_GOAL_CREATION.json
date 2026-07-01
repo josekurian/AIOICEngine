@@ -1,0 +1,27 @@
+{
+  "requestId": "HCM_EMPLOYEE_GOAL_CREATION-REQ-1001",
+  "capabilityCode": "HCM_EMPLOYEE_GOAL_CREATION",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "userprompt": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-HCM-003",
+    "domain": "HCM",
+    "agentType": "GENERATIVE_AGENTIC",
+    "fusionObjects": [
+      "Worker",
+      "Goals",
+      "Performance Document",
+      "Organization Goal"
+    ],
+    "requestedOutcome": "Automated goal proposals aligned to performance trends, role expectations, and organizational priorities.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "HR business partners and managers",
+      "oicIntegrationPattern": "FUSION_HCM_ADAPTER + KNOWLEDGE_GRAPH_SEARCH + APPROVAL_GATE"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "InvoiceExceptionTriageAgent",
+  "capabilityCode": "INVOICE_EXCEPTION_TRIAGE",
+  "name": "Invoice Exception Triage",
+  "endpoint": "/agent/aioic/invoice_exception_triage/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Invoice exception classification and routing",
+  "description": "Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "INVOICE_EXCEPTION_TRIAGE-REQ-1001",
+    "capabilityCode": "INVOICE_EXCEPTION_TRIAGE",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Invoice Exception Triage completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "InvoiceExceptionTriageAgent"
+  }
+}

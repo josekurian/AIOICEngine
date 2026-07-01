@@ -1,0 +1,25 @@
+{
+  "moduleCode": "WORKFORCE_STRUCTURES",
+  "agents": [
+    {
+      "name": "Workforce Structure Design Agent",
+      "toolScope": "WORKFORCE_STRUCTURES",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Hierarchy Validation Agent",
+      "toolScope": "WORKFORCE_STRUCTURES",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Security Impact Agent",
+      "toolScope": "WORKFORCE_STRUCTURES",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Reporting Readiness Agent",
+      "toolScope": "WORKFORCE_STRUCTURES",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

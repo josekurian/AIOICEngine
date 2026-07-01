@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "eventStream": "observability/events/cx_runtime_events.jsonl",
+  "requiredFields": [
+    "eventId",
+    "eventType",
+    "timestamp",
+    "requestId",
+    "conversationId",
+    "capabilityCode",
+    "mode",
+    "status",
+    "workflowId",
+    "agentId",
+    "supervisorWorkspace",
+    "primaryOicTools",
+    "approvalRequired",
+    "approvalId",
+    "policyDecision",
+    "correlationId"
+  ],
+  "eventTypes": [
+    "CX_RUNTIME_REQUEST_EVALUATED",
+    "CX_APPROVAL_REQUEST_CREATED",
+    "CX_RUNTIME_REQUEST_BLOCKED"
+  ],
+  "retentionNotes": [
+    "Do not store full CX payloads that may contain PII.",
+    "Store business identifiers and evidence references for troubleshooting.",
+    "Use requestId and correlationId to join OIC, approval, and agent traces."
+  ]
+}

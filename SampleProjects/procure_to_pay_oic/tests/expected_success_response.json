@@ -1,0 +1,10 @@
+{
+  "status": "P2P_COMPLETED",
+  "approvalStatus": "APPROVED",
+  "supplierStatus": "ACCEPTED",
+  "matchStatus": "MATCHED",
+  "paymentStatus": "PAYMENT_DISPATCHED",
+  "accountingStatus": "CLOSED",
+  "approvalRequired": false,
+  "totalAmount": 3520.8
+}

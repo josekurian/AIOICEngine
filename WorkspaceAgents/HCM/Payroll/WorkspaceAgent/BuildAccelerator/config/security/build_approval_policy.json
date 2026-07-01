@@ -1,0 +1,6 @@
+{
+  "highRiskActions": ["submit-extract", "deliver-output", "retry-failed", "live-hcm-write"],
+  "requiresApproval": true,
+  "approvalEvidenceRequired": ["approver", "timestamp", "changeTicket", "environment"],
+  "masking": {"personNumber": "partial", "salary": "aggregateOnly", "taxIdentifiers": "neverLog"}
+}

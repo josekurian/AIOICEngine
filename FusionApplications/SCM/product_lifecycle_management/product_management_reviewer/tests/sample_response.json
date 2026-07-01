@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "SCM_PRODUCT_MANAGEMENT_REVIEWER_AGENT",
+  "module": "Product Management Reviewer",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

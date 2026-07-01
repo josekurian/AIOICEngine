@@ -1,0 +1,35 @@
+{
+  "agentName": "ExecutiveOpsBriefingAgent",
+  "capabilityCode": "EXECUTIVE_OPS_BRIEFING",
+  "name": "Executive Ops Briefing",
+  "endpoint": "/agent/aioic/executive_ops_briefing/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Executive operational briefing across finance and integrations",
+  "description": "Generate executive summaries for operational health, risks, exceptions, and recommended actions.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "EXECUTIVE_OPS_BRIEFING-REQ-1001",
+    "capabilityCode": "EXECUTIVE_OPS_BRIEFING",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Generate executive summaries for operational health, risks, exceptions, and recommended actions.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Executive Ops Briefing completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ExecutiveOpsBriefingAgent"
+  }
+}

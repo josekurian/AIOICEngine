@@ -1,0 +1,53 @@
+{
+  "moduleCode": "WORKFORCE_STRUCTURES",
+  "nodes": [
+    {
+      "label": "LegalEntities",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "BusinessUnits",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Departments",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Jobs",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Positions",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Grades",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Locations",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

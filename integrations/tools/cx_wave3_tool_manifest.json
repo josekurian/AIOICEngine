@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "phase": "Phase 5 - Channel, Data, and Reliability Wave 3",
+  "tools": [
+    {
+      "name": "CXPartnerDealRegistrationPRMSyncTool",
+      "integrationId": "CX-OIC-014",
+      "integrationCode": "AIOIC_CX_014_PARTNER_DEAL_REGISTRATION_AND_PRM_SYNC",
+      "method": "POST",
+      "path": "/tools/cx/partners/deal-registration"
+    },
+    {
+      "name": "CXIncentiveCompensationCreditFeedTool",
+      "integrationId": "CX-OIC-015",
+      "integrationCode": "AIOIC_CX_015_INCENTIVE_COMPENSATION_CREDIT_FEED",
+      "method": "POST",
+      "path": "/tools/cx/incentives/credit-feed"
+    },
+    {
+      "name": "CXCustomer360AggregationTool",
+      "integrationId": "CX-OIC-016",
+      "integrationCode": "AIOIC_CX_016_CUSTOMER_360_AGGREGATION",
+      "method": "POST",
+      "path": "/tools/cx/customer/360"
+    },
+    {
+      "name": "CXDataQualityDuplicateResolutionTool",
+      "integrationId": "CX-OIC-017",
+      "integrationCode": "AIOIC_CX_017_CX_DATA_QUALITY_AND_DUPLICATE_RESOLUTION",
+      "method": "POST",
+      "path": "/tools/cx/data-quality/duplicate-resolution",
+      "requiresApproval": true
+    },
+    {
+      "name": "CXCommerceCartQuoteOrderHandoffTool",
+      "integrationId": "CX-OIC-018",
+      "integrationCode": "AIOIC_CX_018_COMMERCE_CART_QUOTE_AND_ORDER_HANDOFF",
+      "method": "POST",
+      "path": "/tools/cx/commerce/handoff"
+    },
+    {
+      "name": "CXMarketingNurtureCampaignFeedbackTool",
+      "integrationId": "CX-OIC-019",
+      "integrationCode": "AIOIC_CX_019_MARKETING_NURTURE_AND_CAMPAIGN_FEEDBACK",
+      "method": "POST",
+      "path": "/tools/cx/marketing/campaign-feedback"
+    },
+    {
+      "name": "CXOICFaultMonitoringRemediationTool",
+      "integrationId": "CX-OIC-020",
+      "integrationCode": "AIOIC_CX_020_CX_OIC_FAULT_MONITORING_AND_REMEDIATION",
+      "method": "POST",
+      "path": "/tools/cx/oic/fault-remediation",
+      "requiresApproval": true
+    }
+  ]
+}

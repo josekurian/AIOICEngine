@@ -1,0 +1,49 @@
+{
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "nodes": [
+    {
+      "label": "Incidents",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Hazards",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "RiskAssessments",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "CorrectiveActions",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "SafetyTraining",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "ComplianceReports",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

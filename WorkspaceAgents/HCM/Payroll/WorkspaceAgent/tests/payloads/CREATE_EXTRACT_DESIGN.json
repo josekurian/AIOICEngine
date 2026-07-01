@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-CREATE_EXTRACT_DESIGN-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "CREATE_EXTRACT_DESIGN",
+  "mode": "ANALYZE_ONLY",
+  "environment": "DEV",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Create a changes-only HCM Extract design for active payroll employees with payroll assignment details and secure SFTP delivery.",
+  "payload": {
+    "effectiveDate": "2026-06-30",
+    "delivery": "SFTP_PGP",
+    "population": "Active payroll employees",
+    "format": "CSV"
+  },
+  "artifactType": "HCM_EXTRACT",
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT"
+}

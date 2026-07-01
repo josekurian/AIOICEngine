@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "SEC_ROLE_ACCESS_REVIEW",
+      "query": {
+        "SemanticSearchQuery": "Review role assignments, sensitive privileges, terminated users, and over-broad access. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_ROLE_ACCESS_REVIEW HCM Role Access Review",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "SEC_SECURITY_MIGRATION",
+      "query": {
+        "SemanticSearchQuery": "Compare source and target security roles and generate migration/reconciliation checklist. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_SECURITY_MIGRATION Security Migration Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "SEC_SOD_DETECTION",
+      "query": {
+        "SemanticSearchQuery": "Detect incompatible role combinations and route exceptions to compliance owners. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_SOD_DETECTION Segregation of Duties Detection",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "SEC_ROLE_REQUEST_APPROVAL",
+      "query": {
+        "SemanticSearchQuery": "Evaluate requested role assignment and route high-risk changes for approval. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_ROLE_REQUEST_APPROVAL Role Request Human Approval",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

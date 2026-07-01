@@ -1,0 +1,25 @@
+{
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "agents": [
+    {
+      "name": "Safety Incident Agent",
+      "toolScope": "WORKFORCE_HEALTH_SAFETY",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Risk Assessment Agent",
+      "toolScope": "WORKFORCE_HEALTH_SAFETY",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Corrective Action Agent",
+      "toolScope": "WORKFORCE_HEALTH_SAFETY",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Safety Compliance Agent",
+      "toolScope": "WORKFORCE_HEALTH_SAFETY",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

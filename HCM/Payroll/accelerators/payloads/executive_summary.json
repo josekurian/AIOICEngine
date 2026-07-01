@@ -1,0 +1,13 @@
+{
+  "requestId": "PAY-ACC-007",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Generate executive summary for payroll status, exceptions, reconciliation and compliance risks.",
+  "payload": {
+    "includeExceptions": true,
+    "maskEmployeeDetails": true
+  }
+}

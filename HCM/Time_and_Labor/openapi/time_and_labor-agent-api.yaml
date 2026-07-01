@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Time and Labor AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Time and Labor AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [TIME_AND_LABOR]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - TL_TIME_CARD_AUDIT
+                    - TL_OVERTIME_VALIDATION
+                    - TL_PAYROLL_TRANSFER
+                    - TL_SCHEDULE_EXCEPTION
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

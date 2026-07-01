@@ -1,0 +1,12 @@
+{
+  "mappingName": "PayrollEmployeeDeltaToTargetJson",
+  "source": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT.csv",
+  "target": "target_payroll_extract.json",
+  "fields": [
+    {"source": "PersonNumber", "target": "employees[].personNumber", "maskInLogs": true},
+    {"source": "AssignmentNumber", "target": "employees[].assignmentNumber"},
+    {"source": "PayrollName", "target": "employees[].payrollName"},
+    {"source": "EffectiveDate", "target": "employees[].effectiveDate"},
+    {"source": "RegularEarnings", "target": "employees[].regularEarnings", "maskInLogs": true}
+  ]
+}

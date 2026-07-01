@@ -1,0 +1,73 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine HCM Payroll Workspace Agent API
+  version: 1.0.0
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/HCM_PAYROLL_WORKSPACE_AGENT/1.0
+paths:
+  /agent/hcm/payroll/workspace/run:
+    post:
+      summary: Route HCM Extract and Fast Formula automation requests to the Payroll Workspace Agent
+      operationId: runHcmPayrollWorkspaceAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId, conversationId, actionCode, userprompt]
+              properties:
+                requestId: { type: string }
+                conversationId: { type: string }
+                actionCode:
+                  type: string
+                  enum:
+                    - CREATE_EXTRACT_DESIGN
+                    - VALIDATE_EXTRACT_DESIGN
+                    - TEST_EXTRACT_RUN
+                    - MONITOR_EXTRACT_RUN
+                    - TROUBLESHOOT_EXTRACT_FAILURE
+                    - GENERATE_FAST_FORMULA
+                    - VALIDATE_FAST_FORMULA
+                    - TEST_FAST_FORMULA
+                    - DIAGNOSE_FORMULA_ERROR
+                    - AUDIT_EXTRACT_AND_FORMULA
+                    - RELEASE_WORKSPACE_ARTIFACTS
+                    - EXECUTIVE_SUMMARY
+                mode:
+                  type: string
+                  enum: [ANALYZE_ONLY, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]
+                environment:
+                  type: string
+                  enum: [LOCAL, DEV, TEST, PROD]
+                artifactType:
+                  type: string
+                  enum: [HCM_EXTRACT, FAST_FORMULA, BOTH, WORKSPACE]
+                extractName: { type: string }
+                formulaName: { type: string }
+                formulaType: { type: string }
+                approvalStatus:
+                  type: string
+                  enum: [NOT_REQUIRED, PENDING, APPROVED, REJECTED]
+                userprompt: { type: string }
+                payload: { type: object }
+      responses:
+        '200':
+          description: Workspace agent response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId: { type: string }
+                  status: { type: string }
+                  selectedSubAgent: { type: string }
+                  riskLevel: { type: string }
+                  humanApprovalRequired: { type: boolean }
+                  summary: { type: string }
+                  findings:
+                    type: array
+                    items: { type: object }
+                  nextActions:
+                    type: array
+                    items: { type: string }

@@ -1,0 +1,3 @@
+PersonNumber,FirstName,LastName,PayrollName,EffectiveDate,ChangeType
+1001,Ana,Lopez,US Biweekly Payroll,2026-06-01,NEW_HIRE
+1002,Raj,Mehta,US Biweekly Payroll,2026-06-01,UPDATE

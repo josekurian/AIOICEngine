@@ -1,0 +1,49 @@
+{
+  "moduleCode": "HR_HELP_DESK",
+  "nodes": [
+    {
+      "label": "ServiceRequests",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Cases",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "KnowledgeArticles",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "SLAs",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Categories",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "RoutingRules",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

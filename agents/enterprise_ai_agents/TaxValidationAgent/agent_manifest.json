@@ -1,0 +1,35 @@
+{
+  "agentName": "TaxValidationAgent",
+  "capabilityCode": "TAX_VALIDATION_AUTOMATION",
+  "name": "Tax Validation Automation",
+  "endpoint": "/agent/aioic/tax_validation/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Invoice tax, VAT, GST, withholding, and jurisdiction validation",
+  "description": "Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "TAX_VALIDATION_AUTOMATION-REQ-1001",
+    "capabilityCode": "TAX_VALIDATION_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Tax Validation Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "TaxValidationAgent"
+  }
+}

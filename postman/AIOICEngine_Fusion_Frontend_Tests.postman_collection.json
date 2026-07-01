@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "AIOICEngine Fusion Applications Frontend Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dashboard/summary"
+      }
+    },
+    {
+      "name": "Applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/fusion/applications"
+      }
+    },
+    {
+      "name": "Modules",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/fusion/modules"
+      }
+    },
+    {
+      "name": "Agents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/agents"
+      }
+    },
+    {
+      "name": "Workflows",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/workflows"
+      }
+    },
+    {
+      "name": "Run Sample Agent",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/agents/ERP-AGT-001/run",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"moduleId\": \"erp-financials\",\n  \"moduleName\": \"Financials\",\n  \"application\": \"ERP\",\n  \"intent\": \"Validate and summarize current Financials readiness\",\n  \"context\": {\n    \"environment\": \"DEV\",\n    \"businessPeriod\": \"current\",\n    \"runMode\": \"MOCK\"\n  },\n  \"requestedBy\": \"jose@hybridgenai.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Run Sample Workflow",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/workflows/ERP-WF-001/run",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"workflowId\": \"ERP-WF-001\",\n  \"moduleId\": \"erp-financials\",\n  \"mode\": \"MOCK\",\n  \"payload\": {\n    \"moduleId\": \"erp-financials\",\n    \"moduleName\": \"Financials\",\n    \"application\": \"ERP\",\n    \"intent\": \"Validate and summarize current Financials readiness\",\n    \"context\": {\n      \"environment\": \"DEV\",\n      \"businessPeriod\": \"current\",\n      \"runMode\": \"MOCK\"\n    },\n    \"requestedBy\": \"jose@hybridgenai.com\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Regression",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/testing/regression",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8099"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-008",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Knowledge Resolution",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Service",
+  "targetSystem": "Knowledge Management",
+  "businessObject": "ServiceRequest",
+  "userprompt": "Dry-run knowledge recommendation and response drafting.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-008",
+    "sourceObjectId": "SR-WAVE2-008",
+    "customerId": "ACCT-WAVE2-008",
+    "requestedAction": "Recommend knowledge and draft response",
+    "correlationId": "CX-CORR-PHASE4-WF008",
+    "integrationPayload": {
+      "serviceRequestNumber": "SR-WAVE2-008",
+      "issueSummary": "UPS battery alarm after maintenance window",
+      "customerId": "ACCT-WAVE2-008",
+      "channel": "Email",
+      "subject": "UPS battery alarm",
+      "description": "UPS battery alarm after maintenance window",
+      "severity": "Medium"
+    }
+  }
+}

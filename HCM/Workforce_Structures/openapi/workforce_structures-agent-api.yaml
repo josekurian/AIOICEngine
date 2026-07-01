@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Workforce Structures AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Workforce Structures AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [WORKFORCE_STRUCTURES]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - WF_STRUCT_HIERARCHY_AUDIT
+                    - WF_STRUCT_POSITION_SYNC
+                    - WF_STRUCT_SECURITY_IMPACT
+                    - WF_STRUCT_LOOKUP_OPTIMIZE
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

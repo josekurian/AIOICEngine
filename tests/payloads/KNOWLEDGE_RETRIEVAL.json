@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0026",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "KNOWLEDGE_RETRIEVAL",
+  "capabilityName": "Knowledge Retrieval",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Knowledge Retrieval in ANALYZE_ONLY mode for sample AIOICEngine testing. Search graph and document knowledge sources for relevant context.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedTools": [
+      "KnowledgeGraphSearchTool",
+      "KnowledgeBaseSearchTool"
+    ]
+  }
+}

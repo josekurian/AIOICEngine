@@ -1,0 +1,33 @@
+{
+  "policyName": "HCM_RECIPE_APPROVAL_POLICY",
+  "rules": [
+    {
+      "condition": "riskLevel == HIGH",
+      "approvalRequired": true,
+      "approverRole": "HCM Functional Owner"
+    },
+    {
+      "condition": "mode in [SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]",
+      "approvalRequired": true,
+      "approverRole": "Process Owner"
+    },
+    {
+      "condition": "recipeCode contains HDL_LOAD or ELEMENT_ENTRY",
+      "approvalRequired": true,
+      "approverRole": "Payroll Manager"
+    },
+    {
+      "condition": "recipeCode contains CARRIER_RECON or LIFE_EVENT",
+      "approvalRequired": true,
+      "approverRole": "Benefits Manager"
+    }
+  ],
+  "blockedWithoutApproval": [
+    "submit payroll flow",
+    "create element entry",
+    "load HDL",
+    "update benefit enrollment",
+    "send carrier file",
+    "commit payroll result"
+  ]
+}

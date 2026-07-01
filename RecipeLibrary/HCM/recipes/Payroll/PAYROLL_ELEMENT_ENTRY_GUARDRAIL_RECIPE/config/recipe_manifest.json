@@ -1,0 +1,52 @@
+{
+  "recipeCode": "PAYROLL_ELEMENT_ENTRY_GUARDRAIL_RECIPE",
+  "packageName": "AIOIC_HCM_PAYROLL_ELEMENT_GUARDRAIL",
+  "version": "01.00.0000",
+  "module": "HCM Payroll",
+  "domain": "Payroll",
+  "description": "Review bonus, allowance, deduction, garnishment, and adjustment entries before processing",
+  "riskLevel": "HIGH",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "requiresHumanApproval": true,
+  "entryEndpoint": "/agent/hcm/payroll/run",
+  "oicTools": [
+    "GetWorkerDetailsTool",
+    "GetElementEntriesTool",
+    "ValidateElementEligibilityTool",
+    "SearchPayrollPolicyTool",
+    "CreateHumanReviewTaskTool"
+  ],
+  "requiredPayloadFields": [
+    "personNumber",
+    "elementName",
+    "amount",
+    "effectiveDate"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Payroll/AIOIC_HCM_PAYROLL_ELEMENT_GUARDRAIL.par",
+    "promptTemplateId": "PAYROLL_ELEMENT_ENTRY_GUARDRAIL|01.00.0000",
+    "openApiOperationId": "runPayrollRecipe"
+  }
+}

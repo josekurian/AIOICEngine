@@ -1,0 +1,39 @@
+{
+  "queries": [
+    {
+      "code": "PAYROLL_CUTOFF_RULES",
+      "SemanticSearchQuery": "payroll cutoff rules for late corrections before payroll calculation",
+      "TextSearchQuery": "payroll cutoff late correction",
+      "maxResults": 5,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "PRE_RUN_VALIDATION_RULES",
+      "SemanticSearchQuery": "required validation checks before running calculate payroll for biweekly payroll",
+      "TextSearchQuery": "pre-run payroll validation checklist",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "RECON_VARIANCE_POLICY",
+      "SemanticSearchQuery": "payroll reconciliation variance thresholds and approval policy",
+      "TextSearchQuery": "payroll reconciliation variance threshold",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    },
+    {
+      "code": "HDL_PAYROLL_ERROR_FIX",
+      "SemanticSearchQuery": "HCM Data Loader payroll element entry load error invalid eligibility correction",
+      "TextSearchQuery": "HDL element entry invalid eligibility",
+      "maxResults": 5,
+      "augmentResponseWithSurroundingTextChunksCount": 1
+    },
+    {
+      "code": "OIC_FAULT_REMEDIATION",
+      "SemanticSearchQuery": "Oracle Integration payroll integration fault timeout 429 mapping lookup connection retry remediation",
+      "TextSearchQuery": "OIC fault retry timeout connection lookup",
+      "maxResults": 10,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  ]
+}

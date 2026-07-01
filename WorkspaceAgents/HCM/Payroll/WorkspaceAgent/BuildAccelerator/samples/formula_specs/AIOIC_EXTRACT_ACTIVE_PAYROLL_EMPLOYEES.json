@@ -1,0 +1,10 @@
+{
+  "formulaName": "AIOIC Extract Active Payroll Employees",
+  "formulaCode": "AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES",
+  "formulaType": "Extract Rule",
+  "effectiveStartDate": "1951/01/01",
+  "sourceSystemOwner": "AIOICENGINE",
+  "sourceSystemId": "AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES",
+  "description": "Return Y for active payroll employees selected for the extract.",
+  "formulaText": "DEFAULT FOR PER_ASG_ASSIGNMENT_NUMBER IS 'UNKNOWN'\nDEFAULT FOR PER_PER_PERSON_NUMBER IS 'UNKNOWN'\nRULE_VALUE = 'Y'\nRETURN RULE_VALUE"
+}

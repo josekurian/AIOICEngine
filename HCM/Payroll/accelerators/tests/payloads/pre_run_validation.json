@@ -1,0 +1,15 @@
+{
+  "requestId": "PAY-ACC-001",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Run payroll pre-run validation and summarize blockers.",
+  "payload": {
+    "checkTaxCards": true,
+    "checkTimeCards": true,
+    "checkAbsences": true,
+    "checkElementEntries": true
+  }
+}

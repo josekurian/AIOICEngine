@@ -1,0 +1,34 @@
+{
+  "moduleCode": "COMPENSATION",
+  "name": "Compensation Management",
+  "domain": "Talent Management",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Compensation_Management",
+  "primaryObjects": [
+    "Salary",
+    "Compensation Plans",
+    "Budgets",
+    "Bonus Allocations",
+    "Stock Awards",
+    "Performance Ratings",
+    "Approvals"
+  ],
+  "agents": [
+    "Compensation Planning Agent",
+    "Salary Change Validation Agent",
+    "Pay Equity Agent",
+    "Payroll Handoff Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

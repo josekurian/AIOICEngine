@@ -1,0 +1,21 @@
+{
+  "requestId": "AIOIC-REQ-0016",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "DATA_MIGRATION_EXECUTION",
+  "capabilityName": "Data Migration Execution",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Data Migration Execution in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Execute controlled HDL/FBDI/data migration workflows.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MigrationAgent",
+    "expectedTools": [
+      "LoadHDLFileTool",
+      "LoadFBDIFileTool",
+      "MonitorDataLoadTool"
+    ]
+  }
+}

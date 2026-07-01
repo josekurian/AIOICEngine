@@ -1,0 +1,11 @@
+{
+  "extractName": "AIOIC Payroll Employee Delta Extract",
+  "purpose": "Outbound employee/payroll delta feed for OIC downstream integration",
+  "parameters": ["Effective Date", "Payroll Name", "Changes Only"],
+  "dataGroups": [
+    {"name": "Employees", "userEntity": "PER_EXT_PAY_EMPLOYEES_UE", "root": true},
+    {"name": "PayrollRelationships", "userEntity": "PAY_PAYROLL_RELATIONSHIPS_UE", "parent": "Employees"}
+  ],
+  "delivery": {"type": "WebCenter Content", "format": "CSV"},
+  "security": {"containsSensitiveData": true, "maskPIIInLogs": true}
+}

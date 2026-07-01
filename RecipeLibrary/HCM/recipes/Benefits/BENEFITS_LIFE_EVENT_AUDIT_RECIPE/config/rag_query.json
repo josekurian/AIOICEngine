@@ -1,0 +1,10 @@
+{
+  "recipeCode": "BENEFITS_LIFE_EVENT_AUDIT_RECIPE",
+  "knowledgeBase": "HCM_BENEFITS_KB",
+  "query": {
+    "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Validate life events such as marriage, birth, divorce, and loss of coverage",
+    "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+    "maxResults": 8,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

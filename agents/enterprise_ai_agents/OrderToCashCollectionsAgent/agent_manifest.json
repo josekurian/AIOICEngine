@@ -1,0 +1,35 @@
+{
+  "agentName": "OrderToCashCollectionsAgent",
+  "capabilityCode": "ORDER_TO_CASH_COLLECTIONS",
+  "name": "Order-to-Cash Collections",
+  "endpoint": "/agent/aioic/order_to_cash_collections/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Receivables collections prioritization and outreach drafting",
+  "description": "Prioritize collections, explain overdue drivers, and draft customer outreach with account context.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "ORDER_TO_CASH_COLLECTIONS-REQ-1001",
+    "capabilityCode": "ORDER_TO_CASH_COLLECTIONS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Prioritize collections, explain overdue drivers, and draft customer outreach with account context.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Order-to-Cash Collections completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "OrderToCashCollectionsAgent"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "requestId": "CX-PHASE2-RUNTIME-REQ-0001",
+  "conversationId": "CX-PHASE2-CONV-0001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 2 Foundation Runtime Analyze",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Cloud CX",
+  "targetSystem": "AIOICEngine CX Runtime",
+  "businessObject": "Lead",
+  "userprompt": "Route the lead intake workflow through the CX Phase 2 runtime in read-only mode and return the supervisor, agent, OIC tools, policy decision, and observability evidence.",
+  "payload": {
+    "scope": "cx_phase2_runtime",
+    "workflowId": "CX-WF-001",
+    "businessObject": "Lead",
+    "sourceObjectId": "LEAD-DRYRUN-0001",
+    "customerId": "ACCT-DRYRUN-0001",
+    "requestedAction": "Analyze lead intake and recommend next action",
+    "correlationId": "CX-CORR-PHASE2-ANALYZE-0001"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "ERP_PERMITTING_AND_LICENSING_AGENT",
+  "module": "Permitting and Licensing",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

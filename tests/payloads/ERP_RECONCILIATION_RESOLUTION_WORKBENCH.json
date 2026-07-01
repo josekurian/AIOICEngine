@@ -1,0 +1,27 @@
+{
+  "requestId": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH-REQ-1001",
+  "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "userprompt": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-ERP-003",
+    "domain": "ERP",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Subledger Transaction",
+      "GL Balance",
+      "Bank Statement",
+      "Reconciliation Exception"
+    ],
+    "requestedOutcome": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Accounting close and reconciliation teams",
+      "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE"
+    }
+  }
+}

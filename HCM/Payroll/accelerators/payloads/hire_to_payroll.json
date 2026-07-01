@@ -1,0 +1,14 @@
+{
+  "requestId": "PAY-ACC-005",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "HIRE_TO_PAYROLL_ACCELERATOR",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Validate payroll readiness for new hires from HCM Atom feed events.",
+  "payload": {
+    "eventType": "NewHire",
+    "effectiveDateFrom": "2026-06-01",
+    "effectiveDateTo": "2026-06-15"
+  }
+}

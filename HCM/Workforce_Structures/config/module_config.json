@@ -1,0 +1,34 @@
+{
+  "moduleCode": "WORKFORCE_STRUCTURES",
+  "name": "Workforce Structures",
+  "domain": "Human Resources",
+  "criticality": "Foundation",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Workforce_Structures",
+  "primaryObjects": [
+    "Legal Entities",
+    "Business Units",
+    "Departments",
+    "Jobs",
+    "Positions",
+    "Grades",
+    "Locations"
+  ],
+  "agents": [
+    "Workforce Structure Design Agent",
+    "Hierarchy Validation Agent",
+    "Security Impact Agent",
+    "Reporting Readiness Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

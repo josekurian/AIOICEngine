@@ -1,0 +1,35 @@
+{
+  "code": "PAYROLL_RECONCILIATION_RECIPE",
+  "type": "recipe",
+  "name": "Payroll Reconciliation Recipe",
+  "packageName": "PKG_HCM_PAY_RECONCILIATION",
+  "purpose": "Reconcile payroll run output against prior run, GL/costing extracts, payments, and control totals.",
+  "riskLevel": "read-only",
+  "integrations": [
+    "HCM_PAY_RUN_RECON|01.00.0000",
+    "HCM_PAY_GET_EXTRACT|01.00.0000"
+  ],
+  "tools": [
+    "RunHCMExtract",
+    "CompareControlTotals",
+    "SearchReconRulesKB",
+    "CreateReconReport"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "payroll_reconciliation"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "requestId": "CX_SERVICE_REQUEST_SUMMARY-REQ-1001",
+  "capabilityCode": "CX_SERVICE_REQUEST_SUMMARY",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "userprompt": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-CX-001",
+    "domain": "CX",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Service Request",
+      "Interaction",
+      "Customer",
+      "Asset"
+    ],
+    "requestedOutcome": "Summaries of long service request histories, customer context, open issues, and resolution state.",
+    "approvalRequired": false,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Customer service operations and support teams",
+      "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + RAG_KNOWLEDGE_CONTEXT"
+    }
+  }
+}

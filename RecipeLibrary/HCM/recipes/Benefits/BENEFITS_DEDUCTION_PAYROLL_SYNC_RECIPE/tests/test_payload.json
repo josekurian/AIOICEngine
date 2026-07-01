@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-BENEFITS_DEDUCTION_PAYROLL_SYNC_RECIPE-001",
+  "conversationId": "HCM-BENEFITS-DEMO-001",
+  "module": "BENEFITS",
+  "recipeCode": "BENEFITS_DEDUCTION_PAYROLL_SYNC_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "",
+  "payrollName": "",
+  "personNumber": "",
+  "userprompt": "Ensure benefits deductions flow correctly to payroll element entries",
+  "payload": {
+    "payrollName": "US Biweekly Payroll",
+    "payPeriod": "2026-06-01 to 2026-06-15",
+    "benefitProgram": "US Benefits Program"
+  }
+}

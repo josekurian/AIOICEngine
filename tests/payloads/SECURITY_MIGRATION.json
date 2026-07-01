@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0018",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "SECURITY_MIGRATION",
+  "capabilityName": "Security Migration",
+  "riskLevel": "CRITICAL",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Security Migration in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Migrate roles, access policies, certificates, and credential placeholders with approvals.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MigrationAgent",
+    "expectedTools": [
+      "CreateSecurityMigrationPlanTool"
+    ]
+  }
+}

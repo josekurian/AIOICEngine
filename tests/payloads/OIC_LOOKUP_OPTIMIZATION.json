@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0011",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "OIC_LOOKUP_OPTIMIZATION",
+  "capabilityName": "OIC Lookup Optimization",
+  "riskLevel": "DRAFT",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute OIC Lookup Optimization in CREATE_DRAFT mode for sample AIOICEngine testing. Detect unused, duplicate, stale, or inconsistent lookup entries and suggest cleanup.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MappingAgent",
+    "expectedTools": [
+      "RetrieveLookupsTool",
+      "AnalyzeLookupUsageTool"
+    ]
+  }
+}

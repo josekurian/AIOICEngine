@@ -1,0 +1,11 @@
+{
+  "requestId": "FRAUD_RISK_SCORING-REQ-1001",
+  "capabilityCode": "FRAUD_RISK_SCORING",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

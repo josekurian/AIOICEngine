@@ -1,0 +1,29 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-007",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Service Intake",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Digital Customer Service",
+  "targetSystem": "Oracle Fusion Service",
+  "businessObject": "ServiceRequest",
+  "userprompt": "Dry-run omnichannel service intake and digital deflection.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-007",
+    "sourceObjectId": "SR-WAVE2-007",
+    "customerId": "ACCT-WAVE2-007",
+    "requestedAction": "Analyze service intake",
+    "correlationId": "CX-CORR-PHASE4-WF007",
+    "integrationPayload": {
+      "channel": "Portal",
+      "customerId": "ACCT-WAVE2-007",
+      "subject": "Backup battery alarm",
+      "description": "Customer reports intermittent alarm on backup battery system.",
+      "severity": "Medium",
+      "question": "Why is my backup battery alarm active?",
+      "language": "en"
+    }
+  }
+}

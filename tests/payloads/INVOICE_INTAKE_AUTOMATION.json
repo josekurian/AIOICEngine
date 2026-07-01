@@ -1,0 +1,11 @@
+{
+  "requestId": "INVOICE_INTAKE_AUTOMATION-REQ-1001",
+  "capabilityCode": "INVOICE_INTAKE_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

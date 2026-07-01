@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-BENEFITS_OPEN_ENROLLMENT_AUDIT-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "BENEFITS",
+  "useCaseCode": "BENEFITS_OPEN_ENROLLMENT_AUDIT",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Open Enrollment Readiness Audit for Benefits. Validate program setup, rates, eligibility, communications, and carrier file readiness.",
+  "payload": {
+    "moduleName": "Benefits",
+    "sampleObject": "Programs",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate program setup, rates, eligibility, communications, and carrier file readiness. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "BENEFITS BENEFITS_OPEN_ENROLLMENT_AUDIT Open Enrollment Readiness Audit",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

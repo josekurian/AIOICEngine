@@ -1,0 +1,11 @@
+{
+  "requestId": "PAYROLL_ANOMALY_DETECTION-REQ-1001",
+  "capabilityCode": "PAYROLL_ANOMALY_DETECTION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Detect unusual payroll results, retro changes, missing inputs, and variance outliers.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "requestId": "SCM_PROCUREMENT_POLICY_ADVISOR-REQ-1001",
+  "capabilityCode": "SCM_PROCUREMENT_POLICY_ADVISOR",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "userprompt": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-SCM-004",
+    "domain": "SCM",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Requisition",
+      "Purchase Order",
+      "Supplier",
+      "Contract"
+    ],
+    "requestedOutcome": "Real-time assistance that helps buyers follow procurement policies before PO or sourcing actions are submitted.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Procurement operations and compliance teams",
+      "oicIntegrationPattern": "POLICY_RAG + GOVERNANCE_EVALUATE + FUSION_SCM_ADAPTER"
+    }
+  }
+}

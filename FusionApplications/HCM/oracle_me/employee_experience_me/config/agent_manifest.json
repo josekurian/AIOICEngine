@@ -1,0 +1,21 @@
+{
+  "agent_name": "HCM_EMPLOYEE_EXPERIENCE_ME_AGENT",
+  "application": "HCM",
+  "group": "Oracle ME",
+  "module": "Employee Experience ME",
+  "endpoint": "/agent/fusion/hcm/employee_experience_me/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

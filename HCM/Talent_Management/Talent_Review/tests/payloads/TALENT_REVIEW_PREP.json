@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-TALENT_REVIEW_PREP-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "TALENT_REVIEW",
+  "useCaseCode": "TALENT_REVIEW_PREP",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Talent Review Prep Assistant for Talent Review. Prepare talent review packs using performance, skills, career, and learning signals.",
+  "payload": {
+    "moduleName": "Talent Review",
+    "sampleObject": "Talent Reviews",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Prepare talent review packs using performance, skills, career, and learning signals. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "TALENT_REVIEW TALENT_REVIEW_PREP Talent Review Prep Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

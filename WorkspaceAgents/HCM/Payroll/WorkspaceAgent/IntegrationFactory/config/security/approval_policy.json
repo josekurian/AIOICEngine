@@ -1,0 +1,17 @@
+{
+  "defaultMode": "ANALYZE_ONLY",
+  "humanApprovalRequiredFor": [
+    "HDL_LOAD",
+    "PAYROLL_ADJUSTMENT",
+    "BENEFITS_ENROLLMENT_CORRECTION",
+    "RETRY_TO_TARGET",
+    "PGP_KEY_CHANGE"
+  ],
+  "maskingRules": [
+    "maskSSN",
+    "maskBankAccount",
+    "maskSalaryInGeneralLogs",
+    "maskDOBUnlessRequired"
+  ],
+  "auditRetentionDays": 365
+}

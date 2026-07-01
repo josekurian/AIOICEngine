@@ -1,0 +1,92 @@
+{
+  "agentName": "TimeOffCoverageAdvisorAgent",
+  "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+  "name": "Time-Off Eligibility and Coverage Advisor",
+  "endpoint": "/agent/aioic/marketplace/time_off_coverage_advisor/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-HCM-005",
+    "domain": "HCM",
+    "agentType": "AGENTIC",
+    "priority": "P2",
+    "buyer": "HR operations and frontline managers",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE",
+    "fusionObjects": [
+      "Absence Request",
+      "Absence Balance",
+      "Work Schedule",
+      "Worker Assignment"
+    ],
+    "kpis": [
+      "Absence review time",
+      "Coverage conflict reduction",
+      "Policy exception rate"
+    ]
+  },
+  "purpose": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+  "description": "Marketplace-ready HCM agent for Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "FaultCaptureTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+    "Check eligibility and balance",
+    "Identify coverage conflicts",
+    "Recommend substitutes",
+    "Prepare manager decision summary"
+  ],
+  "sampleRequest": {
+    "requestId": "HCM_TIME_OFF_COVERAGE_ADVISOR-REQ-1001",
+    "capabilityCode": "HCM_TIME_OFF_COVERAGE_ADVISOR",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-HCM-005",
+      "domain": "HCM",
+      "agentType": "AGENTIC",
+      "fusionObjects": [
+        "Absence Request",
+        "Absence Balance",
+        "Work Schedule",
+        "Worker Assignment"
+      ],
+      "requestedOutcome": "Eligibility, policy constraint, balance, and substitute coverage recommendations for time-off requests.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "HR operations and frontline managers",
+        "oicIntegrationPattern": "FUSION_HCM_ABSENCE_ADAPTER + POLICY_RAG + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Time-Off Eligibility and Coverage Advisor completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "TimeOffCoverageAdvisorAgent",
+    "marketplaceListingId": "MP-HCM-005",
+    "recommendedActions": [
+      "Check eligibility and balance",
+      "Identify coverage conflicts",
+      "Recommend substitutes",
+      "Prepare manager decision summary"
+    ],
+    "kpis": [
+      "Absence review time",
+      "Coverage conflict reduction",
+      "Policy exception rate"
+    ]
+  }
+}

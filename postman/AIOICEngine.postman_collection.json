@@ -1,0 +1,1004 @@
+{
+  "info": {
+    "name": "AIOICEngine Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{AIOIC_RUNTIME_URL}}"
+    }
+  ],
+  "item": [
+    {
+      "name": "Discovery Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0001\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"DISCOVERY_WORKFLOW\",\n  \"capabilityName\": \"Discovery Workflow\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Discovery Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Discover OIC projects, integrations, packages, connections, lookups, schedules, and Fusion metadata.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"KnowledgeAgent\",\n    \"expectedTools\": [\n      \"DiscoverOICMetadataTool\",\n      \"DiscoverFusionMetadataTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metadata Ingestion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0002\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"METADATA_INGESTION\",\n  \"capabilityName\": \"Metadata Ingestion\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Metadata Ingestion in ANALYZE_ONLY mode for sample AIOICEngine testing. Normalize discovered metadata into JSONL, graph nodes, and RAG documents.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"KnowledgeAgent\",\n    \"expectedTools\": [\n      \"NormalizeMetadataTool\",\n      \"IngestMetadataTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Graph Population",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0003\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"KNOWLEDGE_GRAPH_POPULATION\",\n  \"capabilityName\": \"Knowledge Graph Population\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Knowledge Graph Population in ANALYZE_ONLY mode for sample AIOICEngine testing. Create graph relationships across integrations, endpoints, mappings, faults, policies, and tools.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"KnowledgeAgent\",\n    \"expectedTools\": [\n      \"PopulateKnowledgeGraphTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Collaboration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0004\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"AGENT_COLLABORATION\",\n  \"capabilityName\": \"Agent Collaboration\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Agent Collaboration in ANALYZE_ONLY mode for sample AIOICEngine testing. Route requests to specialized agents and combine results.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"AIOICRouterAgent\",\n    \"expectedTools\": [\n      \"RouteAgentRequestTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payroll Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0005\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"PAYROLL_VALIDATION\",\n  \"capabilityName\": \"Payroll Validation\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Payroll\",\n  \"userprompt\": \"Execute Payroll Validation in ANALYZE_ONLY mode for sample AIOICEngine testing. Validate payroll readiness, missing cards, time/absence issues, and blockers.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ValidationAgent\",\n    \"expectedTools\": [\n      \"GetPayrollRelationshipTool\",\n      \"GetCalculationCardsTool\",\n      \"GetTimeCardStatusTool\",\n      \"GetAbsencesTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payroll Reconciliation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0006\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"PAYROLL_RECONCILIATION\",\n  \"capabilityName\": \"Payroll Reconciliation\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Payroll\",\n  \"userprompt\": \"Execute Payroll Reconciliation in ANALYZE_ONLY mode for sample AIOICEngine testing. Compare payroll results against source inputs, prior periods, and ERP postings.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ReconciliationAgent\",\n    \"expectedTools\": [\n      \"RunHCMExtractTool\",\n      \"GetERPPostingTool\",\n      \"CreateVarianceReportTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payroll Compliance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0007\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"PAYROLL_COMPLIANCE\",\n  \"capabilityName\": \"Payroll Compliance\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Payroll\",\n  \"userprompt\": \"Execute Payroll Compliance in ANALYZE_ONLY mode for sample AIOICEngine testing. Check payroll operations against policies, cutoffs, jurisdiction rules, and approvals.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ComplianceAgent\",\n    \"expectedTools\": [\n      \"SearchPayrollKnowledgeBaseTool\",\n      \"CreateComplianceFindingTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payroll Audit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0008\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"PAYROLL_AUDIT\",\n  \"capabilityName\": \"Payroll Audit\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Payroll\",\n  \"userprompt\": \"Execute Payroll Audit in ANALYZE_ONLY mode for sample AIOICEngine testing. Generate audit evidence, control summary, and approval trail.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"AuditAgent\",\n    \"expectedTools\": [\n      \"CreateAuditReportTool\",\n      \"GetApprovalHistoryTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OIC Mapping Generation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0009\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"OIC_MAPPING_GENERATION\",\n  \"capabilityName\": \"OIC Mapping Generation\",\n  \"riskLevel\": \"DRAFT\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute OIC Mapping Generation in CREATE_DRAFT mode for sample AIOICEngine testing. Generate mapping recommendations and transformation logic from source/target schemas.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MappingAgent\",\n    \"expectedTools\": [\n      \"GetSchemaMetadataTool\",\n      \"GenerateMappingSpecTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OIC Fault Remediation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0010\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"OIC_FAULT_REMEDIATION\",\n  \"capabilityName\": \"OIC Fault Remediation\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute OIC Fault Remediation in ANALYZE_ONLY mode for sample AIOICEngine testing. Classify failed OIC instances and recommend fixes.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ExceptionAgent\",\n    \"expectedTools\": [\n      \"GetOICFaultTool\",\n      \"SearchRunbookTool\",\n      \"RecommendFixTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OIC Lookup Optimization",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0011\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"OIC_LOOKUP_OPTIMIZATION\",\n  \"capabilityName\": \"OIC Lookup Optimization\",\n  \"riskLevel\": \"DRAFT\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute OIC Lookup Optimization in CREATE_DRAFT mode for sample AIOICEngine testing. Detect unused, duplicate, stale, or inconsistent lookup entries and suggest cleanup.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MappingAgent\",\n    \"expectedTools\": [\n      \"RetrieveLookupsTool\",\n      \"AnalyzeLookupUsageTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Processing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0012\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"EVENT_PROCESSING\",\n  \"capabilityName\": \"Event Processing\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Event Processing in ANALYZE_ONLY mode for sample AIOICEngine testing. Process Fusion/OIC events and trigger AI workflows.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MonitoringAgent\",\n    \"expectedTools\": [\n      \"ReceiveEventTool\",\n      \"ClassifyEventTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheduled Integration Execution",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0013\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"SCHEDULED_INTEGRATION_EXECUTION\",\n  \"capabilityName\": \"Scheduled Integration Execution\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Scheduled Integration Execution in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Run scheduled control workflows and monitor outputs.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MonitoringAgent\",\n    \"expectedTools\": [\n      \"SubmitScheduledIntegrationTool\",\n      \"MonitorScheduleTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integration Retry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0014\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"INTEGRATION_RETRY\",\n  \"capabilityName\": \"Integration Retry\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Integration Retry in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Retry or reprocess failed OIC integration instances when policy allows.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ExceptionAgent\",\n    \"expectedTools\": [\n      \"RetryIntegrationTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autonomous Recovery",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0015\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"AUTONOMOUS_RECOVERY\",\n  \"capabilityName\": \"Autonomous Recovery\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Autonomous Recovery in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Apply pre-approved low-risk fixes and rerun failed flows.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ExceptionAgent\",\n    \"expectedTools\": [\n      \"ApplyRemediationTool\",\n      \"RetryIntegrationTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Data Migration Execution",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0016\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"DATA_MIGRATION_EXECUTION\",\n  \"capabilityName\": \"Data Migration Execution\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Data Migration Execution in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Execute controlled HDL/FBDI/data migration workflows.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MigrationAgent\",\n    \"expectedTools\": [\n      \"LoadHDLFileTool\",\n      \"LoadFBDIFileTool\",\n      \"MonitorDataLoadTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Configuration Migration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0017\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"CONFIGURATION_MIGRATION\",\n  \"capabilityName\": \"Configuration Migration\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Configuration Migration in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Migrate OIC packages, lookups, connections configuration, schedules, and environment-specific values.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MigrationAgent\",\n    \"expectedTools\": [\n      \"ImportPackageTool\",\n      \"UpdateLookupTool\",\n      \"ActivateIntegrationTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Security Migration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0018\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"SECURITY_MIGRATION\",\n  \"capabilityName\": \"Security Migration\",\n  \"riskLevel\": \"CRITICAL\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Security Migration in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Migrate roles, access policies, certificates, and credential placeholders with approvals.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MigrationAgent\",\n    \"expectedTools\": [\n      \"CreateSecurityMigrationPlanTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Testing Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0019\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"TESTING_WORKFLOW\",\n  \"capabilityName\": \"Testing Workflow\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Testing Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Run smoke, regression, contract, and agent behavior tests.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ValidationAgent\",\n    \"expectedTools\": [\n      \"RunPostmanCollectionTool\",\n      \"RunPytestSuiteTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Release Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0020\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"RELEASE_WORKFLOW\",\n  \"capabilityName\": \"Release Workflow\",\n  \"riskLevel\": \"DRAFT\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Release Workflow in CREATE_DRAFT mode for sample AIOICEngine testing. Generate release plan, pre-checks, deployment steps, and go/no-go summary.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ReleaseAgent\",\n    \"expectedTools\": [\n      \"CreateReleasePlanTool\",\n      \"CreateReleaseNotesTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Evaluation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0021\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"AGENT_EVALUATION\",\n  \"capabilityName\": \"Agent Evaluation\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Agent Evaluation in ANALYZE_ONLY mode for sample AIOICEngine testing. Score agent decisions against expected outputs and safety policies.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ReleaseAgent\",\n    \"expectedTools\": [\n      \"EvaluateAgentRunTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Governance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0022\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"AGENT_GOVERNANCE\",\n  \"capabilityName\": \"Agent Governance\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Agent Governance in ANALYZE_ONLY mode for sample AIOICEngine testing. Enforce policies for tools, modes, approvals, logging, and sensitive data.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ComplianceAgent\",\n    \"expectedTools\": [\n      \"EvaluateGovernancePolicyTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Escalation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0023\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"AI_ESCALATION\",\n  \"capabilityName\": \"AI Escalation\",\n  \"riskLevel\": \"DRAFT\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute AI Escalation in CREATE_DRAFT mode for sample AIOICEngine testing. Escalate low confidence, high risk, or policy conflicts to human owners.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"AIOICRouterAgent\",\n    \"expectedTools\": [\n      \"CreateEscalationTool\",\n      \"NotifyOwnerTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human-in-the-loop Approval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0024\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"HUMAN_IN_THE_LOOP_APPROVAL\",\n  \"capabilityName\": \"Human-in-the-loop Approval\",\n  \"riskLevel\": \"DRAFT\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Human-in-the-loop Approval in CREATE_DRAFT mode for sample AIOICEngine testing. Create approval requests with evidence and block writes until approved.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"HITLApprovalAgent\",\n    \"expectedTools\": [\n      \"CreateApprovalTaskTool\",\n      \"ReadApprovalDecisionTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Executive Copilot Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0025\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"EXECUTIVE_COPILOT_WORKFLOW\",\n  \"capabilityName\": \"Executive Copilot Workflow\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Executive Copilot Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Generate executive summaries for payroll, release, incidents, and risk.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"AIOICRouterAgent\",\n    \"expectedTools\": [\n      \"GenerateExecutiveSummaryTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Retrieval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0026\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"KNOWLEDGE_RETRIEVAL\",\n  \"capabilityName\": \"Knowledge Retrieval\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Knowledge Retrieval in ANALYZE_ONLY mode for sample AIOICEngine testing. Search graph and document knowledge sources for relevant context.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"KnowledgeAgent\",\n    \"expectedTools\": [\n      \"KnowledgeGraphSearchTool\",\n      \"KnowledgeBaseSearchTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "RAG Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0027\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"RAG_QUERY\",\n  \"capabilityName\": \"RAG Query\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute RAG Query in ANALYZE_ONLY mode for sample AIOICEngine testing. Run semantic, text, and hybrid RAG queries for policies, runbooks, mappings, and fault history.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"KnowledgeAgent\",\n    \"expectedTools\": [\n      \"RAGQueryTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Observability Workflow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0028\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"OBSERVABILITY_WORKFLOW\",\n  \"capabilityName\": \"Observability Workflow\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Observability Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Collect telemetry, correlation ids, tool calls, latency, logs, and health status.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"MonitoringAgent\",\n    \"expectedTools\": [\n      \"CollectTelemetryTool\",\n      \"CreateObservabilityReportTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Root Cause Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0029\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"ROOT_CAUSE_ANALYSIS\",\n  \"capabilityName\": \"Root Cause Analysis\",\n  \"riskLevel\": \"READ_ONLY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Root Cause Analysis in ANALYZE_ONLY mode for sample AIOICEngine testing. Use graph, RAG, logs, and history to determine likely root cause.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ExceptionAgent\",\n    \"expectedTools\": [\n      \"AnalyzeRootCauseTool\",\n      \"SearchSimilarFaultsTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Self-Healing Operations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{AIOIC_RUNTIME_URL}}",
+          "host": [
+            "{{AIOIC_RUNTIME_URL}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"AIOIC-REQ-0030\",\n  \"conversationId\": \"AIOIC-CONV-SMOKE-001\",\n  \"capabilityCode\": \"SELF_HEALING_OPERATIONS\",\n  \"capabilityName\": \"Self-Healing Operations\",\n  \"riskLevel\": \"WRITE_RISK\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"sourceSystem\": \"Oracle Fusion Apps\",\n  \"targetSystem\": \"Oracle Integration Cloud\",\n  \"businessObject\": \"Integration\",\n  \"userprompt\": \"Execute Self-Healing Operations in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Combine monitoring, RCA, approved remediation, retry, and reporting.\",\n  \"payload\": {\n    \"sample\": true,\n    \"primaryAgent\": \"ExceptionAgent\",\n    \"expectedTools\": [\n      \"ApplyRemediationTool\",\n      \"RetryIntegrationTool\",\n      \"CreateClosureReportTool\"\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status present\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

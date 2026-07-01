@@ -1,0 +1,21 @@
+{
+  "agent_name": "CX_CONFIGURE_PRICE_QUOTE_CPQ_AGENT",
+  "application": "CX",
+  "group": "Sales",
+  "module": "Configure Price Quote CPQ",
+  "endpoint": "/agent/fusion/cx/configure_price_quote_cpq/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

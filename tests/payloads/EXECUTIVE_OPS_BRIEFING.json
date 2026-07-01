@@ -1,0 +1,11 @@
+{
+  "requestId": "EXECUTIVE_OPS_BRIEFING-REQ-1001",
+  "capabilityCode": "EXECUTIVE_OPS_BRIEFING",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Generate executive summaries for operational health, risks, exceptions, and recommended actions.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

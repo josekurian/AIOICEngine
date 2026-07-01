@@ -1,0 +1,171 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine API
+  version: 1.0.0
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/AIOICENGINE_AGENT_WRAPPER/1.0
+paths:
+  /agent/aioic/run:
+    post:
+      summary: Execute an AIOICEngine AI automation capability
+      operationId: runAIOICEngine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [capabilityCode, userprompt]
+              properties:
+                requestId: { type: string }
+                conversationId: { type: string }
+                capabilityCode:
+                  type: string
+                  enum:
+                    - CX_PHASE2_FOUNDATION_RUNTIME
+                    - CX_WORKFLOW_RUNTIME
+                    - CX_APPROVAL_RUNTIME
+                    - CX_OBSERVABILITY_RUNTIME
+                    - DISCOVERY_WORKFLOW
+                    - METADATA_INGESTION
+                    - KNOWLEDGE_GRAPH_POPULATION
+                    - AGENT_COLLABORATION
+                    - PAYROLL_VALIDATION
+                    - PAYROLL_RECONCILIATION
+                    - PAYROLL_COMPLIANCE
+                    - PAYROLL_AUDIT
+                    - OIC_MAPPING_GENERATION
+                    - OIC_FAULT_REMEDIATION
+                    - OIC_LOOKUP_OPTIMIZATION
+                    - EVENT_PROCESSING
+                    - SCHEDULED_INTEGRATION_EXECUTION
+                    - INTEGRATION_RETRY
+                    - AUTONOMOUS_RECOVERY
+                    - DATA_MIGRATION_EXECUTION
+                    - CONFIGURATION_MIGRATION
+                    - SECURITY_MIGRATION
+                    - TESTING_WORKFLOW
+                    - RELEASE_WORKFLOW
+                    - AGENT_EVALUATION
+                    - AGENT_GOVERNANCE
+                    - AI_ESCALATION
+                    - HUMAN_IN_THE_LOOP_APPROVAL
+                    - EXECUTIVE_COPILOT_WORKFLOW
+                    - KNOWLEDGE_RETRIEVAL
+                    - RAG_QUERY
+                    - OBSERVABILITY_WORKFLOW
+                    - ROOT_CAUSE_ANALYSIS
+                    - SELF_HEALING_OPERATIONS
+                    - INVOICE_INTAKE_AUTOMATION
+                    - INVOICE_OCR_EXTRACTION
+                    - SUPPLIER_IDENTITY_VALIDATION
+                    - PURCHASE_ORDER_MATCHING
+                    - RECEIPT_ACCRUAL_RECONCILIATION
+                    - DUPLICATE_INVOICE_DETECTION
+                    - TAX_VALIDATION_AUTOMATION
+                    - PAYMENT_TERMS_OPTIMIZATION
+                    - INVOICE_EXCEPTION_TRIAGE
+                    - APPROVAL_ROUTING_AUTOMATION
+                    - GL_CODING_RECOMMENDATION
+                    - SPEND_POLICY_COMPLIANCE
+                    - FRAUD_RISK_SCORING
+                    - CONTRACT_COMPLIANCE_VALIDATION
+                    - CASH_FORECAST_IMPACT_ANALYSIS
+                    - SUPPLIER_STATEMENT_RECONCILIATION
+                    - CREDIT_MEMO_MATCHING
+                    - PAYMENT_HOLD_REVIEW
+                    - INVOICE_POSTING_READINESS
+                    - AP_CLOSE_READINESS
+                    - VENDOR_ONBOARDING_AUTOMATION
+                    - SUPPLIER_BANK_CHANGE_REVIEW
+                    - EXPENSE_RECEIPT_AUDIT
+                    - TRAVEL_EXPENSE_POLICY_VALIDATION
+                    - PROCUREMENT_REQUISITION_VALIDATION
+                    - SOURCING_EVENT_ANALYSIS
+                    - CONTRACT_CLAUSE_REVIEW
+                    - ORDER_TO_CASH_COLLECTIONS
+                    - CUSTOMER_CREDIT_RISK_REVIEW
+                    - CASH_APPLICATION_AUTOMATION
+                    - REVENUE_RECOGNITION_VALIDATION
+                    - PROJECT_COSTING_VALIDATION
+                    - PROJECT_BILLING_READINESS
+                    - PRIMAVERA_SCHEDULE_RISK_REVIEW
+                    - INVENTORY_REPLENISHMENT_ANALYSIS
+                    - DEMAND_FORECAST_EXCEPTION_ANALYSIS
+                    - MANUFACTURING_WORK_ORDER_READINESS
+                    - QUALITY_INSPECTION_TRIAGE
+                    - MAINTENANCE_WORK_ORDER_PRIORITIZATION
+                    - HCM_DOCUMENT_INTAKE
+                    - PAYROLL_ANOMALY_DETECTION
+                    - BENEFITS_ELIGIBILITY_REVIEW
+                    - RECRUITING_SCREENING_ASSIST
+                    - EMPLOYEE_HELP_DESK_TRIAGE
+                    - OIC_FAULT_PREDICTION
+                    - OIC_MAPPING_COPILOT
+                    - DATA_QUALITY_STEWARD
+                    - AUDIT_EVIDENCE_AUTOMATION
+                    - POLICY_CHANGE_IMPACT_ANALYSIS
+                    - EXECUTIVE_OPS_BRIEFING
+                mode:
+                  type: string
+                  enum: [ANALYZE_ONLY, SUGGEST_ACTION, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]
+                sourceSystem: { type: string }
+                targetSystem: { type: string }
+                businessObject: { type: string }
+                userprompt: { type: string }
+                payload: { type: object }
+              example:
+                requestId: CX-PHASE2-RUNTIME-REQ-0001
+                conversationId: CX-PHASE2-CONV-0001
+                capabilityCode: AGENT_COLLABORATION
+                mode: ANALYZE_ONLY
+                sourceSystem: Oracle Fusion Cloud CX
+                targetSystem: AIOICEngine CX Runtime
+                businessObject: Lead
+                userprompt: Route the lead intake workflow through the CX Phase 2 runtime.
+                payload:
+                  scope: cx_phase2_runtime
+                  workflowId: CX-WF-001
+                  sourceObjectId: LEAD-DRYRUN-0001
+                  customerId: ACCT-DRYRUN-0001
+                  requestedAction: Analyze lead intake and recommend next action
+      responses:
+        '200':
+          description: AIOICEngine result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId: { type: string }
+                  conversationId: { type: string }
+                  capabilityCode: { type: string }
+                  status: { type: string }
+                  summary: { type: string }
+                  recommendedNextAction: { type: string }
+                  approvalRequired: { type: boolean }
+                  evidence:
+                    type: array
+                    items: { type: object }
+                  agentActions:
+                    type: array
+                    items: { type: string }
+                  route:
+                    type: object
+                    properties:
+                      workflowId: { type: string }
+                      workflowName: { type: string }
+                      agentId: { type: string }
+                      agentName: { type: string }
+                      supervisorWorkspace: { type: string }
+                      primaryOicTools:
+                        type: array
+                        items: { type: string }
+                  policyDecision:
+                    type: object
+                    properties:
+                      decision: { type: string }
+                      approvalRequired: { type: boolean }
+                      blocked: { type: boolean }
+                      recommendedNextAction: { type: string }
+                  approvalId: { type: string }

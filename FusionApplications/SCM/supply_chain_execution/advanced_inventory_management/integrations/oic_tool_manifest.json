@@ -1,0 +1,21 @@
+{
+  "module": "Advanced Inventory Management",
+  "application": "SCM",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "SCM_ADVANCED_INVENTORY_MANAGEMENT_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/scm/advanced_inventory_management/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

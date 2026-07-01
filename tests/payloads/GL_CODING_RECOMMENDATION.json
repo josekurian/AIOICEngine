@@ -1,0 +1,11 @@
+{
+  "requestId": "GL_CODING_RECOMMENDATION-REQ-1001",
+  "capabilityCode": "GL_CODING_RECOMMENDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Recommend invoice distributions, GL code combinations, project/task coding, and allocation splits.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

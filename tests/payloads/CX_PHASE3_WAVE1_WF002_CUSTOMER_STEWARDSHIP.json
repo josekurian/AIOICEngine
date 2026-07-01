@@ -1,0 +1,26 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-002",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 Customer Stewardship",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Sales",
+  "targetSystem": "Oracle Fusion Service",
+  "businessObject": "Account",
+  "userprompt": "Dry-run customer master stewardship through CX-OIC-002.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-002",
+    "sourceObjectId": "ACCT-WAVE1-002",
+    "customerId": "ACCT-WAVE1-002",
+    "requestedAction": "Analyze customer duplicate and survivorship readiness",
+    "correlationId": "CX-CORR-PHASE3-WF002",
+    "integrationPayload": {
+      "accountName": "Example Industrial",
+      "primaryContactEmail": "ops@example.com",
+      "sourceSystem": "Oracle Sales",
+      "sourceObjectId": "ACCT-WAVE1-002"
+    }
+  }
+}

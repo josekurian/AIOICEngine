@@ -1,0 +1,35 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-004",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 CPQ Quote Draft",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Sales",
+  "targetSystem": "Oracle CPQ",
+  "businessObject": "Opportunity",
+  "userprompt": "Dry-run opportunity to CPQ quote draft and approval package.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-004",
+    "sourceObjectId": "OPTY-WAVE1-004",
+    "customerId": "ACCT-WAVE1-004",
+    "requestedAction": "Create CPQ quote draft",
+    "correlationId": "CX-CORR-PHASE3-WF004",
+    "integrationPayload": {
+      "opportunityId": "OPTY-WAVE1-004",
+      "accountNumber": "ACCT-WAVE1-004",
+      "currency": "USD",
+      "lineItems": [
+        {
+          "itemNumber": "POWER-SERVICE-001",
+          "quantity": 1,
+          "unitPrice": 1000
+        }
+      ],
+      "quoteId": "QUOTE-WAVE1-004",
+      "approvalReason": "Standard approval packet dry run",
+      "quoteTotal": 1000
+    }
+  }
+}

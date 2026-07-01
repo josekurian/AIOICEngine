@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "HCM_WORKFORCE_LIFECYCLE_MANAGEMENT_AGENT",
+  "module": "Workforce Lifecycle Management",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

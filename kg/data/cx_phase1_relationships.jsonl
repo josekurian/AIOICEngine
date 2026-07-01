@@ -1,0 +1,79 @@
+{"from": "CX-WF-001", "source": "cx_phase1_discovery", "to": "CX-AGT-001", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-001", "source": "cx_phase1_discovery", "to": "CX-OIC-001", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-001", "source": "cx_phase1_discovery", "to": "CX-OIC-002", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-002", "source": "cx_phase1_discovery", "to": "CX-AGT-002", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-002", "source": "cx_phase1_discovery", "to": "CX-OIC-002", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-002", "source": "cx_phase1_discovery", "to": "CX-OIC-017", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-003", "source": "cx_phase1_discovery", "to": "CX-AGT-003", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-003", "source": "cx_phase1_discovery", "to": "CX-OIC-001", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-003", "source": "cx_phase1_discovery", "to": "CX-OIC-016", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-004", "source": "cx_phase1_discovery", "to": "CX-AGT-004", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-004", "source": "cx_phase1_discovery", "to": "CX-OIC-003", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-004", "source": "cx_phase1_discovery", "to": "CX-OIC-004", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-005", "source": "cx_phase1_discovery", "to": "CX-AGT-005", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-005", "source": "cx_phase1_discovery", "to": "CX-OIC-005", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-005", "source": "cx_phase1_discovery", "to": "CX-OIC-006", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-006", "source": "cx_phase1_discovery", "to": "CX-AGT-006", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-006", "source": "cx_phase1_discovery", "to": "CX-OIC-006", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-006", "source": "cx_phase1_discovery", "to": "CX-OIC-016", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-007", "source": "cx_phase1_discovery", "to": "CX-AGT-007", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-007", "source": "cx_phase1_discovery", "to": "CX-OIC-007", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-007", "source": "cx_phase1_discovery", "to": "CX-OIC-013", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-008", "source": "cx_phase1_discovery", "to": "CX-AGT-008", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-008", "source": "cx_phase1_discovery", "to": "CX-OIC-008", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-008", "source": "cx_phase1_discovery", "to": "CX-OIC-007", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-009", "source": "cx_phase1_discovery", "to": "CX-AGT-009", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-009", "source": "cx_phase1_discovery", "to": "CX-OIC-009", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-009", "source": "cx_phase1_discovery", "to": "CX-OIC-007", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-010", "source": "cx_phase1_discovery", "to": "CX-AGT-010", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-010", "source": "cx_phase1_discovery", "to": "CX-OIC-010", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-010", "source": "cx_phase1_discovery", "to": "CX-OIC-011", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-011", "source": "cx_phase1_discovery", "to": "CX-AGT-011", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-011", "source": "cx_phase1_discovery", "to": "CX-OIC-010", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-011", "source": "cx_phase1_discovery", "to": "CX-OIC-008", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-012", "source": "cx_phase1_discovery", "to": "CX-AGT-012", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-012", "source": "cx_phase1_discovery", "to": "CX-OIC-012", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-012", "source": "cx_phase1_discovery", "to": "CX-OIC-009", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-013", "source": "cx_phase1_discovery", "to": "CX-AGT-013", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-013", "source": "cx_phase1_discovery", "to": "CX-OIC-013", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-013", "source": "cx_phase1_discovery", "to": "CX-OIC-008", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-014", "source": "cx_phase1_discovery", "to": "CX-AGT-014", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-014", "source": "cx_phase1_discovery", "to": "CX-OIC-014", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-014", "source": "cx_phase1_discovery", "to": "CX-OIC-001", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-015", "source": "cx_phase1_discovery", "to": "CX-AGT-015", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-015", "source": "cx_phase1_discovery", "to": "CX-OIC-015", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-015", "source": "cx_phase1_discovery", "to": "CX-OIC-006", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-016", "source": "cx_phase1_discovery", "to": "CX-AGT-016", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-016", "source": "cx_phase1_discovery", "to": "CX-OIC-016", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-016", "source": "cx_phase1_discovery", "to": "CX-OIC-006", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-017", "source": "cx_phase1_discovery", "to": "CX-AGT-017", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-017", "source": "cx_phase1_discovery", "to": "CX-OIC-017", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-017", "source": "cx_phase1_discovery", "to": "CX-OIC-002", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-018", "source": "cx_phase1_discovery", "to": "CX-AGT-018", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-018", "source": "cx_phase1_discovery", "to": "CX-OIC-018", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-018", "source": "cx_phase1_discovery", "to": "CX-OIC-003", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-019", "source": "cx_phase1_discovery", "to": "CX-AGT-019", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-019", "source": "cx_phase1_discovery", "to": "CX-OIC-019", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-019", "source": "cx_phase1_discovery", "to": "CX-OIC-001", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-WF-020", "source": "cx_phase1_discovery", "to": "CX-AGT-020", "type": "OWNED_BY_AGENT"}
+{"from": "CX-WF-020", "source": "cx_phase1_discovery", "to": "CX-OIC-020", "type": "USES_OIC_INTEGRATION"}
+{"from": "CX-AGT-001", "source": "cx_phase1_discovery", "to": "Sales Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-002", "source": "cx_phase1_discovery", "to": "Data Governance Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-003", "source": "cx_phase1_discovery", "to": "Sales Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-004", "source": "cx_phase1_discovery", "to": "CPQ Commerce Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-005", "source": "cx_phase1_discovery", "to": "CPQ Commerce Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-006", "source": "cx_phase1_discovery", "to": "CX Operations Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-007", "source": "cx_phase1_discovery", "to": "Service Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-008", "source": "cx_phase1_discovery", "to": "Service Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-009", "source": "cx_phase1_discovery", "to": "Service Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-010", "source": "cx_phase1_discovery", "to": "Field Service Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-011", "source": "cx_phase1_discovery", "to": "Field Service Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-012", "source": "cx_phase1_discovery", "to": "Subscription Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-013", "source": "cx_phase1_discovery", "to": "Service Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-014", "source": "cx_phase1_discovery", "to": "Partner Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-015", "source": "cx_phase1_discovery", "to": "Sales Performance Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-016", "source": "cx_phase1_discovery", "to": "Executive CX Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-017", "source": "cx_phase1_discovery", "to": "Data Governance Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-018", "source": "cx_phase1_discovery", "to": "CPQ Commerce Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-019", "source": "cx_phase1_discovery", "to": "Marketing Workspace Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}
+{"from": "CX-AGT-020", "source": "cx_phase1_discovery", "to": "Integration Operations Supervisor", "type": "GOVERNED_BY_SUPERVISOR"}

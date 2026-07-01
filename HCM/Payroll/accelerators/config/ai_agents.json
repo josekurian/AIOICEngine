@@ -1,0 +1,37 @@
+{
+  "agents": [
+    {
+      "name": "HCM Payroll Accelerator Agent",
+      "identifier": "HCM_PAYROLL_ACCELERATOR_AGENT",
+      "pattern": "PlanAndExecute",
+      "tools": [
+        "PayrollValidationTools",
+        "PayrollReconciliationTools",
+        "PayrollRagTools",
+        "OICMonitoringTools",
+        "HumanApprovalTools"
+      ],
+      "guardrails": [
+        "Mask employee personal data in summaries",
+        "Require approval for write-risk payroll actions",
+        "Never update bank/tax/garnishment data autonomously",
+        "Use correlation IDs for all tool calls"
+      ]
+    },
+    {
+      "name": "Payroll Fault Remediation Agent",
+      "identifier": "PAYROLL_FAULT_REMEDIATION_AGENT",
+      "pattern": "ReAct",
+      "tools": [
+        "OICInstanceSearch",
+        "FaultPatternSearch",
+        "RetryIntegration",
+        "HumanApproval"
+      ],
+      "guardrails": [
+        "Auto retry only idempotent integrations",
+        "Do not alter mappings or lookups without approval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "moduleCode": "TALENT_REVIEW",
+  "nodes": [
+    {
+      "label": "TalentReviews",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "TalentPools",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "SuccessionPlans",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "PotentialRatings",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "RiskofLoss",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Readiness",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

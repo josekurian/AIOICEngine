@@ -1,0 +1,31 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-019",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Marketing Feedback",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Marketing",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "CampaignFeedback",
+  "userprompt": "Dry-run campaign response to sales action.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-019",
+    "sourceObjectId": "CMP-WAVE3-019",
+    "customerId": "ACCT-WAVE3-019",
+    "requestedAction": "campaign feedback sync",
+    "correlationId": "CX-CORR-PHASE5-WF019",
+    "integrationPayload": {
+      "campaignId": "CMP-WAVE3-019",
+      "contactEmail": "campaign@example.com",
+      "engagementScore": 87,
+      "responseDate": "2026-07-15",
+      "leadSource": "Campaign",
+      "email": "campaign@example.com",
+      "companyName": "Example Industrial",
+      "firstName": "Morgan",
+      "lastName": "Marketing"
+    }
+  }
+}

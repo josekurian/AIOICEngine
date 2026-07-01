@@ -1,0 +1,11 @@
+{
+  "requestId": "CONTRACT_CLAUSE_REVIEW-REQ-1001",
+  "capabilityCode": "CONTRACT_CLAUSE_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Extract clauses, detect risks, map obligations, and prepare review summaries.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

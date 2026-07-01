@@ -1,0 +1,1256 @@
+{
+  "version": "1.0",
+  "phase": "Phase 6 - Agent and Assistant Enablement",
+  "status": "DRY_RUN_AGENT_CONFIG_READY",
+  "supervisorWorkspaceAgents": [
+    {
+      "id": "CX-SUP-001",
+      "name": "CX Automation Supervisor",
+      "scope": "Top-level routing across all CX agents and workflows",
+      "decisionsOwned": "Selects agent/workflow, mode, approval policy, and escalation path."
+    },
+    {
+      "id": "CX-SUP-002",
+      "name": "Sales Workspace Supervisor",
+      "scope": "Leads, accounts, contacts, opportunities, customer 360, sales actions",
+      "decisionsOwned": "Controls sales-facing draft actions and opportunity/lead recommendations."
+    },
+    {
+      "id": "CX-SUP-003",
+      "name": "Service Workspace Supervisor",
+      "scope": "Service requests, knowledge, entitlement, digital service, case resolution",
+      "decisionsOwned": "Controls response drafting, case routing, entitlement checks, and customer communications."
+    },
+    {
+      "id": "CX-SUP-004",
+      "name": "CPQ Commerce Supervisor",
+      "scope": "CPQ quotes, approvals, commerce handoff, order conversion",
+      "decisionsOwned": "Controls quote drafts, pricing/configuration validation, and quote-to-order handoff."
+    },
+    {
+      "id": "CX-SUP-005",
+      "name": "Field Service Supervisor",
+      "scope": "Dispatch, activities, technician context, parts dependencies",
+      "decisionsOwned": "Controls work-order handoff, appointment updates, parts exceptions, and field resolution updates."
+    },
+    {
+      "id": "CX-SUP-006",
+      "name": "Data Governance Supervisor",
+      "scope": "Customer master, duplicates, survivorship, customer 360 quality",
+      "decisionsOwned": "Controls stewarded merges, data corrections, lineage, and data-quality exception routing."
+    },
+    {
+      "id": "CX-SUP-007",
+      "name": "Integration Operations Supervisor",
+      "scope": "OIC health, fault handling, retry, replay, release readiness",
+      "decisionsOwned": "Controls retry/reprocess policy, incident evidence, and operational remediation."
+    },
+    {
+      "id": "CX-SUP-008",
+      "name": "Executive CX Supervisor",
+      "scope": "Customer/account summaries, pipeline/service risk, adoption metrics",
+      "decisionsOwned": "Controls executive summaries, risk briefs, and cross-suite CX insights."
+    }
+  ],
+  "agents": [
+    {
+      "id": "CX-AGT-001",
+      "name": "Lead Qualification Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Sales Workspace Supervisor",
+      "workflowId": "CX-WF-001",
+      "workflowName": "Lead Intake to Qualified Opportunity",
+      "assistant": {
+        "name": "Sales Rep Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Lead Enrichment Sub-Agent",
+          "purpose": "Performs specialized lead enrichment checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Duplicate Check Sub-Agent",
+          "purpose": "Performs specialized duplicate check checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXLeadCaptureAndEnrichmentTool",
+        "CXAccountContactMasterSyncTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_001_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-002",
+      "name": "Account Contact Steward Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Data Governance Supervisor",
+      "workflowId": "CX-WF-002",
+      "workflowName": "Customer Master Stewardship",
+      "assistant": {
+        "name": "Data Steward Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Customer Match Sub-Agent",
+          "purpose": "Performs specialized customer match checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Survivorship Sub-Agent",
+          "purpose": "Performs specialized survivorship checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXAccountContactMasterSyncTool",
+        "CXDataQualityDuplicateResolutionTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_002_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-003",
+      "name": "Opportunity Architect Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Sales Workspace Supervisor",
+      "workflowId": "CX-WF-003",
+      "workflowName": "Opportunity Health Review",
+      "assistant": {
+        "name": "Sales Manager Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Opportunity Health Sub-Agent",
+          "purpose": "Performs specialized opportunity health checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Product Fit Sub-Agent",
+          "purpose": "Performs specialized product fit checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXLeadCaptureAndEnrichmentTool",
+        "CXCustomer360AggregationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_003_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-004",
+      "name": "CPQ Quote Builder Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "CPQ Commerce Supervisor",
+      "workflowId": "CX-WF-004",
+      "workflowName": "Opportunity to CPQ Quote Draft",
+      "assistant": {
+        "name": "CPQ Specialist Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Configuration Sub-Agent",
+          "purpose": "Performs specialized configuration checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Pricing Sub-Agent",
+          "purpose": "Performs specialized pricing checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXOpportunityToCPQQuoteTool",
+        "CXCPQApprovalDocumentTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_004_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-005",
+      "name": "Quote to Order Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "CPQ Commerce Supervisor",
+      "workflowId": "CX-WF-005",
+      "workflowName": "Approved Quote to ERP Order",
+      "assistant": {
+        "name": "Order Desk Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Order Mapping Sub-Agent",
+          "purpose": "Performs specialized order mapping checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "ERP Validation Sub-Agent",
+          "purpose": "Performs specialized erp validation checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXQuoteToERPOrderTool",
+        "CXOrderShipmentInvoiceVisibilityTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_005_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-006",
+      "name": "Order Visibility Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "CX Operations Supervisor",
+      "workflowId": "CX-WF-006",
+      "workflowName": "Order and Invoice Answering",
+      "assistant": {
+        "name": "Account Team Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Order Status Sub-Agent",
+          "purpose": "Performs specialized order status checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Invoice Summary Sub-Agent",
+          "purpose": "Performs specialized invoice summary checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXOrderShipmentInvoiceVisibilityTool",
+        "CXCustomer360AggregationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_006_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-007",
+      "name": "Service Intake Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Service Workspace Supervisor",
+      "workflowId": "CX-WF-007",
+      "workflowName": "Omnichannel Service Intake",
+      "assistant": {
+        "name": "Service Rep Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Case Classification Sub-Agent",
+          "purpose": "Performs specialized case classification checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Priority Routing Sub-Agent",
+          "purpose": "Performs specialized priority routing checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXServiceRequestIntakeClassificationTool",
+        "CXDigitalCustomerServiceDeflectionTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_007_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-008",
+      "name": "Knowledge Resolution Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Service Workspace Supervisor",
+      "workflowId": "CX-WF-008",
+      "workflowName": "Knowledge-Assisted Resolution",
+      "assistant": {
+        "name": "Service Rep Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Knowledge Retrieval Sub-Agent",
+          "purpose": "Performs specialized knowledge retrieval checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Response Draft Sub-Agent",
+          "purpose": "Performs specialized response draft checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXKnowledgeRecommendationResponseTool",
+        "CXServiceRequestIntakeClassificationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_008_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-009",
+      "name": "Entitlement Validation Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Service Workspace Supervisor",
+      "workflowId": "CX-WF-009",
+      "workflowName": "Entitlement-Aware Case Routing",
+      "assistant": {
+        "name": "Entitlement Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Contract Lookup Sub-Agent",
+          "purpose": "Performs specialized contract lookup checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Warranty Sub-Agent",
+          "purpose": "Performs specialized warranty checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXEntitlementWarrantyVerificationTool",
+        "CXServiceRequestIntakeClassificationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_009_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-010",
+      "name": "Field Dispatch Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Field Service Supervisor",
+      "workflowId": "CX-WF-010",
+      "workflowName": "Service to Field Dispatch",
+      "assistant": {
+        "name": "Dispatcher Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Scheduling Sub-Agent",
+          "purpose": "Performs specialized scheduling checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Technician Context Sub-Agent",
+          "purpose": "Performs specialized technician context checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXFieldServiceDispatchSyncTool",
+        "CXPartsAvailabilityReservationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_010_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-011",
+      "name": "Service Parts Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Field Service Supervisor",
+      "workflowId": "CX-WF-011",
+      "workflowName": "Field Visit Completion to Resolution",
+      "assistant": {
+        "name": "Parts Coordinator Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Inventory Check Sub-Agent",
+          "purpose": "Performs specialized inventory check checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Reservation Sub-Agent",
+          "purpose": "Performs specialized reservation checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXFieldServiceDispatchSyncTool",
+        "CXKnowledgeRecommendationResponseTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_011_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-012",
+      "name": "Subscription Renewal Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Subscription Supervisor",
+      "workflowId": "CX-WF-012",
+      "workflowName": "Subscription Activation and Renewal",
+      "assistant": {
+        "name": "Renewal Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Renewal Risk Sub-Agent",
+          "purpose": "Performs specialized renewal risk checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Billing Readiness Sub-Agent",
+          "purpose": "Performs specialized billing readiness checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXSubscriptionActivationRenewalTool",
+        "CXEntitlementWarrantyVerificationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_012_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-013",
+      "name": "Digital Customer Service Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Service Workspace Supervisor",
+      "workflowId": "CX-WF-013",
+      "workflowName": "Self-Service Case Deflection",
+      "assistant": {
+        "name": "Customer Self-Service Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Deflection Sub-Agent",
+          "purpose": "Performs specialized deflection checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Escalation Sub-Agent",
+          "purpose": "Performs specialized escalation checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXDigitalCustomerServiceDeflectionTool",
+        "CXKnowledgeRecommendationResponseTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_013_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-014",
+      "name": "Partner Deal Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Partner Workspace Supervisor",
+      "workflowId": "CX-WF-014",
+      "workflowName": "Partner Deal Registration",
+      "assistant": {
+        "name": "Partner Manager Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Deal Conflict Sub-Agent",
+          "purpose": "Performs specialized deal conflict checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Channel Routing Sub-Agent",
+          "purpose": "Performs specialized channel routing checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXPartnerDealRegistrationPRMSyncTool",
+        "CXLeadCaptureAndEnrichmentTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_014_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-015",
+      "name": "Incentive Credit Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Sales Performance Supervisor",
+      "workflowId": "CX-WF-015",
+      "workflowName": "Sales Credit and Incentive Exception Review",
+      "assistant": {
+        "name": "Compensation Analyst Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Credit Rule Sub-Agent",
+          "purpose": "Performs specialized credit rule checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Attainment Sub-Agent",
+          "purpose": "Performs specialized attainment checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXIncentiveCompensationCreditFeedTool",
+        "CXOrderShipmentInvoiceVisibilityTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_015_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-016",
+      "name": "Customer 360 Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Executive CX Supervisor",
+      "workflowId": "CX-WF-016",
+      "workflowName": "Customer 360 Briefing",
+      "assistant": {
+        "name": "Account Executive Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Profile Assembly Sub-Agent",
+          "purpose": "Performs specialized profile assembly checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Risk Signal Sub-Agent",
+          "purpose": "Performs specialized risk signal checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXCustomer360AggregationTool",
+        "CXOrderShipmentInvoiceVisibilityTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_016_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-017",
+      "name": "CX Data Quality Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Data Governance Supervisor",
+      "workflowId": "CX-WF-017",
+      "workflowName": "Data Quality Remediation",
+      "assistant": {
+        "name": "Data Steward Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Duplicate Detection Sub-Agent",
+          "purpose": "Performs specialized duplicate detection checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Merge Recommendation Sub-Agent",
+          "purpose": "Performs specialized merge recommendation checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXDataQualityDuplicateResolutionTool",
+        "CXAccountContactMasterSyncTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_017_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-018",
+      "name": "Commerce Handoff Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "CPQ Commerce Supervisor",
+      "workflowId": "CX-WF-018",
+      "workflowName": "Commerce to Quote or Order",
+      "assistant": {
+        "name": "Commerce Ops Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Cart Context Sub-Agent",
+          "purpose": "Performs specialized cart context checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Order Handoff Sub-Agent",
+          "purpose": "Performs specialized order handoff checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXCommerceCartQuoteOrderHandoffTool",
+        "CXOpportunityToCPQQuoteTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_018_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-019",
+      "name": "Marketing Lead Nurture Agent",
+      "pattern": "PlanAndExecute",
+      "supervisorWorkspace": "Marketing Workspace Supervisor",
+      "workflowId": "CX-WF-019",
+      "workflowName": "Campaign Response to Sales Action",
+      "assistant": {
+        "name": "Marketing Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Engagement Scoring Sub-Agent",
+          "purpose": "Performs specialized engagement scoring checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Campaign Attribution Sub-Agent",
+          "purpose": "Performs specialized campaign attribution checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXMarketingNurtureCampaignFeedbackTool",
+        "CXLeadCaptureAndEnrichmentTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_019_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    },
+    {
+      "id": "CX-AGT-020",
+      "name": "CX Integration Reliability Agent",
+      "pattern": "ReAct",
+      "supervisorWorkspace": "Integration Operations Supervisor",
+      "workflowId": "CX-WF-020",
+      "workflowName": "CX Integration Fault Recovery",
+      "assistant": {
+        "name": "Integration Ops Assistant",
+        "persona": "User-facing assistant for the agent's supervisor workspace",
+        "allowedResponseModes": [
+          "summary",
+          "draft",
+          "evidence",
+          "nextAction"
+        ]
+      },
+      "subAgents": [
+        {
+          "id": "SUB-01",
+          "name": "Fault Classifier Sub-Agent",
+          "purpose": "Performs specialized fault classifier checks and evidence gathering."
+        },
+        {
+          "id": "SUB-02",
+          "name": "Retry Policy Sub-Agent",
+          "purpose": "Performs specialized retry policy checks and evidence gathering."
+        }
+      ],
+      "toolBindings": [
+        "CXOICFaultMonitoringRemediationTool"
+      ],
+      "sharedTools": [
+        "KnowledgeBaseSearchTool",
+        "KnowledgeGraphSearchTool",
+        "GovernanceEvaluateTool",
+        "ApprovalCreateTool",
+        "ObservabilityLogTool"
+      ],
+      "promptTemplateId": "CX_AGT_020_PROMPT|01.00.0000",
+      "ragCollections": [
+        "rag/corpus/cx"
+      ],
+      "knowledgeGraphScopes": [
+        "Agent",
+        "Integration",
+        "FusionObject",
+        "Policy",
+        "Approval",
+        "Fault"
+      ],
+      "guardrails": {
+        "defaultMode": "ANALYZE_ONLY",
+        "riskLevel": "READ_ONLY",
+        "requireEvidence": true,
+        "requireApprovalForPolicyMatches": true,
+        "maskSensitiveDataInLogs": true
+      }
+    }
+  ]
+}

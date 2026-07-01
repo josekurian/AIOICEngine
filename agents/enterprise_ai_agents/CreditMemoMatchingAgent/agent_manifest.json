@@ -1,0 +1,35 @@
+{
+  "agentName": "CreditMemoMatchingAgent",
+  "capabilityCode": "CREDIT_MEMO_MATCHING",
+  "name": "Credit Memo Matching",
+  "endpoint": "/agent/aioic/credit_memo_matching/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Credit memo matching and recovery automation",
+  "description": "Match credit memos to invoices, returns, rebates, and supplier disputes.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "CREDIT_MEMO_MATCHING-REQ-1001",
+    "capabilityCode": "CREDIT_MEMO_MATCHING",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Match credit memos to invoices, returns, rebates, and supplier disputes.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Credit Memo Matching completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "CreditMemoMatchingAgent"
+  }
+}

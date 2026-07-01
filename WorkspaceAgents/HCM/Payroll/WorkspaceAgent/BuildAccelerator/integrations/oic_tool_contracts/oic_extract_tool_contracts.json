@@ -1,0 +1,11 @@
+{
+  "tools": [
+    {"code":"submit","name":"Submit HCM Extract","endpointEnv":"OIC_TOOL_SUBMIT_EXTRACT_URL","risk":"HIGH","method":"POST","request":"submit_extract_request.json"},
+    {"code":"monitor","name":"Monitor HCM Extract Run","endpointEnv":"OIC_TOOL_MONITOR_EXTRACT_URL","risk":"LOW","method":"POST","request":"monitor_extract_request.json"},
+    {"code":"download","name":"Download HCM Extract Output","endpointEnv":"OIC_TOOL_DOWNLOAD_EXTRACT_URL","risk":"LOW","method":"POST","request":"download_extract_request.json"},
+    {"code":"transform","name":"Transform HCM Extract Output","endpointEnv":"OIC_TOOL_TRANSFORM_EXTRACT_URL","risk":"LOW","method":"POST","request":"transform_extract_request.json"},
+    {"code":"deliver","name":"Deliver HCM Extract Output","endpointEnv":"OIC_TOOL_DELIVER_EXTRACT_URL","risk":"HIGH","method":"POST","request":"deliver_extract_request.json"},
+    {"code":"reconcile","name":"Reconcile HCM Extract Run","endpointEnv":"OIC_TOOL_RECONCILE_EXTRACT_URL","risk":"LOW","method":"POST","request":"reconcile_extract_request.json"},
+    {"code":"retry","name":"Retry Failed HCM Extract Run","endpointEnv":"OIC_TOOL_RETRY_EXTRACT_URL","risk":"MEDIUM","method":"POST","request":"retry_extract_request.json"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "agentName": "SupplierNegotiationSummaryAgent",
+  "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+  "name": "Supplier Negotiation Summary Agent",
+  "endpoint": "/agent/aioic/marketplace/supplier_negotiation_summary/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-SCM-002",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Strategic sourcing and procurement leadership",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT",
+    "fusionObjects": [
+      "Negotiation",
+      "Supplier Response",
+      "Sourcing Event",
+      "Contract Clause"
+    ],
+    "kpis": [
+      "Negotiation cycle time",
+      "Risk identification rate",
+      "Sourcing event closure time"
+    ]
+  },
+  "purpose": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+  "description": "Marketplace-ready SCM agent for Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+    "Summarize negotiation threads",
+    "Extract supplier concessions",
+    "Identify commercial risks",
+    "Recommend negotiation next steps"
+  ],
+  "sampleRequest": {
+    "requestId": "SCM_SUPPLIER_NEGOTIATION_SUMMARY-REQ-1001",
+    "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-SCM-002",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Negotiation",
+        "Supplier Response",
+        "Sourcing Event",
+        "Contract Clause"
+      ],
+      "requestedOutcome": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Strategic sourcing and procurement leadership",
+        "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Supplier Negotiation Summary Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "SupplierNegotiationSummaryAgent",
+    "marketplaceListingId": "MP-SCM-002",
+    "recommendedActions": [
+      "Summarize negotiation threads",
+      "Extract supplier concessions",
+      "Identify commercial risks",
+      "Recommend negotiation next steps"
+    ],
+    "kpis": [
+      "Negotiation cycle time",
+      "Risk identification rate",
+      "Sourcing event closure time"
+    ]
+  }
+}

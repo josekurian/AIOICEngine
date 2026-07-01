@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "CX_FIELD_SERVICE_AGENT",
+  "module": "Field Service",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "SCM_SELF_SERVICE_PROCUREMENT_AGENT",
+  "module": "Self-Service Procurement",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

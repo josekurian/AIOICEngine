@@ -1,0 +1,14 @@
+{
+  "requestId": "P6-REQ-1001",
+  "conversationId": "ERP-P6-CAP-10042",
+  "moduleName": "Primavera P6 Integration",
+  "action": "VALIDATE_AND_SUMMARIZE",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "erpProjectNumber": "CAP-10042",
+    "p6ProjectId": "P6-CAP-10042",
+    "includeCriticalPath": true,
+    "includeCostVariance": true,
+    "includeBaselineValidation": true
+  }
+}

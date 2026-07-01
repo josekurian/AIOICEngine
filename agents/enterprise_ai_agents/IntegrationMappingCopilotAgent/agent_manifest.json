@@ -1,0 +1,35 @@
+{
+  "agentName": "IntegrationMappingCopilotAgent",
+  "capabilityCode": "OIC_MAPPING_COPILOT",
+  "name": "OIC Mapping Copilot",
+  "endpoint": "/agent/aioic/integration_mapping_copilot/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "OIC mapping design and transformation recommendation",
+  "description": "Recommend OIC mappings, transformations, lookups, and schema alignments.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "OIC_MAPPING_COPILOT-REQ-1001",
+    "capabilityCode": "OIC_MAPPING_COPILOT",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Recommend OIC mappings, transformations, lookups, and schema alignments.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "OIC Mapping Copilot completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "IntegrationMappingCopilotAgent"
+  }
+}

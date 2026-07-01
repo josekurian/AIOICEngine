@@ -1,0 +1,21 @@
+{
+  "requestId": "AIOIC-REQ-0017",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "CONFIGURATION_MIGRATION",
+  "capabilityName": "Configuration Migration",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Configuration Migration in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Migrate OIC packages, lookups, connections configuration, schedules, and environment-specific values.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MigrationAgent",
+    "expectedTools": [
+      "ImportPackageTool",
+      "UpdateLookupTool",
+      "ActivateIntegrationTool"
+    ]
+  }
+}

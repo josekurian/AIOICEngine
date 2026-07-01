@@ -1,0 +1,11 @@
+{
+  "requestId": "PROJECT_BILLING_READINESS-REQ-1001",
+  "capabilityCode": "PROJECT_BILLING_READINESS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

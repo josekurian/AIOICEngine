@@ -1,0 +1,33 @@
+{
+  "moduleCode": "REPORTING_ANALYTICS",
+  "name": "Reporting and Analytics",
+  "domain": "Analytics",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Reporting_and_Analytics",
+  "primaryObjects": [
+    "OTBI Analyses",
+    "BI Publisher Reports",
+    "HCM Extracts",
+    "Dashboards",
+    "KPIs",
+    "Reconciliation Reports"
+  ],
+  "agents": [
+    "Reporting Discovery Agent",
+    "Analytics QA Agent",
+    "Executive Summary Agent",
+    "Extract Automation Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-TALENT_POOL_SYNC-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "TALENT_REVIEW",
+  "useCaseCode": "TALENT_POOL_SYNC",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Talent Pool Synchronization for Talent Review. Synchronize curated talent pools to learning campaigns and leadership programs.",
+  "payload": {
+    "moduleName": "Talent Review",
+    "sampleObject": "Talent Reviews",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Synchronize curated talent pools to learning campaigns and leadership programs. for Talent Review using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "TALENT_REVIEW TALENT_POOL_SYNC Talent Pool Synchronization",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

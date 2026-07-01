@@ -1,0 +1,11 @@
+{
+  "requestId": "OIC_FAULT_PREDICTION-REQ-1001",
+  "capabilityCode": "OIC_FAULT_PREDICTION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

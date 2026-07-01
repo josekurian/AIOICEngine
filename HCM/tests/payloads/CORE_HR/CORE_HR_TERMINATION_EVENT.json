@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-CORE_HR_TERMINATION_EVENT-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "CORE_HR",
+  "useCaseCode": "CORE_HR_TERMINATION_EVENT",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Termination Event Automation for Core HR (Global Human Resources). Validate termination dates, active assignments, pending actions, access removal, and downstream notifications.",
+  "payload": {
+    "moduleName": "Core HR (Global Human Resources)",
+    "sampleObject": "Workers",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate termination dates, active assignments, pending actions, access removal, and downstream notifications. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "CORE_HR CORE_HR_TERMINATION_EVENT Termination Event Automation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-WF_STRUCT_POSITION_SYNC-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_STRUCTURES",
+  "useCaseCode": "WF_STRUCT_POSITION_SYNC",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Position Change Event Processing for Workforce Structures. Process position changes and notify downstream workforce planning and finance systems.",
+  "payload": {
+    "moduleName": "Workforce Structures",
+    "sampleObject": "Legal Entities",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Process position changes and notify downstream workforce planning and finance systems. for Workforce Structures using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_STRUCTURES WF_STRUCT_POSITION_SYNC Position Change Event Processing",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "modules": [
+    {
+      "code": "CORE_HR",
+      "directory": "Core_HR",
+      "name": "Core HR (Global Human Resources)",
+      "domain": "Human Resources",
+      "criticality": "Foundation",
+      "agents": [
+        "CoreHR Data Quality Agent",
+        "Employee Lifecycle Agent",
+        "Person Data Compliance Agent",
+        "HCM Event Router Agent"
+      ],
+      "primaryObjects": [
+        "Workers",
+        "Persons",
+        "Assignments",
+        "Work Relationships",
+        "Contacts",
+        "Documents of Record",
+        "Person Legislative Info"
+      ],
+      "useCases": [
+        "CORE_HR_EMPLOYEE_360",
+        "CORE_HR_NEW_HIRE_SYNC",
+        "CORE_HR_TERMINATION_EVENT",
+        "CORE_HR_DFF_EFF_MAPPING"
+      ]
+    },
+    {
+      "code": "WORKFORCE_STRUCTURES",
+      "directory": "Workforce_Structures",
+      "name": "Workforce Structures",
+      "domain": "Human Resources",
+      "criticality": "Foundation",
+      "agents": [
+        "Workforce Structure Design Agent",
+        "Hierarchy Validation Agent",
+        "Security Impact Agent",
+        "Reporting Readiness Agent"
+      ],
+      "primaryObjects": [
+        "Legal Entities",
+        "Business Units",
+        "Departments",
+        "Jobs",
+        "Positions",
+        "Grades",
+        "Locations"
+      ],
+      "useCases": [
+        "WF_STRUCT_HIERARCHY_AUDIT",
+        "WF_STRUCT_POSITION_SYNC",
+        "WF_STRUCT_SECURITY_IMPACT",
+        "WF_STRUCT_LOOKUP_OPTIMIZE"
+      ]
+    },
+    {
+      "code": "WORKFORCE_LIFECYCLE",
+      "directory": "Workforce_Lifecycle_Management",
+      "name": "Workforce Lifecycle Management",
+      "domain": "Human Resources",
+      "criticality": "High",
+      "agents": [
+        "Lifecycle Event Agent",
+        "Approval Alignment Agent",
+        "Downstream Sync Agent",
+        "Exception Agent"
+      ],
+      "primaryObjects": [
+        "Hires",
+        "Transfers",
+        "Promotions",
+        "Assignments",
+        "Managers",
+        "Terminations",
+        "Approvals"
+      ],
+      "useCases": [
+        "LIFECYCLE_HIRE_TO_PAYROLL",
+        "LIFECYCLE_TRANSFER_SYNC",
+        "LIFECYCLE_PROMOTION_COMP",
+        "LIFECYCLE_TERMINATION_CHECKLIST"
+      ]
+    },
+    {
+      "code": "ABSENCE_MANAGEMENT",
+      "directory": "Absence_Management",
+      "name": "Absence Management",
+      "domain": "Workforce Management",
+      "criticality": "High",
+      "agents": [
+        "Absence Policy Agent",
+        "Accrual Validation Agent",
+        "Payroll Impact Agent",
+        "Leave Compliance Agent"
+      ],
+      "primaryObjects": [
+        "Absences",
+        "Absence Plans",
+        "Accrual Balances",
+        "Eligibility Profiles",
+        "Schedules",
+        "Payroll Impacts"
+      ],
+      "useCases": [
+        "ABSENCE_ACCRUAL_AUDIT",
+        "ABSENCE_PAYROLL_IMPACT",
+        "ABSENCE_POLICY_QA",
+        "ABSENCE_EXCEPTION_REMEDIATION"
+      ]
+    },
+    {
+      "code": "PAYROLL",
+      "directory": "Payroll",
+      "name": "Payroll",
+      "domain": "Payroll",
+      "criticality": "Critical",
+      "agents": [
+        "Payroll Validation Agent",
+        "Payroll Reconciliation Agent",
+        "Payroll Compliance Agent",
+        "Payroll Audit Agent",
+        "Payroll Exception Agent"
+      ],
+      "primaryObjects": [
+        "Payroll Flows",
+        "Element Entries",
+        "Calculation Cards",
+        "Payroll Relationships",
+        "Balances",
+        "Payslips",
+        "Costing",
+        "Payment Methods"
+      ],
+      "useCases": [
+        "PAYROLL_PRE_RUN_AUDIT",
+        "PAYROLL_FLOW_SUBMIT",
+        "PAYROLL_RECONCILIATION",
+        "PAYROLL_VARIANCE_ANALYSIS",
+        "PAYROLL_FAULT_REMEDIATION"
+      ]
+    },
+    {
+      "code": "BENEFITS",
+      "directory": "Benefits",
+      "name": "Benefits",
+      "domain": "Human Resources",
+      "criticality": "High",
+      "agents": [
+        "Benefits Eligibility Agent",
+        "Open Enrollment Agent",
+        "Carrier Reconciliation Agent",
+        "Life Event Agent"
+      ],
+      "primaryObjects": [
+        "Programs",
+        "Plans",
+        "Options",
+        "Enrollments",
+        "Life Events",
+        "Eligibility",
+        "Carrier Files",
+        "Deductions"
+      ],
+      "useCases": [
+        "BENEFITS_OPEN_ENROLLMENT_AUDIT",
+        "BENEFITS_LIFE_EVENT_SYNC",
+        "BENEFITS_CARRIER_RECON",
+        "BENEFITS_DEDUCTION_VALIDATION"
+      ]
+    },
+    {
+      "code": "COMPENSATION",
+      "directory": "Compensation_Management",
+      "name": "Compensation Management",
+      "domain": "Talent Management",
+      "criticality": "High",
+      "agents": [
+        "Compensation Planning Agent",
+        "Salary Change Validation Agent",
+        "Pay Equity Agent",
+        "Payroll Handoff Agent"
+      ],
+      "primaryObjects": [
+        "Salary",
+        "Compensation Plans",
+        "Budgets",
+        "Bonus Allocations",
+        "Stock Awards",
+        "Performance Ratings",
+        "Approvals"
+      ],
+      "useCases": [
+        "COMP_CYCLE_READINESS",
+        "COMP_SALARY_CHANGE_SYNC",
+        "COMP_BONUS_RECON",
+        "COMP_PAY_EQUITY_REVIEW"
+      ]
+    },
+    {
+      "code": "PERFORMANCE_MANAGEMENT",
+      "directory": "Talent_Management/Performance_Management",
+      "name": "Performance Management",
+      "domain": "Talent Management",
+      "criticality": "Medium",
+      "agents": [
+        "Performance Cycle Agent",
+        "Goal Quality Agent",
+        "Rating Calibration Agent",
+        "Compensation Signal Agent"
+      ],
+      "primaryObjects": [
+        "Goals",
+        "Performance Documents",
+        "Ratings",
+        "Check-ins",
+        "Feedback",
+        "Compensation Inputs"
+      ],
+      "useCases": [
+        "PERF_CYCLE_READINESS",
+        "PERF_RATING_COMP_SYNC",
+        "PERF_GOAL_QUALITY",
+        "PERF_EXCEPTION_MONITOR"
+      ]
+    },
+    {
+      "code": "TALENT_REVIEW",
+      "directory": "Talent_Management/Talent_Review",
+      "name": "Talent Review",
+      "domain": "Talent Management",
+      "criticality": "Medium",
+      "agents": [
+        "Talent Review Agent",
+        "Succession Planning Agent",
+        "Skills Signal Agent",
+        "Retention Risk Agent"
+      ],
+      "primaryObjects": [
+        "Talent Reviews",
+        "Talent Pools",
+        "Succession Plans",
+        "Potential Ratings",
+        "Risk of Loss",
+        "Readiness"
+      ],
+      "useCases": [
+        "TALENT_REVIEW_PREP",
+        "TALENT_SUCCESSION_GAP",
+        "TALENT_POOL_SYNC",
+        "TALENT_RETENTION_INSIGHTS"
+      ]
+    },
+    {
+      "code": "CAREER_DEVELOPMENT",
+      "directory": "Talent_Management/Career_Development",
+      "name": "Career Development",
+      "domain": "Talent Management",
+      "criticality": "Medium",
+      "agents": [
+        "Career Path Agent",
+        "Skills Gap Agent",
+        "Learning Recommendation Agent",
+        "Opportunity Marketplace Agent"
+      ],
+      "primaryObjects": [
+        "Career Paths",
+        "Development Goals",
+        "Skills",
+        "Mentoring",
+        "Gigs",
+        "Opportunities",
+        "Learning Recommendations"
+      ],
+      "useCases": [
+        "CAREER_SKILLS_GAP",
+        "CAREER_LEARNING_SYNC",
+        "CAREER_OPPORTUNITY_MATCH",
+        "CAREER_PATH_RAG_QA"
+      ]
+    },
+    {
+      "code": "RECRUITING",
+      "directory": "Recruiting_Cloud",
+      "name": "Recruiting Cloud",
+      "domain": "Talent Acquisition",
+      "criticality": "High",
+      "agents": [
+        "Recruiting Operations Agent",
+        "Candidate Screening Support Agent",
+        "Offer Validation Agent",
+        "Job Board Integration Agent"
+      ],
+      "primaryObjects": [
+        "Requisitions",
+        "Candidates",
+        "Applications",
+        "Interviews",
+        "Offers",
+        "Job Boards",
+        "Onboarding Handoff"
+      ],
+      "useCases": [
+        "REC_REQ_INTAKE",
+        "REC_CANDIDATE_SYNC",
+        "REC_OFFER_VALIDATION",
+        "REC_HIRE_HANDOFF"
+      ]
+    },
+    {
+      "code": "LEARNING",
+      "directory": "Learning_Cloud",
+      "name": "Learning Cloud",
+      "domain": "Talent Management",
+      "criticality": "Medium",
+      "agents": [
+        "Learning Compliance Agent",
+        "Skill-based Learning Agent",
+        "Certification Monitor Agent",
+        "Content Ingestion Agent"
+      ],
+      "primaryObjects": [
+        "Courses",
+        "Offerings",
+        "Learning Assignments",
+        "Certifications",
+        "Specializations",
+        "Skills",
+        "External Content"
+      ],
+      "useCases": [
+        "LEARN_COMPLIANCE_ASSIGN",
+        "LEARN_CERT_EXPIRY",
+        "LEARN_SKILL_RECOMMEND",
+        "LEARN_CONTENT_RAG"
+      ]
+    },
+    {
+      "code": "TIME_AND_LABOR",
+      "directory": "Time_and_Labor",
+      "name": "Time and Labor",
+      "domain": "Workforce Management",
+      "criticality": "High",
+      "agents": [
+        "Time Validation Agent",
+        "Overtime Policy Agent",
+        "Payroll Transfer Agent",
+        "Time Exception Agent"
+      ],
+      "primaryObjects": [
+        "Time Cards",
+        "Time Entries",
+        "Schedules",
+        "Approvals",
+        "Overtime",
+        "Shift Differentials",
+        "Payroll Transfer"
+      ],
+      "useCases": [
+        "TL_TIME_CARD_AUDIT",
+        "TL_OVERTIME_VALIDATION",
+        "TL_PAYROLL_TRANSFER",
+        "TL_SCHEDULE_EXCEPTION"
+      ]
+    },
+    {
+      "code": "WORKFORCE_HEALTH_SAFETY",
+      "directory": "Workforce_Health_and_Safety",
+      "name": "Workforce Health and Safety",
+      "domain": "Workforce Management",
+      "criticality": "Medium",
+      "agents": [
+        "Safety Incident Agent",
+        "Risk Assessment Agent",
+        "Corrective Action Agent",
+        "Safety Compliance Agent"
+      ],
+      "primaryObjects": [
+        "Incidents",
+        "Hazards",
+        "Risk Assessments",
+        "Corrective Actions",
+        "Safety Training",
+        "Compliance Reports"
+      ],
+      "useCases": [
+        "WHS_INCIDENT_TRIAGE",
+        "WHS_CORRECTIVE_ACTION_MONITOR",
+        "WHS_TRAINING_LINK",
+        "WHS_COMPLIANCE_REPORT"
+      ]
+    },
+    {
+      "code": "EMPLOYEE_EXPERIENCE",
+      "directory": "Employee_Experience_Journeys_ME",
+      "name": "Employee Experience (Journeys / ME)",
+      "domain": "Employee Experience",
+      "criticality": "Medium",
+      "agents": [
+        "Journey Orchestration Agent",
+        "Employee Copilot Agent",
+        "Onboarding Agent",
+        "Offboarding Agent"
+      ],
+      "primaryObjects": [
+        "Journeys",
+        "Tasks",
+        "Nudges",
+        "Communications",
+        "Onboarding",
+        "Offboarding",
+        "Employee Actions"
+      ],
+      "useCases": [
+        "EXP_ONBOARDING_JOURNEY",
+        "EXP_OFFBOARDING_JOURNEY",
+        "EXP_EMPLOYEE_COPILOT",
+        "EXP_JOURNEY_ANALYTICS"
+      ]
+    },
+    {
+      "code": "HR_HELP_DESK",
+      "directory": "HR_Help_Desk",
+      "name": "HR Help Desk",
+      "domain": "Employee Experience",
+      "criticality": "Medium",
+      "agents": [
+        "HR Case Triage Agent",
+        "Knowledge Retrieval Agent",
+        "SLA Monitor Agent",
+        "Case Resolution Agent"
+      ],
+      "primaryObjects": [
+        "Service Requests",
+        "Cases",
+        "Knowledge Articles",
+        "SLAs",
+        "Categories",
+        "Routing Rules"
+      ],
+      "useCases": [
+        "HD_CASE_TRIAGE",
+        "HD_KNOWLEDGE_ANSWER",
+        "HD_SLA_ESCALATION",
+        "HD_CASE_ROOT_CAUSE"
+      ]
+    },
+    {
+      "code": "SECURITY_ROLE_MANAGEMENT",
+      "directory": "Security_and_Role_Management",
+      "name": "Security and Role Management",
+      "domain": "Common Technologies",
+      "criticality": "Critical",
+      "agents": [
+        "HCM Security Agent",
+        "Role Mining Agent",
+        "SoD Compliance Agent",
+        "Access Review Agent"
+      ],
+      "primaryObjects": [
+        "Job Roles",
+        "Duty Roles",
+        "Data Roles",
+        "Security Profiles",
+        "Privileges",
+        "User Provisioning",
+        "SoD Rules"
+      ],
+      "useCases": [
+        "SEC_ROLE_ACCESS_REVIEW",
+        "SEC_SECURITY_MIGRATION",
+        "SEC_SOD_DETECTION",
+        "SEC_ROLE_REQUEST_APPROVAL"
+      ]
+    },
+    {
+      "code": "REPORTING_ANALYTICS",
+      "directory": "Reporting_and_Analytics",
+      "name": "Reporting and Analytics",
+      "domain": "Analytics",
+      "criticality": "High",
+      "agents": [
+        "Reporting Discovery Agent",
+        "Analytics QA Agent",
+        "Executive Summary Agent",
+        "Extract Automation Agent"
+      ],
+      "primaryObjects": [
+        "OTBI Analyses",
+        "BI Publisher Reports",
+        "HCM Extracts",
+        "Dashboards",
+        "KPIs",
+        "Reconciliation Reports"
+      ],
+      "useCases": [
+        "RPT_REPORT_DISCOVERY",
+        "RPT_EXTRACT_EXECUTION",
+        "RPT_EXECUTIVE_SUMMARY",
+        "RPT_ANALYTICS_RECON"
+      ]
+    }
+  ]
+}

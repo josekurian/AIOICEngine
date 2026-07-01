@@ -1,0 +1,31 @@
+{
+  "requestId": "CX-PHASE3-WAVE1-REQ-001",
+  "conversationId": "CX-PHASE3-WAVE1-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 3 Wave 1 Lead Intake",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Marketing",
+  "targetSystem": "Oracle Sales",
+  "businessObject": "Lead",
+  "userprompt": "Dry-run lead intake through CX-OIC-001 and CX-OIC-002.",
+  "payload": {
+    "scope": "cx_phase3_wave1",
+    "workflowId": "CX-WF-001",
+    "sourceObjectId": "LEAD-WAVE1-001",
+    "customerId": "ACCT-WAVE1-001",
+    "requestedAction": "Analyze lead intake and qualification",
+    "correlationId": "CX-CORR-PHASE3-WF001",
+    "integrationPayload": {
+      "leadSource": "Web",
+      "email": "buyer@example.com",
+      "companyName": "Example Industrial",
+      "firstName": "Alex",
+      "lastName": "Buyer",
+      "accountName": "Example Industrial",
+      "primaryContactEmail": "buyer@example.com",
+      "sourceSystem": "Marketing",
+      "sourceObjectId": "LEAD-WAVE1-001"
+    }
+  }
+}

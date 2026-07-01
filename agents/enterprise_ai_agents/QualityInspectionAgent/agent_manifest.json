@@ -1,0 +1,35 @@
+{
+  "agentName": "QualityInspectionAgent",
+  "capabilityCode": "QUALITY_INSPECTION_TRIAGE",
+  "name": "Quality Inspection Triage",
+  "endpoint": "/agent/aioic/quality_inspection/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Quality inspection, nonconformance, and CAPA triage",
+  "description": "Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "QUALITY_INSPECTION_TRIAGE-REQ-1001",
+    "capabilityCode": "QUALITY_INSPECTION_TRIAGE",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Quality Inspection Triage completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "QualityInspectionAgent"
+  }
+}

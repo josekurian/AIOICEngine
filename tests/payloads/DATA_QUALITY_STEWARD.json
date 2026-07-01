@@ -1,0 +1,11 @@
+{
+  "requestId": "DATA_QUALITY_STEWARD-REQ-1001",
+  "capabilityCode": "DATA_QUALITY_STEWARD",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Profile master and transaction data quality, detect defects, and prepare remediation plans.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

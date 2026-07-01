@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Workforce Lifecycle Management AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Workforce Lifecycle Management AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [WORKFORCE_LIFECYCLE]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - LIFECYCLE_HIRE_TO_PAYROLL
+                    - LIFECYCLE_TRANSFER_SYNC
+                    - LIFECYCLE_PROMOTION_COMP
+                    - LIFECYCLE_TERMINATION_CHECKLIST
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

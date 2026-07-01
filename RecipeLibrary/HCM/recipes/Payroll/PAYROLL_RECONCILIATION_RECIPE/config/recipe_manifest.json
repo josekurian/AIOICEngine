@@ -1,0 +1,51 @@
+{
+  "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+  "packageName": "AIOIC_HCM_PAYROLL_RECONCILIATION",
+  "version": "01.00.0000",
+  "module": "HCM Payroll",
+  "domain": "Payroll",
+  "description": "Reconcile payroll results to prior period, costing, GL, payments, and payslip totals",
+  "riskLevel": "HIGH",
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApproval": true,
+  "entryEndpoint": "/agent/hcm/payroll/run",
+  "oicTools": [
+    "RunHCMExtractTool",
+    "GetPayslipSummaryTool",
+    "GetPayrollCostingResultsTool",
+    "ComparePayrollTotalsTool",
+    "SearchPayrollKnowledgeBaseTool"
+  ],
+  "requiredPayloadFields": [
+    "payrollName",
+    "payPeriod",
+    "comparisonPeriod"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Payroll/AIOIC_HCM_PAYROLL_RECONCILIATION.par",
+    "promptTemplateId": "PAYROLL_RECONCILIATION|01.00.0000",
+    "openApiOperationId": "runPayrollRecipe"
+  }
+}

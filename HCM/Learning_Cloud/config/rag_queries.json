@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "LEARN_COMPLIANCE_ASSIGN",
+      "query": {
+        "SemanticSearchQuery": "Identify employees requiring compliance training and prepare assignment actions. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "LEARNING LEARN_COMPLIANCE_ASSIGN Compliance Training Assignment",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LEARN_CERT_EXPIRY",
+      "query": {
+        "SemanticSearchQuery": "Detect expiring certifications and notify employees/managers. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "LEARNING LEARN_CERT_EXPIRY Certification Expiry Monitor",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LEARN_SKILL_RECOMMEND",
+      "query": {
+        "SemanticSearchQuery": "Recommend learning based on skills gaps, role changes, and career goals. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "LEARNING LEARN_SKILL_RECOMMEND Skills-based Learning Recommendation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LEARN_CONTENT_RAG",
+      "query": {
+        "SemanticSearchQuery": "Answer course, certification, and policy questions from indexed learning documents. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "LEARNING LEARN_CONTENT_RAG Learning Content RAG Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-PERF_GOAL_QUALITY-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "PERFORMANCE_MANAGEMENT",
+  "useCaseCode": "PERF_GOAL_QUALITY",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Goal Quality Review for Performance Management. Evaluate goals for clarity, measurability, alignment, and policy compliance.",
+  "payload": {
+    "moduleName": "Performance Management",
+    "sampleObject": "Goals",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Evaluate goals for clarity, measurability, alignment, and policy compliance. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "PERFORMANCE_MANAGEMENT PERF_GOAL_QUALITY Goal Quality Review",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

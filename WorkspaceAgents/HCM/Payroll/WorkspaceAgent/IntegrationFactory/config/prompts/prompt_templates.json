@@ -1,0 +1,18 @@
+[
+  {
+    "id": "HCM_INTEGRATION_PROJECT_FACTORY|01.00.0000",
+    "template": "Create OIC project, package and integration blueprints for {{ payload.module }}. Include HCM Extract, Fast Formula, BIP, outbound, inbound, tests, retry, reconciliation and governance."
+  },
+  {
+    "id": "HCM_EXTRACT_BIP_FF_DESIGN|01.00.0000",
+    "template": "Design HCM Extract plus Fast Formula plus BIP Template solution for {{ payload.businessProcess }}. Include data groups, records, attributes, formula logic, BIP layout, UCM delivery and OIC processing."
+  },
+  {
+    "id": "HCM_OUTBOUND_INTEGRATION_REVIEW|01.00.0000",
+    "template": "Review outbound integration {{ payload.integrationCode }} for schedule, extract submit/receive, lastProcessedDocumentId, Stage File, mapping, delivery, reconciliation, retry and audit."
+  },
+  {
+    "id": "HCM_INBOUND_HDL_REVIEW|01.00.0000",
+    "template": "Review inbound HDL integration {{ payload.integrationCode }} for payload validation, HDL generation, UCM upload, Import and Load monitoring, reject classification and rollback."
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "agentName": "MaintenanceWorkOrderAgent",
+  "capabilityCode": "MAINTENANCE_WORK_ORDER_PRIORITIZATION",
+  "name": "Maintenance Work Order Prioritization",
+  "endpoint": "/agent/aioic/maintenance_work_order/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Maintenance work order prioritization and parts readiness",
+  "description": "Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "MAINTENANCE_WORK_ORDER_PRIORITIZATION-REQ-1001",
+    "capabilityCode": "MAINTENANCE_WORK_ORDER_PRIORITIZATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Maintenance Work Order Prioritization completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "MaintenanceWorkOrderAgent"
+  }
+}

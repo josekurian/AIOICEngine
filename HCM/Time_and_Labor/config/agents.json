@@ -1,0 +1,25 @@
+{
+  "moduleCode": "TIME_AND_LABOR",
+  "agents": [
+    {
+      "name": "Time Validation Agent",
+      "toolScope": "TIME_AND_LABOR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Overtime Policy Agent",
+      "toolScope": "TIME_AND_LABOR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Transfer Agent",
+      "toolScope": "TIME_AND_LABOR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Time Exception Agent",
+      "toolScope": "TIME_AND_LABOR",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

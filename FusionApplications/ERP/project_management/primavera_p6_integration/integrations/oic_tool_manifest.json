@@ -1,0 +1,59 @@
+{
+  "module": "Primavera P6 Integration",
+  "application": "ERP",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "PRIMAVERA_P6_EPPM_REST",
+    "PRIMAVERA_CLOUD_REST",
+    "BIP_REPORT",
+    "FBDI_IMPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "ERP_PRIMAVERA_P6_INTEGRATION_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/erp/primavera_p6_integration/run",
+      "risk_level": "MEDIUM",
+      "approval_required": false
+    },
+    {
+      "name": "DISCOVER_ERP_PROJECT_CONTROLS_TOOL",
+      "method": "POST",
+      "path": "/tools/erp/projects/discover",
+      "risk_level": "LOW",
+      "approval_required": false
+    },
+    {
+      "name": "DISCOVER_PRIMAVERA_P6_PROJECT_TOOL",
+      "method": "POST",
+      "path": "/tools/primavera/p6/projects/discover",
+      "risk_level": "LOW",
+      "approval_required": false
+    },
+    {
+      "name": "VALIDATE_ERP_P6_MAPPING_TOOL",
+      "method": "POST",
+      "path": "/tools/primavera/p6/mappings/validate",
+      "risk_level": "LOW",
+      "approval_required": false
+    },
+    {
+      "name": "ANALYZE_P6_SCHEDULE_HEALTH_TOOL",
+      "method": "POST",
+      "path": "/tools/primavera/p6/schedule-health/analyze",
+      "risk_level": "LOW",
+      "approval_required": false
+    },
+    {
+      "name": "SUBMIT_ERP_P6_SYNC_DRAFT_TOOL",
+      "method": "POST",
+      "path": "/tools/primavera/p6/sync/submit-draft",
+      "risk_level": "HIGH",
+      "approval_required": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "requestId": "SOURCING_EVENT_ANALYSIS-REQ-1001",
+  "capabilityCode": "SOURCING_EVENT_ANALYSIS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Analyze sourcing events, supplier responses, commercial differences, and award recommendations.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

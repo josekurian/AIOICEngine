@@ -1,0 +1,238 @@
+{
+  "version": "1.0",
+  "phase": "Phase 5 - Channel, Data, and Reliability Wave 3",
+  "package": "AIOIC_CX_WAVE3_CHANNEL_DATA_RELIABILITY",
+  "defaultMode": "ANALYZE_ONLY",
+  "status": "DRY_RUN_CONTRACT_READY",
+  "integrations": [
+    {
+      "id": "CX-OIC-014",
+      "name": "Partner Deal Registration and PRM Sync",
+      "integrationCode": "AIOIC_CX_014_PARTNER_DEAL_REGISTRATION_AND_PRM_SYNC",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_014_PARTNER_DEAL_REGISTRATION_AND_PRM_SYNC/1.0/run",
+      "sourceSystems": ["Partner Portal", "PRM"],
+      "targetSystems": ["Oracle Sales", "PRM"],
+      "canonicalObject": "PartnerDealRegistration",
+      "operation": "registerPartnerDeal",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["partnerId", "accountName", "dealName", "estimatedAmount", "closeDate"],
+      "businessIdentifiers": ["requestId", "partnerId", "dealRegistrationId", "opportunityId", "correlationId"],
+      "mapping": {
+        "partnerId": "PartnerDealRegistration.Partner.Id",
+        "accountName": "PartnerDealRegistration.Account.Name",
+        "dealName": "PartnerDealRegistration.Deal.Name",
+        "estimatedAmount": "PartnerDealRegistration.Deal.EstimatedAmount",
+        "closeDate": "PartnerDealRegistration.Deal.CloseDate",
+        "productFamily": "PartnerDealRegistration.Deal.ProductFamily",
+        "channelManager": "PartnerDealRegistration.Owner.ChannelManager"
+      },
+      "validations": [
+        "Require partner, account, deal name, amount, and close date.",
+        "Check channel conflict against active direct and partner opportunities.",
+        "Return conflict evidence before registration approval.",
+        "Require approval for partner conflict override."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "PartnerDealRegistration",
+        "recommendedAction": "Prepare partner registration and conflict evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-015",
+      "name": "Incentive Compensation Credit Feed",
+      "integrationCode": "AIOIC_CX_015_INCENTIVE_COMPENSATION_CREDIT_FEED",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_015_INCENTIVE_COMPENSATION_CREDIT_FEED/1.0/run",
+      "sourceSystems": ["Oracle Sales", "ERP Bookings", "Receivables"],
+      "targetSystems": ["Incentive Compensation"],
+      "canonicalObject": "IncentiveCredit",
+      "operation": "prepareIncentiveCreditFeed",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["salespersonId", "transactionNumber", "creditAmount", "creditDate"],
+      "businessIdentifiers": ["requestId", "salespersonId", "transactionNumber", "creditId", "correlationId"],
+      "mapping": {
+        "salespersonId": "IncentiveCredit.Salesperson.Id",
+        "transactionNumber": "IncentiveCredit.Source.TransactionNumber",
+        "creditAmount": "IncentiveCredit.Amount",
+        "creditDate": "IncentiveCredit.Date",
+        "orderNumber": "IncentiveCredit.Source.OrderNumber",
+        "invoiceNumber": "IncentiveCredit.Source.InvoiceNumber",
+        "creditRule": "IncentiveCredit.Rule.Name"
+      },
+      "validations": [
+        "Require salesperson, transaction, credit amount, and credit date.",
+        "Validate credit source against booking and invoice evidence.",
+        "Detect duplicate credit feed rows before submission.",
+        "Require approval for incentive adjustments."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "IncentiveCredit",
+        "recommendedAction": "Prepare incentive credit feed and exception evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-016",
+      "name": "Customer 360 Aggregation",
+      "integrationCode": "AIOIC_CX_016_CUSTOMER_360_AGGREGATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_016_CUSTOMER_360_AGGREGATION/1.0/run",
+      "sourceSystems": ["Sales", "Service", "ERP", "SCM", "Commerce", "Subscription Management"],
+      "targetSystems": ["AIOICEngine", "Oracle Sales", "Oracle Fusion Service"],
+      "canonicalObject": "Customer360",
+      "operation": "assembleCustomer360",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["customerId", "requestingRole"],
+      "businessIdentifiers": ["requestId", "customerId", "accountNumber", "correlationId"],
+      "mapping": {
+        "customerId": "Customer360.Customer.Id",
+        "requestingRole": "Customer360.Security.RequestingRole",
+        "accountNumber": "Customer360.Customer.AccountNumber",
+        "includeOrders": "Customer360.Scope.IncludeOrders",
+        "includeService": "Customer360.Scope.IncludeService",
+        "includeSubscriptions": "Customer360.Scope.IncludeSubscriptions",
+        "includeRiskSignals": "Customer360.Scope.IncludeRiskSignals"
+      },
+      "validations": [
+        "Require customer id and requesting role.",
+        "Apply role-based field visibility before response.",
+        "Mask financial and service-sensitive fields when role lacks access.",
+        "Return data freshness and source timestamps."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "Customer360",
+        "recommendedAction": "Assemble role-aware customer 360 summary with freshness evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-017",
+      "name": "CX Data Quality and Duplicate Resolution",
+      "integrationCode": "AIOIC_CX_017_CX_DATA_QUALITY_AND_DUPLICATE_RESOLUTION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_017_CX_DATA_QUALITY_AND_DUPLICATE_RESOLUTION/1.0/run",
+      "sourceSystems": ["CDM", "Oracle Sales", "Oracle Fusion Service", "Marketing", "ERP"],
+      "targetSystems": ["CDM", "Oracle Sales", "Oracle Fusion Service", "ERP"],
+      "canonicalObject": "DataQualityFinding",
+      "operation": "detectAndRecommendDuplicateResolution",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["candidateRecordIds", "matchRule", "stewardQueue"],
+      "businessIdentifiers": ["requestId", "dataQualityFindingId", "customerId", "stewardQueue", "correlationId"],
+      "mapping": {
+        "candidateRecordIds": "DataQualityFinding.Candidates.RecordIds",
+        "matchRule": "DataQualityFinding.Match.Rule",
+        "stewardQueue": "DataQualityFinding.Steward.Queue",
+        "confidenceScore": "DataQualityFinding.Match.ConfidenceScore",
+        "survivorshipRule": "DataQualityFinding.Survivorship.Rule",
+        "recommendedGoldenRecordId": "DataQualityFinding.Recommendation.GoldenRecordId"
+      },
+      "validations": [
+        "Require candidate records, match rule, and steward queue.",
+        "Return confidence, survivorship recommendation, and impacted systems.",
+        "Block merge execution in dry-run mode.",
+        "Require data steward approval for merge or customer-master correction."
+      ],
+      "dryRunResponse": {
+        "status": "APPROVAL_CONTROLLED_READY_FOR_BUILD",
+        "canonicalObject": "DataQualityFinding",
+        "recommendedAction": "Prepare duplicate resolution and steward approval evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-018",
+      "name": "Commerce Cart, Quote, and Order Handoff",
+      "integrationCode": "AIOIC_CX_018_COMMERCE_CART_QUOTE_AND_ORDER_HANDOFF",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_018_COMMERCE_CART_QUOTE_AND_ORDER_HANDOFF/1.0/run",
+      "sourceSystems": ["Oracle Commerce"],
+      "targetSystems": ["Oracle CPQ", "ERP Order Management"],
+      "canonicalObject": "CommerceHandoff",
+      "operation": "handoffCommerceCart",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["cartId", "customerId", "currency", "lineItems"],
+      "businessIdentifiers": ["requestId", "cartId", "quoteId", "orderNumber", "correlationId"],
+      "mapping": {
+        "cartId": "CommerceHandoff.Cart.Id",
+        "customerId": "CommerceHandoff.Customer.Id",
+        "currency": "CommerceHandoff.Currency",
+        "lineItems[].itemNumber": "CommerceHandoff.Lines[].ItemNumber",
+        "lineItems[].quantity": "CommerceHandoff.Lines[].Quantity",
+        "handoffTarget": "CommerceHandoff.Target",
+        "commerceSessionId": "CommerceHandoff.Session.Id"
+      },
+      "validations": [
+        "Require cart, customer, currency, and line items.",
+        "Route configurable carts to CPQ and simple carts to order draft when policy allows.",
+        "Validate item, price, and customer account readiness.",
+        "Require approval before order-creating handoff."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "CommerceHandoff",
+        "recommendedAction": "Prepare commerce-to-quote or commerce-to-order handoff evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-019",
+      "name": "Marketing Nurture and Campaign Feedback",
+      "integrationCode": "AIOIC_CX_019_MARKETING_NURTURE_AND_CAMPAIGN_FEEDBACK",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_019_MARKETING_NURTURE_AND_CAMPAIGN_FEEDBACK/1.0/run",
+      "sourceSystems": ["Marketing", "Campaign Systems"],
+      "targetSystems": ["Oracle Sales", "Marketing"],
+      "canonicalObject": "CampaignFeedback",
+      "operation": "syncCampaignFeedback",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["campaignId", "contactEmail", "engagementScore", "responseDate"],
+      "businessIdentifiers": ["requestId", "campaignId", "leadId", "contactEmail", "correlationId"],
+      "mapping": {
+        "campaignId": "CampaignFeedback.Campaign.Id",
+        "contactEmail": "CampaignFeedback.Contact.Email",
+        "engagementScore": "CampaignFeedback.Engagement.Score",
+        "responseDate": "CampaignFeedback.Response.Date",
+        "responseType": "CampaignFeedback.Response.Type",
+        "recommendedSalesAction": "CampaignFeedback.Recommendation.SalesAction"
+      },
+      "validations": [
+        "Require campaign, contact, engagement score, and response date.",
+        "Normalize contact email before matching to leads and contacts.",
+        "Update attribution only when campaign and response are valid.",
+        "Return sales follow-up recommendation."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "CampaignFeedback",
+        "recommendedAction": "Prepare campaign response sync and sales follow-up recommendation."
+      }
+    },
+    {
+      "id": "CX-OIC-020",
+      "name": "CX OIC Fault Monitoring and Remediation",
+      "integrationCode": "AIOIC_CX_020_CX_OIC_FAULT_MONITORING_AND_REMEDIATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_020_CX_OIC_FAULT_MONITORING_AND_REMEDIATION/1.0/run",
+      "sourceSystems": ["Oracle Integration Cloud", "AIOICEngine Observability"],
+      "targetSystems": ["OIC Operations", "Approval Queue", "Incident Management"],
+      "canonicalObject": "IntegrationFault",
+      "operation": "classifyAndRecommendFaultRemediation",
+      "riskLevel": "WRITE_RISK",
+      "requiredFields": ["integrationId", "instanceId", "faultCode", "environment"],
+      "businessIdentifiers": ["requestId", "integrationId", "instanceId", "faultCode", "correlationId"],
+      "mapping": {
+        "integrationId": "IntegrationFault.Integration.Id",
+        "instanceId": "IntegrationFault.Instance.Id",
+        "faultCode": "IntegrationFault.Code",
+        "environment": "IntegrationFault.Environment",
+        "businessIdentifier": "IntegrationFault.BusinessIdentifier",
+        "rootCauseCategory": "IntegrationFault.RootCause.Category",
+        "recommendedRemediation": "IntegrationFault.Remediation.Recommendation"
+      },
+      "validations": [
+        "Require integration id, instance id, fault code, and environment.",
+        "Classify fault as business, technical, security, mapping, or dependency.",
+        "Retrieve similar incidents and runbooks before recommending retry.",
+        "Require approval for production retry, reprocess, or auto-remediation."
+      ],
+      "dryRunResponse": {
+        "status": "APPROVAL_CONTROLLED_READY_FOR_BUILD",
+        "canonicalObject": "IntegrationFault",
+        "recommendedAction": "Prepare fault classification, remediation recommendation, and approval evidence."
+      }
+    }
+  ]
+}

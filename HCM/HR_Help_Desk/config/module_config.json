@@ -1,0 +1,33 @@
+{
+  "moduleCode": "HR_HELP_DESK",
+  "name": "HR Help Desk",
+  "domain": "Employee Experience",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "HR_Help_Desk",
+  "primaryObjects": [
+    "Service Requests",
+    "Cases",
+    "Knowledge Articles",
+    "SLAs",
+    "Categories",
+    "Routing Rules"
+  ],
+  "agents": [
+    "HR Case Triage Agent",
+    "Knowledge Retrieval Agent",
+    "SLA Monitor Agent",
+    "Case Resolution Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

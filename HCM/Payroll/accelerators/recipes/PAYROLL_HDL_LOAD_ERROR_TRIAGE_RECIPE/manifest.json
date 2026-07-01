@@ -1,0 +1,37 @@
+{
+  "code": "PAYROLL_HDL_LOAD_ERROR_TRIAGE_RECIPE",
+  "type": "recipe",
+  "name": "Payroll HDL Load and Error Triage Recipe",
+  "packageName": "PKG_HCM_PAY_HDL_TRIAGE",
+  "purpose": "Validate/load payroll HDL files, monitor import status, classify load errors, and recommend fixes.",
+  "riskLevel": "write-risk",
+  "integrations": [
+    "HCM_PAY_HDL_VALIDATE|01.00.0000",
+    "HCM_PAY_HDL_LOAD|01.00.0000",
+    "HCM_PAY_HDL_STATUS|01.00.0000"
+  ],
+  "tools": [
+    "ValidateHDLFile",
+    "UploadToUCM",
+    "SubmitHDL",
+    "MonitorHDL",
+    "CreateExceptionReport"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "hdl_load_error_triage"
+  ]
+}

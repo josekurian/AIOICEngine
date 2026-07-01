@@ -1,0 +1,52 @@
+{
+  "recipeCode": "BENEFITS_LIFE_EVENT_AUDIT_RECIPE",
+  "packageName": "AIOIC_HCM_BENEFITS_LIFE_EVENT_AUDIT",
+  "version": "01.00.0000",
+  "module": "HCM Benefits",
+  "domain": "Benefits",
+  "description": "Validate life events such as marriage, birth, divorce, and loss of coverage",
+  "riskLevel": "HIGH",
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApproval": true,
+  "entryEndpoint": "/agent/hcm/benefits/run",
+  "oicTools": [
+    "GetLifeEventsTool",
+    "GetBenefitsEnrollmentsTool",
+    "ValidateLifeEventDocumentsTool",
+    "SearchBenefitsComplianceTool",
+    "CreateHumanReviewTaskTool"
+  ],
+  "requiredPayloadFields": [
+    "personNumber",
+    "lifeEventType",
+    "eventDate"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "file_search",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Benefits/AIOIC_HCM_BENEFITS_LIFE_EVENT_AUDIT.par",
+    "promptTemplateId": "BENEFITS_LIFE_EVENT_AUDIT|01.00.0000",
+    "openApiOperationId": "runBenefitsRecipe"
+  }
+}

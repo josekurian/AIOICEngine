@@ -1,0 +1,21 @@
+{
+  "requestId": "CX-PHASE2-RUNTIME-REQ-0003",
+  "conversationId": "CX-PHASE2-CONV-0001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 2 Foundation Runtime Blocked",
+  "riskLevel": "WRITE_RISK",
+  "mode": "AUTO_EXECUTE_LOW_RISK",
+  "sourceSystem": "Oracle Integration Cloud",
+  "targetSystem": "Oracle ERP Order Management",
+  "businessObject": "Quote",
+  "userprompt": "Attempt automatic quote to order execution for a workflow that requires approval.",
+  "payload": {
+    "scope": "cx_phase2_runtime",
+    "workflowId": "CX-WF-005",
+    "businessObject": "Quote",
+    "sourceObjectId": "QUOTE-DRYRUN-0006",
+    "customerId": "ACCT-DRYRUN-0006",
+    "requestedAction": "order creation from approved quote",
+    "correlationId": "CX-CORR-PHASE2-BLOCKED-0003"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "HCM_PAYROLL_FOR_CANADA_CHINA_FRANCE_GCC_INDIA_IRELAND_MEXICO_UK_US_AGENT",
+  "module": "Payroll for Canada China France GCC India Ireland Mexico UK US",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

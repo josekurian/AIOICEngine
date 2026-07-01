@@ -1,0 +1,25 @@
+{
+  "policyCode": "HCM_PAYROLL_WORKSPACE_APPROVAL_POLICY",
+  "rules": [
+    {
+      "condition": "actionCode in ['SUBMIT_EXTRACT_FLOW','COMPILE_FAST_FORMULA','DEPLOY_FAST_FORMULA','RELEASE_WORKSPACE_ARTIFACTS']",
+      "requiresApproval": true,
+      "approverRole": "Payroll Configuration Owner"
+    },
+    {
+      "condition": "environment in ['TEST','PROD'] and actionWritesToFusion == true",
+      "requiresApproval": true,
+      "approverRole": "HCM Platform Owner"
+    },
+    {
+      "condition": "containsSensitiveData == true",
+      "requiresApproval": true,
+      "approverRole": "Data Privacy Owner"
+    },
+    {
+      "condition": "riskLevel in ['HIGH','CRITICAL']",
+      "requiresApproval": true,
+      "approverRole": "Payroll Operations Lead"
+    }
+  ]
+}

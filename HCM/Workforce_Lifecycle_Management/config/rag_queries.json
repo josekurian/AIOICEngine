@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "LIFECYCLE_HIRE_TO_PAYROLL",
+      "query": {
+        "SemanticSearchQuery": "Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_HIRE_TO_PAYROLL Hire-to-Payroll Readiness",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LIFECYCLE_TRANSFER_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Coordinate transfer updates across HCM, payroll costing, security roles, and external systems. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_TRANSFER_SYNC Transfer Synchronization",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LIFECYCLE_PROMOTION_COMP",
+      "query": {
+        "SemanticSearchQuery": "Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_PROMOTION_COMP Promotion Compensation Impact",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "LIFECYCLE_TERMINATION_CHECKLIST",
+      "query": {
+        "SemanticSearchQuery": "Generate termination workflow, final pay dependencies, access removal and downstream notifications. for Workforce Lifecycle Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "WORKFORCE_LIFECYCLE LIFECYCLE_TERMINATION_CHECKLIST Termination Checklist Automation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

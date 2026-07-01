@@ -1,0 +1,11 @@
+{
+  "requestId": "PRIMAVERA_SCHEDULE_RISK_REVIEW-REQ-1001",
+  "capabilityCode": "PRIMAVERA_SCHEDULE_RISK_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

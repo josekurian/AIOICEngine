@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "phase": "Phase 4 - Service and Field Build Wave 2",
+  "wrapper": "AIOIC_CX_WAVE2_WRAPPER",
+  "entryPoint": "/agent/aioic/run",
+  "integrationConfig": "config/cx_phase4_wave2_integrations.json",
+  "supportedIntegrations": [
+    "CX-OIC-007",
+    "CX-OIC-008",
+    "CX-OIC-009",
+    "CX-OIC-010",
+    "CX-OIC-011",
+    "CX-OIC-012",
+    "CX-OIC-013"
+  ],
+  "dryRunBehavior": [
+    "Resolve service, entitlement, field, subscription, or digital service workflow route.",
+    "Load Wave 2 integration contracts for each primary OIC tool.",
+    "Validate supplied integrationPayload against required fields.",
+    "Return canonical mapping, operation, validation messages, and dry-run recommended action.",
+    "Do not call live Oracle endpoints in Phase 4."
+  ]
+}

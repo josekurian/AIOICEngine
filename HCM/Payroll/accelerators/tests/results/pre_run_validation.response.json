@@ -1,0 +1,18 @@
+{
+  "requestId": "PAY-ACC-001",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "timestamp": "2026-06-18T00:42:19.052055+00:00",
+  "agentActions": [
+    "Validated request",
+    "Selected payroll tools",
+    "Applied guardrails",
+    "Generated response"
+  ],
+  "status": "NEEDS_REVIEW",
+  "summary": "Pre-run validation found 3 blockers: missing tax cards, unapproved time cards, and open payroll flow tasks.",
+  "recommendedNextAction": "Resolve blockers before Calculate Payroll."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "CX_DIGITAL_CUSTOMER_SERVICE_AGENT",
+  "module": "Digital Customer Service",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

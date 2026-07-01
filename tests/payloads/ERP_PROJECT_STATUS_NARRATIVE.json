@@ -1,0 +1,28 @@
+{
+  "requestId": "ERP_PROJECT_STATUS_NARRATIVE-REQ-1001",
+  "capabilityCode": "ERP_PROJECT_STATUS_NARRATIVE",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "userprompt": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-ERP-002",
+    "domain": "ERP",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Project",
+      "Project Cost",
+      "Project Billing",
+      "Milestone",
+      "Resource Assignment"
+    ],
+    "requestedOutcome": "Project status reports generated from cost, billing, milestone, resource, and risk data.",
+    "approvalRequired": false,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Project managers and PMO leaders",
+      "oicIntegrationPattern": "FUSION_PROJECTS_ADAPTER + BIP_REPORT + RAG_STATUS_TEMPLATE"
+    }
+  }
+}

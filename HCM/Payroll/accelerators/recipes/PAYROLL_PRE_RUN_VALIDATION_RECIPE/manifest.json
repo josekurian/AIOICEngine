@@ -1,0 +1,37 @@
+{
+  "code": "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+  "type": "recipe",
+  "name": "Payroll Pre-Run Validation Recipe",
+  "packageName": "PKG_HCM_PAY_PRE_RUN_VALIDATION",
+  "purpose": "Readiness checks before Calculate Payroll: tax cards, payroll relationships, time cards, absences, element entries, open flows.",
+  "riskLevel": "read-only",
+  "integrations": [
+    "HCM_PAY_VALIDATE_READY|01.00.0000",
+    "HCM_PAY_GET_TIME_STATUS|01.00.0000",
+    "HCM_PAY_GET_CALC_CARDS|01.00.0000"
+  ],
+  "tools": [
+    "GetPayrollRelationships",
+    "GetCalculationCards",
+    "GetElementEntries",
+    "GetTimeCards",
+    "SearchPayrollPolicyKB"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "pre_run_validation"
+  ]
+}

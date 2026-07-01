@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0029",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "ROOT_CAUSE_ANALYSIS",
+  "capabilityName": "Root Cause Analysis",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Root Cause Analysis in ANALYZE_ONLY mode for sample AIOICEngine testing. Use graph, RAG, logs, and history to determine likely root cause.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ExceptionAgent",
+    "expectedTools": [
+      "AnalyzeRootCauseTool",
+      "SearchSimilarFaultsTool"
+    ]
+  }
+}

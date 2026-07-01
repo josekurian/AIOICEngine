@@ -1,0 +1,37 @@
+{
+  "code": "PAYROLL_FAULT_REMEDIATION_ACCELERATOR",
+  "type": "technical-accelerator",
+  "name": "Payroll OIC Fault Remediation Accelerator",
+  "packageName": "PKG_HCM_PAY_FAULT_REMEDIATE_AI",
+  "purpose": "Detect integration faults, search KG/RAG, recommend fixes, optionally retry or reprocess after human approval.",
+  "riskLevel": "mixed",
+  "integrations": [
+    "HCM_PAY_MONITOR_FAULTS|01.00.0000",
+    "HCM_PAY_FAULT_FIX|01.00.0000",
+    "HCM_PAY_RETRY|01.00.0000"
+  ],
+  "tools": [
+    "GetOICErrors",
+    "KnowledgeGraphSearch",
+    "RecommendFix",
+    "RetryIntegration",
+    "HumanApproval"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "fault_remediation"
+  ]
+}

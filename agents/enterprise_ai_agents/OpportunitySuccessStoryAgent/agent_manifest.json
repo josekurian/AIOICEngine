@@ -1,0 +1,92 @@
+{
+  "agentName": "OpportunitySuccessStoryAgent",
+  "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+  "name": "Opportunity Success Story Agent",
+  "endpoint": "/agent/aioic/marketplace/opportunity_success_story/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-CX-003",
+    "domain": "CX",
+    "agentType": "GENERATIVE",
+    "priority": "P2",
+    "buyer": "Sales enablement and marketing teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE",
+    "fusionObjects": [
+      "Opportunity",
+      "Account",
+      "Activity",
+      "Quote",
+      "Win/Loss Reason"
+    ],
+    "kpis": [
+      "Case study creation time",
+      "Sales enablement content reuse",
+      "Approval rejection rate"
+    ]
+  },
+  "purpose": "Customer success stories and internal case studies generated from successful opportunities.",
+  "description": "Marketplace-ready CX agent for Customer success stories and internal case studies generated from successful opportunities.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Customer success stories and internal case studies generated from successful opportunities.",
+    "Generate success story draft",
+    "Extract business value and proof points",
+    "Remove sensitive customer data",
+    "Route approval before publication"
+  ],
+  "sampleRequest": {
+    "requestId": "CX_OPPORTUNITY_SUCCESS_STORY-REQ-1001",
+    "capabilityCode": "CX_OPPORTUNITY_SUCCESS_STORY",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Customer success stories and internal case studies generated from successful opportunities.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-CX-003",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Opportunity",
+        "Account",
+        "Activity",
+        "Quote",
+        "Win/Loss Reason"
+      ],
+      "requestedOutcome": "Customer success stories and internal case studies generated from successful opportunities.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Sales enablement and marketing teams",
+        "oicIntegrationPattern": "FUSION_CX_SALES_ADAPTER + CONTENT_APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Opportunity Success Story Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "OpportunitySuccessStoryAgent",
+    "marketplaceListingId": "MP-CX-003",
+    "recommendedActions": [
+      "Generate success story draft",
+      "Extract business value and proof points",
+      "Remove sensitive customer data",
+      "Route approval before publication"
+    ],
+    "kpis": [
+      "Case study creation time",
+      "Sales enablement content reuse",
+      "Approval rejection rate"
+    ]
+  }
+}

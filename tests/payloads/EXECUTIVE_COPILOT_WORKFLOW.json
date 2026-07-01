@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0025",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "EXECUTIVE_COPILOT_WORKFLOW",
+  "capabilityName": "Executive Copilot Workflow",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Executive Copilot Workflow in ANALYZE_ONLY mode for sample AIOICEngine testing. Generate executive summaries for payroll, release, incidents, and risk.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "AIOICRouterAgent",
+    "expectedTools": [
+      "GenerateExecutiveSummaryTool"
+    ]
+  }
+}

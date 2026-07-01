@@ -1,0 +1,35 @@
+{
+  "agentName": "ApprovalRoutingAgent",
+  "capabilityCode": "APPROVAL_ROUTING_AUTOMATION",
+  "name": "Approval Routing Automation",
+  "endpoint": "/agent/aioic/approval_routing/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Approval chain recommendation and policy enforcement",
+  "description": "Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "APPROVAL_ROUTING_AUTOMATION-REQ-1001",
+    "capabilityCode": "APPROVAL_ROUTING_AUTOMATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Approval Routing Automation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ApprovalRoutingAgent"
+  }
+}

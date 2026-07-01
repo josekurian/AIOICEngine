@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0014",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "INTEGRATION_RETRY",
+  "capabilityName": "Integration Retry",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Integration Retry in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Retry or reprocess failed OIC integration instances when policy allows.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ExceptionAgent",
+    "expectedTools": [
+      "RetryIntegrationTool"
+    ]
+  }
+}

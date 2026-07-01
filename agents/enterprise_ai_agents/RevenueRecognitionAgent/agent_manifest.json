@@ -1,0 +1,35 @@
+{
+  "agentName": "RevenueRecognitionAgent",
+  "capabilityCode": "REVENUE_RECOGNITION_VALIDATION",
+  "name": "Revenue Recognition Validation",
+  "endpoint": "/agent/aioic/revenue_recognition/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Revenue recognition event and exception validation",
+  "description": "Validate revenue events, performance obligations, billing data, and recognition exceptions.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "REVENUE_RECOGNITION_VALIDATION-REQ-1001",
+    "capabilityCode": "REVENUE_RECOGNITION_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate revenue events, performance obligations, billing data, and recognition exceptions.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Revenue Recognition Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "RevenueRecognitionAgent"
+  }
+}

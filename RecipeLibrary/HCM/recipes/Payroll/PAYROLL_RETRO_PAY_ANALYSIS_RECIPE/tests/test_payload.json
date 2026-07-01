@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-PAYROLL_RETRO_PAY_ANALYSIS_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_RETRO_PAY_ANALYSIS_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "100245",
+  "userprompt": "Analyze retroactive changes and expected retro pay impact",
+  "payload": {
+    "personNumber": "100245",
+    "retroStartDate": "2026-04-01",
+    "retroReason": "Salary correction"
+  }
+}

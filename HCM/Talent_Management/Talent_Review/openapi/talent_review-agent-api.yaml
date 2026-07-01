@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Talent Review AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Talent Review AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [TALENT_REVIEW]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - TALENT_REVIEW_PREP
+                    - TALENT_SUCCESSION_GAP
+                    - TALENT_POOL_SYNC
+                    - TALENT_RETENTION_INSIGHTS
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

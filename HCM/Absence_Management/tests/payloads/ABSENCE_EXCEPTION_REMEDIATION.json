@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-ABSENCE_EXCEPTION_REMEDIATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "ABSENCE_MANAGEMENT",
+  "useCaseCode": "ABSENCE_EXCEPTION_REMEDIATION",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Absence Exception Remediation for Absence Management. Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors.",
+  "payload": {
+    "moduleName": "Absence Management",
+    "sampleObject": "Absences",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "ABSENCE_MANAGEMENT ABSENCE_EXCEPTION_REMEDIATION Absence Exception Remediation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

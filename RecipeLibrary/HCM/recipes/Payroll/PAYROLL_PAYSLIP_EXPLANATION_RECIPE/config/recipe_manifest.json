@@ -1,0 +1,50 @@
+{
+  "recipeCode": "PAYROLL_PAYSLIP_EXPLANATION_RECIPE",
+  "packageName": "AIOIC_HCM_PAYROLL_PAYSLIP_EXPLANATION",
+  "version": "01.00.0000",
+  "module": "HCM Payroll",
+  "domain": "Payroll",
+  "description": "Explain payslip changes to HR service desk with masked sensitive information",
+  "riskLevel": "MEDIUM",
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApproval": false,
+  "entryEndpoint": "/agent/hcm/payroll/run",
+  "oicTools": [
+    "GetPayslipSummaryTool",
+    "GetElementEntriesTool",
+    "ComparePayslipsTool",
+    "SearchPayrollKnowledgeBaseTool"
+  ],
+  "requiredPayloadFields": [
+    "personNumber",
+    "currentPayPeriod",
+    "compareToPayPeriod"
+  ],
+  "aiCapabilities": [
+    "OIC_AI_AGENT_ACTION",
+    "PROMPT_TEMPLATE",
+    "RAG_QUERY",
+    "TOOL_ORCHESTRATION",
+    "HITL_APPROVAL",
+    "AUDIT_LOGGING"
+  ],
+  "openAICapabilities": [
+    "structured_outputs",
+    "function_calling",
+    "classification",
+    "summarization",
+    "evaluation",
+    "guardrails"
+  ],
+  "testTags": [
+    "mock",
+    "contract",
+    "rag",
+    "governance"
+  ],
+  "deployment": {
+    "packagePath": "packages/Payroll/AIOIC_HCM_PAYROLL_PAYSLIP_EXPLANATION.par",
+    "promptTemplateId": "PAYROLL_PAYSLIP_EXPLANATION|01.00.0000",
+    "openApiOperationId": "runPayrollRecipe"
+  }
+}

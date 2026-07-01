@@ -1,0 +1,11 @@
+{
+  "requestId": "SUPPLIER_IDENTITY_VALIDATION-REQ-1001",
+  "capabilityCode": "SUPPLIER_IDENTITY_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

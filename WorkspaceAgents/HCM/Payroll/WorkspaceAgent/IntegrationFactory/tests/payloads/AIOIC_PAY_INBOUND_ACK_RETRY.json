@@ -1,0 +1,18 @@
+{
+  "requestId": "TEST-AIOIC_PAY_INBOUND_ACK_RETRY",
+  "conversationId": "HCM-INTEGRATION-FACTORY-TEST",
+  "action": "DESIGN_OR_RUN_INTEGRATION",
+  "integrationCode": "AIOIC_PAY_INBOUND_ACK_RETRY",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "integrationCode": "AIOIC_PAY_INBOUND_ACK_RETRY",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_ACK_RETRY_PKG",
+    "type": "Scheduled Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Receive target acknowledgements, classify rejects, create retry payloads and route approvals.",
+    "risk": "HIGH",
+    "aiAgent": "Exception Agent"
+  }
+}

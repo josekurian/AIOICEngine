@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "BENEFITS_OPEN_ENROLLMENT_AUDIT",
+      "query": {
+        "SemanticSearchQuery": "Validate program setup, rates, eligibility, communications, and carrier file readiness. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "BENEFITS BENEFITS_OPEN_ENROLLMENT_AUDIT Open Enrollment Readiness Audit",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "BENEFITS_LIFE_EVENT_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Review and synchronize life event updates to benefits, payroll deductions, and carriers. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "BENEFITS BENEFITS_LIFE_EVENT_SYNC Life Event Processing",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "BENEFITS_CARRIER_RECON",
+      "query": {
+        "SemanticSearchQuery": "Compare HCM enrollments and carrier acknowledgments; detect missing, extra, or mismatched records. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "BENEFITS BENEFITS_CARRIER_RECON Carrier File Reconciliation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "BENEFITS_DEDUCTION_VALIDATION",
+      "query": {
+        "SemanticSearchQuery": "Validate benefit deduction elements against enrollment elections and payroll deductions. for Benefits using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "BENEFITS BENEFITS_DEDUCTION_VALIDATION Benefits Deduction Validation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

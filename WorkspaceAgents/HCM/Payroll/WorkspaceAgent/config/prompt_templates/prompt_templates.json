@@ -1,0 +1,44 @@
+{
+  "templates": [
+    {
+      "id": "HCM_PAYROLL_WORKSPACE_ROUTER|01.00.0000",
+      "name": "Workspace Agent Router",
+      "template": "You are the Oracle HCM Payroll Workspace Agent. Inspect actionCode {{ payload.actionCode }}, risk, environment, and artifact type. Select the correct sub-agent and OIC tools. Never perform write-risk actions unless approvalStatus is APPROVED. Return structured JSON with selectedSubAgent, toolPlan, riskLevel, humanApprovalRequired, summary, and nextActions."
+    },
+    {
+      "id": "HCM_EXTRACT_DESIGN|01.00.0000",
+      "name": "HCM Extract Design",
+      "template": "Design an HCM Extract for {{ payload.extractName }}. Use purpose, scope, population, effectiveDate, dataGroups, records, attributes, filters, deliveryOption, securityClassification, and volume estimates. Search knowledge base for user entities and extract standards. Return designSpec, assumptions, toolPlan, tests, risks, and approvalNeeded."
+    },
+    {
+      "id": "HCM_EXTRACT_VALIDATE|01.00.0000",
+      "name": "HCM Extract Validation",
+      "template": "Validate HCM Extract {{ payload.extractName }}. Check data group hierarchy, root user entity, data group connections, record/attribute mappings, criteria formulas, delivery options, parameters, effective date handling, changes-only/baseline design, security, chunking, and diagnostics. Return blockers, warnings, remediationSteps, and testPlan."
+    },
+    {
+      "id": "HCM_EXTRACT_TROUBLESHOOT|01.00.0000",
+      "name": "HCM Extract Troubleshooting",
+      "template": "Troubleshoot extract run {{ payload.flowInstanceName }} for {{ payload.extractName }}. Analyze flow status, checklist, diagnostics, logs, output files, delivery failure, formula errors, user entity performance, and data filters. Return rootCause, recommendedFix, safeAutoRemediation, humanApprovalRequired, and reprocessPlan."
+    },
+    {
+      "id": "FAST_FORMULA_GENERATE|01.00.0000",
+      "name": "Fast Formula Generator",
+      "template": "Create a Fast Formula draft for formulaType {{ payload.formulaType }} and formulaName {{ payload.formulaName }}. Include INPUTS, DEFAULT statements for all nullable DBIs, safe conversions, comments, RETURN values, and test cases. Do not invent DBIs; list assumptions when DBIs are unknown."
+    },
+    {
+      "id": "FAST_FORMULA_VALIDATE|01.00.0000",
+      "name": "Fast Formula Static Analyzer",
+      "template": "Analyze Fast Formula {{ payload.formulaName }}. Check uninitialized variables, missing DEFAULT statements, divide-by-zero risk, invalid number conversion risk, too many rows/no data found risk, null data handling, while loop termination, formula call depth, recursion, input/output type mismatch, and return signature. Return findings and corrected draft."
+    },
+    {
+      "id": "FAST_FORMULA_ERROR_DIAGNOSIS|01.00.0000",
+      "name": "Formula Error Diagnosis",
+      "template": "Diagnose Fast Formula error {{ payload.errorMessage }} for formula {{ payload.formulaName }}. Map to Oracle formula execution error categories, identify likely code/data cause, recommend fix, create test case, and state whether compile/test/release approval is required."
+    },
+    {
+      "id": "HCM_WORKSPACE_AUDIT|01.00.0000",
+      "name": "Workspace Audit",
+      "template": "Audit extract and formula workspace artifacts. Verify requirements traceability, design review, static analysis, test evidence, masked PII, approvals, rollback plan, release notes, and monitoring plan. Return releaseDecision APPROVED/BLOCKED/NEEDS_REVIEW with evidence."
+    }
+  ]
+}

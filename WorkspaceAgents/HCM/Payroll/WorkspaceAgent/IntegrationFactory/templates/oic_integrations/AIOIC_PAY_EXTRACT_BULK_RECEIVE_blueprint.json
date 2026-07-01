@@ -1,0 +1,20 @@
+{
+  "integrationCode": "AIOIC_PAY_EXTRACT_BULK_RECEIVE",
+  "projectCode": "AIOIC_HCM_PAYROLL_OUTBOUND_PROJECT",
+  "package": "AIOIC_PAYROLL_EXTRACT_OUTBOUND_PKG",
+  "type": "Scheduled Orchestration",
+  "direction": "Outbound",
+  "module": "Payroll",
+  "pattern": "HCM Adapter Receive Files, map lastProcessedDocumentId, Stage File read in segments, transform and route.",
+  "risk": "MEDIUM",
+  "aiAgent": "Extract Validation Agent",
+  "recommendedSteps": [
+    "Create OIC integration shell",
+    "Configure trigger/schedule and connections",
+    "Add HCM/REST/SFTP/BIP/Stage File actions",
+    "Create mapper and lookups",
+    "Add fault handler/retry/audit",
+    "Run unit/mock/e2e tests",
+    "Export as .par and store in packages/oic_par"
+  ]
+}

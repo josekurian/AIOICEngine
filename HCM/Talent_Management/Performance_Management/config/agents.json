@@ -1,0 +1,25 @@
+{
+  "moduleCode": "PERFORMANCE_MANAGEMENT",
+  "agents": [
+    {
+      "name": "Performance Cycle Agent",
+      "toolScope": "PERFORMANCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Goal Quality Agent",
+      "toolScope": "PERFORMANCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Rating Calibration Agent",
+      "toolScope": "PERFORMANCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Compensation Signal Agent",
+      "toolScope": "PERFORMANCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "requestId": "PROCURE_TO_PAY_OIC_FLOW-REQ-1001",
+  "capabilityCode": "PROCURE_TO_PAY_OIC_FLOW",
+  "mode": "DRY_RUN",
+  "userprompt": "Run the end-to-end P2P OIC sample from requisition through payment and accounting closure.",
+  "payload": {
+    "sampleProject": "SampleProjects/procure_to_pay_oic",
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

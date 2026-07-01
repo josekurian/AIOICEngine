@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-GENERATE_FAST_FORMULA-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "GENERATE_FAST_FORMULA",
+  "mode": "CREATE_DRAFT",
+  "environment": "DEV",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Generate an extract criteria Fast Formula to include active employee assignments and exclude inactive workers.",
+  "payload": {
+    "criteria": "active employees only",
+    "returnVariable": "l_include"
+  },
+  "artifactType": "FAST_FORMULA",
+  "formulaName": "AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES",
+  "formulaType": "Extract Criteria Rule"
+}

@@ -1,0 +1,18 @@
+{
+  "requestId": "TEST-AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+  "conversationId": "HCM-INTEGRATION-FACTORY-TEST",
+  "action": "DESIGN_OR_RUN_INTEGRATION",
+  "integrationCode": "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+  "mode": "ANALYZE_ONLY",
+  "payload": {
+    "integrationCode": "AIOIC_PAY_ADJUSTMENT_HDL_INBOUND",
+    "projectCode": "AIOIC_HCM_PAYROLL_INBOUND_PROJECT",
+    "package": "AIOIC_PAYROLL_INBOUND_HDL_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Payroll",
+    "pattern": "Accept approved payroll adjustment payloads, generate HDL ElementEntry.dat, load and reconcile.",
+    "risk": "CRITICAL",
+    "aiAgent": "Validation and Approval Agent"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent_name": "ERP_RECEIVABLES_AND_ADVANCED_COLLECTIONS_AGENT",
+  "application": "ERP",
+  "group": "Financial Management",
+  "module": "Receivables and Advanced Collections",
+  "endpoint": "/agent/fusion/erp/receivables_and_advanced_collections/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

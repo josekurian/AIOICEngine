@@ -1,0 +1,11 @@
+{
+  "requestId": "RECEIPT_ACCRUAL_RECONCILIATION-REQ-1001",
+  "capabilityCode": "RECEIPT_ACCRUAL_RECONCILIATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0015",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "AUTONOMOUS_RECOVERY",
+  "capabilityName": "Autonomous Recovery",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Autonomous Recovery in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Apply pre-approved low-risk fixes and rerun failed flows.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "ExceptionAgent",
+    "expectedTools": [
+      "ApplyRemediationTool",
+      "RetryIntegrationTool"
+    ]
+  }
+}

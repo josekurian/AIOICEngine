@@ -1,0 +1,35 @@
+{
+  "agentName": "ProjectBillingAgent",
+  "capabilityCode": "PROJECT_BILLING_READINESS",
+  "name": "Project Billing Readiness",
+  "endpoint": "/agent/aioic/project_billing/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Project billing readiness and invoice exception analysis",
+  "description": "Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PROJECT_BILLING_READINESS-REQ-1001",
+    "capabilityCode": "PROJECT_BILLING_READINESS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Project Billing Readiness completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ProjectBillingAgent"
+  }
+}

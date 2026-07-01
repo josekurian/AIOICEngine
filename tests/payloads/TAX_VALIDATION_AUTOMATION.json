@@ -1,0 +1,11 @@
+{
+  "requestId": "TAX_VALIDATION_AUTOMATION-REQ-1001",
+  "capabilityCode": "TAX_VALIDATION_AUTOMATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

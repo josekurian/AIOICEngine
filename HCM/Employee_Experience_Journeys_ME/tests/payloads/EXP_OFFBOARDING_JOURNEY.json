@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-EXP_OFFBOARDING_JOURNEY-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "EMPLOYEE_EXPERIENCE",
+  "useCaseCode": "EXP_OFFBOARDING_JOURNEY",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Offboarding Journey Automation for Employee Experience (Journeys / ME). Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys.",
+  "payload": {
+    "moduleName": "Employee Experience (Journeys / ME)",
+    "sampleObject": "Journeys",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_OFFBOARDING_JOURNEY Offboarding Journey Automation",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

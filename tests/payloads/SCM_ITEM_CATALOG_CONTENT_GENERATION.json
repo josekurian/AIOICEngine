@@ -1,0 +1,27 @@
+{
+  "requestId": "SCM_ITEM_CATALOG_CONTENT_GENERATION-REQ-1001",
+  "capabilityCode": "SCM_ITEM_CATALOG_CONTENT_GENERATION",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-SCM-003",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Item",
+      "Item Class",
+      "Specification",
+      "Catalog"
+    ],
+    "requestedOutcome": "Item descriptions, catalog content, and searchable attributes from specifications and master data.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Product information management and supply chain data teams",
+      "oicIntegrationPattern": "FUSION_PRODUCT_INFORMATION_ADAPTER + DATA_QUALITY_STEWARD + APPROVAL_GATE"
+    }
+  }
+}

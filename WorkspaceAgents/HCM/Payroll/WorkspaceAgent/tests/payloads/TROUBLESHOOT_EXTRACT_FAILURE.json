@@ -1,0 +1,15 @@
+{
+  "requestId": "REQ-TROUBLESHOOT_EXTRACT_FAILURE-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "TROUBLESHOOT_EXTRACT_FAILURE",
+  "mode": "ANALYZE_ONLY",
+  "environment": "TEST",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Troubleshoot why the extract delivery failed and recommend a safe fix.",
+  "payload": {
+    "flowInstanceName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_20260630",
+    "errorMessage": "Delivery option SFTP failed due to authentication error."
+  },
+  "artifactType": "HCM_EXTRACT",
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT"
+}

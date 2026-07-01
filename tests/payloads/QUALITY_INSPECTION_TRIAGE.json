@@ -1,0 +1,11 @@
+{
+  "requestId": "QUALITY_INSPECTION_TRIAGE-REQ-1001",
+  "capabilityCode": "QUALITY_INSPECTION_TRIAGE",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

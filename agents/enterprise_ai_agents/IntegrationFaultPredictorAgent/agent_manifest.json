@@ -1,0 +1,35 @@
+{
+  "agentName": "IntegrationFaultPredictorAgent",
+  "capabilityCode": "OIC_FAULT_PREDICTION",
+  "name": "OIC Fault Prediction",
+  "endpoint": "/agent/aioic/integration_fault_predictor/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "OIC fault prediction and proactive exception prevention",
+  "description": "Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "OIC_FAULT_PREDICTION-REQ-1001",
+    "capabilityCode": "OIC_FAULT_PREDICTION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "OIC Fault Prediction completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "IntegrationFaultPredictorAgent"
+  }
+}

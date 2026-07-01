@@ -1,0 +1,21 @@
+{
+  "agent_name": "HCM_SECURITY_AND_ROLE_MANAGEMENT_AGENT",
+  "application": "HCM",
+  "group": "Oracle Human Resources",
+  "module": "Security and Role Management",
+  "endpoint": "/agent/fusion/hcm/security_and_role_management/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

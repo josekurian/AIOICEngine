@@ -1,0 +1,11 @@
+{
+  "requestId": "MAINTENANCE_WORK_ORDER_PRIORITIZATION-REQ-1001",
+  "capabilityCode": "MAINTENANCE_WORK_ORDER_PRIORITIZATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

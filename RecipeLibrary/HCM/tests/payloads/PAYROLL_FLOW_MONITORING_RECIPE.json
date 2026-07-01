@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-PAYROLL_FLOW_MONITORING_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_FLOW_MONITORING_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Monitor payroll flow status, checklist failures, and corrective actions",
+  "payload": {
+    "flowInstanceName": "US_BIWEEKLY_CALC_20260615",
+    "flowInstanceId": "300100626346624"
+  }
+}

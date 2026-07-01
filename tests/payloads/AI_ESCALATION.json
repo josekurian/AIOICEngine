@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0023",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "AI_ESCALATION",
+  "capabilityName": "AI Escalation",
+  "riskLevel": "DRAFT",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute AI Escalation in CREATE_DRAFT mode for sample AIOICEngine testing. Escalate low confidence, high risk, or policy conflicts to human owners.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "AIOICRouterAgent",
+    "expectedTools": [
+      "CreateEscalationTool",
+      "NotifyOwnerTool"
+    ]
+  }
+}

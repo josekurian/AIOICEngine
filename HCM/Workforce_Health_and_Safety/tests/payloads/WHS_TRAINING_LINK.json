@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-WHS_TRAINING_LINK-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "useCaseCode": "WHS_TRAINING_LINK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Safety Training Linkage for Workforce Health and Safety. Recommend or assign safety training based on incident category and policy.",
+  "payload": {
+    "moduleName": "Workforce Health and Safety",
+    "sampleObject": "Incidents",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Recommend or assign safety training based on incident category and policy. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_TRAINING_LINK Safety Training Linkage",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

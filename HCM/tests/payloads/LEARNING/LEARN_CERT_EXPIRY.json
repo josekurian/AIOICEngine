@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-LEARN_CERT_EXPIRY-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "LEARNING",
+  "useCaseCode": "LEARN_CERT_EXPIRY",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Certification Expiry Monitor for Learning Cloud. Detect expiring certifications and notify employees/managers.",
+  "payload": {
+    "moduleName": "Learning Cloud",
+    "sampleObject": "Courses",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Detect expiring certifications and notify employees/managers. for Learning Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "LEARNING LEARN_CERT_EXPIRY Certification Expiry Monitor",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

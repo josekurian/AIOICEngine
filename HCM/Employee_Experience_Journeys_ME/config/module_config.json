@@ -1,0 +1,34 @@
+{
+  "moduleCode": "EMPLOYEE_EXPERIENCE",
+  "name": "Employee Experience (Journeys / ME)",
+  "domain": "Employee Experience",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Employee_Experience_Journeys_ME",
+  "primaryObjects": [
+    "Journeys",
+    "Tasks",
+    "Nudges",
+    "Communications",
+    "Onboarding",
+    "Offboarding",
+    "Employee Actions"
+  ],
+  "agents": [
+    "Journey Orchestration Agent",
+    "Employee Copilot Agent",
+    "Onboarding Agent",
+    "Offboarding Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

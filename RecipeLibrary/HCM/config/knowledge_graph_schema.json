@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    "Recipe",
+    "Agent",
+    "Tool",
+    "PromptTemplate",
+    "RAGQuery",
+    "KnowledgeBase",
+    "OICPackage",
+    "OICIntegration",
+    "HCMResource",
+    "ApprovalPolicy",
+    "TestCase",
+    "ExecutionRun",
+    "Finding"
+  ],
+  "relationships": [
+    "Recipe USES Agent",
+    "Agent CALLS Tool",
+    "Recipe HAS PromptTemplate",
+    "Recipe HAS RAGQuery",
+    "RAGQuery SEARCHES KnowledgeBase",
+    "Recipe PACKAGED_AS OICPackage",
+    "OICPackage CONTAINS OICIntegration",
+    "Tool ACCESSES HCMResource",
+    "Recipe GOVERNED_BY ApprovalPolicy",
+    "Recipe VALIDATED_BY TestCase",
+    "ExecutionRun PRODUCES Finding"
+  ],
+  "exampleTriples": [
+    [
+      "PAYROLL_PRE_RUN_VALIDATION_RECIPE",
+      "USES",
+      "AIOIC Payroll Recipe Agent"
+    ],
+    [
+      "BENEFITS_CARRIER_RECONCILIATION_RECIPE",
+      "GOVERNED_BY",
+      "HCM_RECIPE_APPROVAL_POLICY"
+    ],
+    [
+      "AIOIC Payroll Recipe Agent",
+      "CALLS",
+      "GetCalculationCardsTool"
+    ]
+  ]
+}

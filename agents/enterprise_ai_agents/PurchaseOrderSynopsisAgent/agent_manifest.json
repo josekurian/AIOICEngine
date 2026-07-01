@@ -1,0 +1,90 @@
+{
+  "agentName": "PurchaseOrderSynopsisAgent",
+  "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+  "name": "Purchase Order Synopsis Agent",
+  "endpoint": "/agent/aioic/marketplace/purchase_order_synopsis/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "marketplace": {
+    "listingId": "MP-SCM-001",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Procurement buyers and supplier collaboration teams",
+    "approvalRequired": false,
+    "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL",
+    "fusionObjects": [
+      "Purchase Order",
+      "Supplier",
+      "PO Schedule",
+      "Procurement Contract"
+    ],
+    "kpis": [
+      "Buyer review time",
+      "Supplier clarification volume",
+      "PO acknowledgment SLA"
+    ]
+  },
+  "purpose": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+  "description": "Marketplace-ready SCM agent for Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+    "Summarize PO terms, delivery, amount, and risks",
+    "Generate supplier-facing synopsis",
+    "Highlight missing acknowledgments",
+    "Write audit event"
+  ],
+  "sampleRequest": {
+    "requestId": "SCM_PURCHASE_ORDER_SYNOPSIS-REQ-1001",
+    "capabilityCode": "SCM_PURCHASE_ORDER_SYNOPSIS",
+    "mode": "ANALYZE_ONLY",
+    "riskLevel": "READ_ONLY",
+    "userprompt": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-SCM-001",
+      "domain": "SCM",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Purchase Order",
+        "Supplier",
+        "PO Schedule",
+        "Procurement Contract"
+      ],
+      "requestedOutcome": "Readable PO summaries for complex purchase orders, supplier notices, and internal review.",
+      "approvalRequired": false,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Procurement buyers and supplier collaboration teams",
+        "oicIntegrationPattern": "FUSION_SCM_ADAPTER + DOCUMENT_GENERATION + SUPPLIER_CHANNEL"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "DRAFT_READY",
+    "summary": "Purchase Order Synopsis Agent completed a governed marketplace dry run.",
+    "approvalRequired": false,
+    "agent": "PurchaseOrderSynopsisAgent",
+    "marketplaceListingId": "MP-SCM-001",
+    "recommendedActions": [
+      "Summarize PO terms, delivery, amount, and risks",
+      "Generate supplier-facing synopsis",
+      "Highlight missing acknowledgments",
+      "Write audit event"
+    ],
+    "kpis": [
+      "Buyer review time",
+      "Supplier clarification volume",
+      "PO acknowledgment SLA"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "requestId": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION-REQ-1001",
+  "capabilityCode": "CX_FIELD_SERVICE_ROUTE_OPTIMIZATION",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "userprompt": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-CX-005",
+    "domain": "CX",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Work Order",
+      "Technician",
+      "Route",
+      "Service Appointment",
+      "SLA"
+    ],
+    "requestedOutcome": "Dynamic technician route and priority recommendations based on traffic, priority, cancellations, and SLA risk.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Field service dispatch and operations teams",
+      "oicIntegrationPattern": "FIELD_SERVICE_ADAPTER + MAPS_TRAFFIC_CONNECTOR + APPROVAL_GATE"
+    }
+  }
+}

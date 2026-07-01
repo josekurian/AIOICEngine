@@ -1,0 +1,10 @@
+{
+  "formulaName": "AIOIC HDL Payroll Transform",
+  "formulaCode": "AIOIC_HDL_PAYROLL_TRANSFORM",
+  "formulaType": "HCM Data Loader Transformation",
+  "effectiveStartDate": "1951/01/01",
+  "sourceSystemOwner": "AIOICENGINE",
+  "sourceSystemId": "AIOIC_HDL_PAYROLL_TRANSFORM",
+  "description": "Sample HDL transformation formula shell for payroll extract output.",
+  "formulaText": "DEFAULT FOR FileName IS 'UNKNOWN'\nDEFAULT FOR FileDiscriminator IS 'UNKNOWN'\nDEFAULT FOR LINEREPEATNO IS 1\nLINE_OUTPUT = 'METADATA|Sample|SourceSystemOwner|SourceSystemId'\nRETURN LINE_OUTPUT"
+}

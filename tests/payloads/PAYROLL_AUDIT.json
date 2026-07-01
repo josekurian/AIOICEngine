@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0008",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "PAYROLL_AUDIT",
+  "capabilityName": "Payroll Audit",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Payroll",
+  "userprompt": "Execute Payroll Audit in ANALYZE_ONLY mode for sample AIOICEngine testing. Generate audit evidence, control summary, and approval trail.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "AuditAgent",
+    "expectedTools": [
+      "CreateAuditReportTool",
+      "GetApprovalHistoryTool"
+    ]
+  }
+}

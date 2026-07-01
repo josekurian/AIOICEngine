@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-REC_HIRE_HANDOFF-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "RECRUITING",
+  "useCaseCode": "REC_HIRE_HANDOFF",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Candidate-to-Hire Handoff for Recruiting Cloud. Coordinate conversion from accepted offer to worker creation and onboarding journeys.",
+  "payload": {
+    "moduleName": "Recruiting Cloud",
+    "sampleObject": "Requisitions",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Coordinate conversion from accepted offer to worker creation and onboarding journeys. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "RECRUITING REC_HIRE_HANDOFF Candidate-to-Hire Handoff",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

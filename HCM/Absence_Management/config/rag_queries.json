@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "ABSENCE_ACCRUAL_AUDIT",
+      "query": {
+        "SemanticSearchQuery": "Compare expected and actual accrual balances and identify policy deviations. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "ABSENCE_MANAGEMENT ABSENCE_ACCRUAL_AUDIT Accrual Balance Audit",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "ABSENCE_PAYROLL_IMPACT",
+      "query": {
+        "SemanticSearchQuery": "Identify approved and pending absences that affect payroll calculations. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "ABSENCE_MANAGEMENT ABSENCE_PAYROLL_IMPACT Absence-to-Payroll Impact",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "ABSENCE_POLICY_QA",
+      "query": {
+        "SemanticSearchQuery": "Answer leave policy questions using RAG over absence policies and country rules. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "ABSENCE_MANAGEMENT ABSENCE_POLICY_QA Leave Policy RAG Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "ABSENCE_EXCEPTION_REMEDIATION",
+      "query": {
+        "SemanticSearchQuery": "Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors. for Absence Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "ABSENCE_MANAGEMENT ABSENCE_EXCEPTION_REMEDIATION Absence Exception Remediation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

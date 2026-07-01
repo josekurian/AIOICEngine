@@ -1,0 +1,13 @@
+[
+  {
+    "integrationCode": "AIOIC_BEN_CARRIER_ACK_INBOUND",
+    "projectCode": "AIOIC_HCM_BENEFITS_INBOUND_PROJECT",
+    "package": "AIOIC_BENEFITS_INBOUND_ACK_PKG",
+    "type": "App Driven Orchestration",
+    "direction": "Inbound",
+    "module": "Benefits",
+    "pattern": "Process carrier acknowledgement/error files, classify errors and route correction tasks.",
+    "risk": "HIGH",
+    "aiAgent": "Benefits Exception Agent"
+  }
+]

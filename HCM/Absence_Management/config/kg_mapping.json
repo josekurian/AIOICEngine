@@ -1,0 +1,49 @@
+{
+  "moduleCode": "ABSENCE_MANAGEMENT",
+  "nodes": [
+    {
+      "label": "Absences",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "AbsencePlans",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "AccrualBalances",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "EligibilityProfiles",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Schedules",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "PayrollImpacts",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

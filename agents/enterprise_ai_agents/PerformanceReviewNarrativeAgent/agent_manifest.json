@@ -1,0 +1,92 @@
+{
+  "agentName": "PerformanceReviewNarrativeAgent",
+  "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+  "name": "HCM Performance Review Narrative Agent",
+  "endpoint": "/agent/aioic/marketplace/performance_review_narrative/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-HCM-001",
+    "domain": "HCM",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "HR operations, people managers, talent leaders",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT",
+    "fusionObjects": [
+      "Performance Document",
+      "Goals",
+      "Check-In",
+      "Feedback",
+      "Talent Profile"
+    ],
+    "kpis": [
+      "Review drafting time saved",
+      "Manager edit distance",
+      "Policy language issue rate"
+    ]
+  },
+  "purpose": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+  "description": "Marketplace-ready HCM agent for Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+    "Generate review summary draft",
+    "Highlight strengths and development themes",
+    "Flag unsupported or risky language",
+    "Route manager approval before writeback"
+  ],
+  "sampleRequest": {
+    "requestId": "HCM_PERFORMANCE_REVIEW_NARRATIVE-REQ-1001",
+    "capabilityCode": "HCM_PERFORMANCE_REVIEW_NARRATIVE",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-HCM-001",
+      "domain": "HCM",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Performance Document",
+        "Goals",
+        "Check-In",
+        "Feedback",
+        "Talent Profile"
+      ],
+      "requestedOutcome": "Performance review summaries from raw goals, feedback, ratings, check-ins, and outcomes.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "HR operations, people managers, talent leaders",
+        "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_ADAPTER + RAG_POLICY_CONTEXT"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "HCM Performance Review Narrative Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "PerformanceReviewNarrativeAgent",
+    "marketplaceListingId": "MP-HCM-001",
+    "recommendedActions": [
+      "Generate review summary draft",
+      "Highlight strengths and development themes",
+      "Flag unsupported or risky language",
+      "Route manager approval before writeback"
+    ],
+    "kpis": [
+      "Review drafting time saved",
+      "Manager edit distance",
+      "Policy language issue rate"
+    ]
+  }
+}

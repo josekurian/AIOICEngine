@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "HCM_RECRUITING_AND_RECRUITING_BOOSTER_AGENT",
+  "module": "Recruiting and Recruiting Booster",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

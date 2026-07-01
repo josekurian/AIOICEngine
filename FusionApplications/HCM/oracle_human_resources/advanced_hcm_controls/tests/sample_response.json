@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "HCM_ADVANCED_HCM_CONTROLS_AGENT",
+  "module": "Advanced HCM Controls",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "DataQualityStewardAgent",
+  "capabilityCode": "DATA_QUALITY_STEWARD",
+  "name": "Data Quality Steward",
+  "endpoint": "/agent/aioic/data_quality_steward/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Enterprise data quality profiling and remediation planning",
+  "description": "Profile master and transaction data quality, detect defects, and prepare remediation plans.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "DATA_QUALITY_STEWARD-REQ-1001",
+    "capabilityCode": "DATA_QUALITY_STEWARD",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Profile master and transaction data quality, detect defects, and prepare remediation plans.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Data Quality Steward completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "DataQualityStewardAgent"
+  }
+}

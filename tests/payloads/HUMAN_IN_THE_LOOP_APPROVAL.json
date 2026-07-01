@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0024",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "HUMAN_IN_THE_LOOP_APPROVAL",
+  "capabilityName": "Human-in-the-loop Approval",
+  "riskLevel": "DRAFT",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Human-in-the-loop Approval in CREATE_DRAFT mode for sample AIOICEngine testing. Create approval requests with evidence and block writes until approved.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "HITLApprovalAgent",
+    "expectedTools": [
+      "CreateApprovalTaskTool",
+      "ReadApprovalDecisionTool"
+    ]
+  }
+}

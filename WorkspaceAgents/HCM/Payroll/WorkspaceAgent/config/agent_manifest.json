@@ -1,0 +1,89 @@
+{
+  "workspaceAgentCode": "HCM_PAYROLL_WORKSPACE_AGENT",
+  "name": "Oracle HCM Payroll Workspace Agent",
+  "version": "01.00.0000",
+  "defaultEndpoint": "/agent/hcm/payroll/workspace/run",
+  "thinkingPattern": "PlanAndExecuteWithReActFallback",
+  "primaryResponsibilities": [
+    "Create and review HCM Extract design specifications",
+    "Validate extract data groups, records, attributes, parameters, delivery options, and flow configuration",
+    "Generate and review Fast Formula drafts",
+    "Analyze formula syntax, DBI defaults, return variables, loops, formula calls, and context usage",
+    "Run extract and formula test workflows through OIC tools",
+    "Diagnose extract run failures and formula execution errors",
+    "Prepare safe remediation plans and route write actions to approval"
+  ],
+  "subAgents": [
+    {
+      "code": "REQUIREMENT_ANALYZER_AGENT",
+      "role": "Convert user request into structured actionCode, artifact type, environment, and acceptance criteria."
+    },
+    {
+      "code": "RAG_KNOWLEDGE_AGENT",
+      "role": "Retrieve context from Oracle docs, internal runbooks, DBI catalogs, user entity catalogs, and error history."
+    },
+    {
+      "code": "EXTRACT_ARCHITECT_AGENT",
+      "role": "Design HCM Extracts and create design specs from natural-language requirements."
+    },
+    {
+      "code": "EXTRACT_METADATA_AGENT",
+      "role": "Discover user entities, records, attributes, delivery options, and prior extract metadata."
+    },
+    {
+      "code": "EXTRACT_VALIDATION_AGENT",
+      "role": "Validate extract configuration, effective dates, filters, chunking, delivery, and security."
+    },
+    {
+      "code": "EXTRACT_RUNTIME_MONITOR_AGENT",
+      "role": "Submit, monitor, and summarize extract runs and logs."
+    },
+    {
+      "code": "FAST_FORMULA_AUTHOR_AGENT",
+      "role": "Draft formulas for payroll calculation, skip rules, proration, validation, and extract criteria."
+    },
+    {
+      "code": "FAST_FORMULA_STATIC_ANALYZER_AGENT",
+      "role": "Lint formula text for common defects and risky constructs before deployment."
+    },
+    {
+      "code": "FAST_FORMULA_TEST_AGENT",
+      "role": "Generate test cases, expected outputs, and execute formula test workflows where available."
+    },
+    {
+      "code": "ERROR_TROUBLESHOOTER_AGENT",
+      "role": "Map extract and formula errors to root cause and remediation steps."
+    },
+    {
+      "code": "AUDIT_GOVERNANCE_AGENT",
+      "role": "Check approvals, PII masking, audit evidence, promotion gates, and release readiness."
+    },
+    {
+      "code": "RELEASE_AGENT",
+      "role": "Package, version, and promote approved artifacts."
+    },
+    {
+      "code": "EXECUTIVE_SUMMARY_AGENT",
+      "role": "Generate payroll leadership summaries and operational dashboards."
+    }
+  ],
+  "knowledgeSources": [
+    "Oracle HCM Extracts guide",
+    "Oracle Fast Formula guide",
+    "Formula execution error catalog",
+    "Internal payroll runbooks",
+    "Extract design standards",
+    "DBI and user entity catalog",
+    "Past incident and remediation history"
+  ],
+  "safety": {
+    "defaultMode": "ANALYZE_ONLY",
+    "writeActionsRequireApproval": true,
+    "maskSensitiveData": true,
+    "blockedDirectActions": [
+      "DEPLOY_TO_PRODUCTION_WITHOUT_APPROVAL",
+      "SUBMIT_PAYROLL_WITHOUT_APPROVAL",
+      "EXPORT_UNMASKED_PII"
+    ]
+  }
+}

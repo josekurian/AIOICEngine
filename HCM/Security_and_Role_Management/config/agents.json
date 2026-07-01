@@ -1,0 +1,25 @@
+{
+  "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+  "agents": [
+    {
+      "name": "HCM Security Agent",
+      "toolScope": "SECURITY_ROLE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Role Mining Agent",
+      "toolScope": "SECURITY_ROLE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "SoD Compliance Agent",
+      "toolScope": "SECURITY_ROLE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Access Review Agent",
+      "toolScope": "SECURITY_ROLE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

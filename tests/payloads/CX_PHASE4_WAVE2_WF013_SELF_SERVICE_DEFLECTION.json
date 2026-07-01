@@ -1,0 +1,28 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-013",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Self-Service Deflection",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Digital Customer Service",
+  "targetSystem": "Oracle Fusion Service",
+  "businessObject": "DigitalServiceDeflection",
+  "userprompt": "Dry-run digital customer service deflection.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-013",
+    "sourceObjectId": "SESSION-WAVE2-013",
+    "customerId": "ACCT-WAVE2-013",
+    "requestedAction": "Answer portal question or escalate",
+    "correlationId": "CX-CORR-PHASE4-WF013",
+    "integrationPayload": {
+      "channel": "Portal",
+      "customerId": "ACCT-WAVE2-013",
+      "question": "How do I reset the UPS alert after battery replacement?",
+      "language": "en",
+      "serviceRequestNumber": "SR-WAVE2-013",
+      "issueSummary": "UPS alert reset after battery replacement"
+    }
+  }
+}

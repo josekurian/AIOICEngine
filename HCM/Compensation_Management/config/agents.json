@@ -1,0 +1,25 @@
+{
+  "moduleCode": "COMPENSATION",
+  "agents": [
+    {
+      "name": "Compensation Planning Agent",
+      "toolScope": "COMPENSATION",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Salary Change Validation Agent",
+      "toolScope": "COMPENSATION",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Pay Equity Agent",
+      "toolScope": "COMPENSATION",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Handoff Agent",
+      "toolScope": "COMPENSATION",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

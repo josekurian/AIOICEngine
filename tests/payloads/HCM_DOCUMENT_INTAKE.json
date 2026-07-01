@@ -1,0 +1,11 @@
+{
+  "requestId": "HCM_DOCUMENT_INTAKE-REQ-1001",
+  "capabilityCode": "HCM_DOCUMENT_INTAKE",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Classify HCM documents and employee cases, extract data, and route to the right owner.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "moduleCode": "TIME_AND_LABOR",
+  "name": "Time and Labor",
+  "domain": "Workforce Management",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Time_and_Labor",
+  "primaryObjects": [
+    "Time Cards",
+    "Time Entries",
+    "Schedules",
+    "Approvals",
+    "Overtime",
+    "Shift Differentials",
+    "Payroll Transfer"
+  ],
+  "agents": [
+    "Time Validation Agent",
+    "Overtime Policy Agent",
+    "Payroll Transfer Agent",
+    "Time Exception Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

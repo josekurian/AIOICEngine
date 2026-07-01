@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-REC_OFFER_VALIDATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "RECRUITING",
+  "useCaseCode": "REC_OFFER_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Offer Validation Assistant for Recruiting Cloud. Validate offer compensation, grade, location, approvals, and downstream hire readiness.",
+  "payload": {
+    "moduleName": "Recruiting Cloud",
+    "sampleObject": "Requisitions",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Validate offer compensation, grade, location, approvals, and downstream hire readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "RECRUITING REC_OFFER_VALIDATION Offer Validation Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

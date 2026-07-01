@@ -1,0 +1,18 @@
+{
+  "requestId": "PAY-ACC-007",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "timestamp": "2026-06-18T00:42:18.793323+00:00",
+  "agentActions": [
+    "Validated request",
+    "Selected payroll tools",
+    "Applied guardrails",
+    "Generated response"
+  ],
+  "status": "ANSWER_READY",
+  "summary": "Payroll is not ready for final calculation. 3 blockers and 2 reconciliation warnings remain.",
+  "recommendedNextAction": "Payroll manager should review blockers."
+}

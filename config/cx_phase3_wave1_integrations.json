@@ -1,0 +1,211 @@
+{
+  "version": "1.0",
+  "phase": "Phase 3 - Integration Build Wave 1",
+  "package": "AIOIC_CX_WAVE1_SALES_CPQ_ORDER",
+  "defaultMode": "ANALYZE_ONLY",
+  "status": "DRY_RUN_CONTRACT_READY",
+  "integrations": [
+    {
+      "id": "CX-OIC-001",
+      "name": "Lead Capture and Enrichment",
+      "integrationCode": "AIOIC_CX_001_LEAD_CAPTURE_AND_ENRICHMENT",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_001_LEAD_CAPTURE_AND_ENRICHMENT/1.0/run",
+      "sourceSystems": ["Marketing", "Web Forms", "Partner Portal"],
+      "targetSystems": ["Oracle Sales"],
+      "canonicalObject": "Lead",
+      "operation": "upsertLead",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["leadSource", "email", "companyName", "firstName", "lastName"],
+      "businessIdentifiers": ["requestId", "leadId", "email", "accountNumber", "correlationId"],
+      "mapping": {
+        "leadSource": "Lead.Source",
+        "email": "Lead.PrimaryContact.Email",
+        "companyName": "Lead.AccountName",
+        "firstName": "Lead.PrimaryContact.FirstName",
+        "lastName": "Lead.PrimaryContact.LastName",
+        "campaignId": "Lead.CampaignId",
+        "partnerId": "Lead.PartnerId",
+        "score": "Lead.QualificationScore"
+      },
+      "validations": [
+        "Reject missing email, companyName, firstName, or lastName.",
+        "Normalize email and company name before duplicate detection.",
+        "Assign replay id from requestId plus email.",
+        "Do not create a lead when a duplicate open lead is found; return duplicate evidence."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "Lead",
+        "recommendedAction": "Create or update Oracle Sales lead after enrichment and duplicate check."
+      }
+    },
+    {
+      "id": "CX-OIC-002",
+      "name": "Account and Contact Master Sync",
+      "integrationCode": "AIOIC_CX_002_ACCOUNT_AND_CONTACT_MASTER_SYNC",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_002_ACCOUNT_AND_CONTACT_MASTER_SYNC/1.0/run",
+      "sourceSystems": ["Oracle Sales", "Oracle Fusion Service", "CDM"],
+      "targetSystems": ["Oracle Sales", "Oracle Fusion Service", "ERP Customer Master"],
+      "canonicalObject": "CustomerProfile",
+      "operation": "syncAccountContact",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["accountName", "primaryContactEmail", "sourceSystem", "sourceObjectId"],
+      "businessIdentifiers": ["requestId", "customerId", "accountNumber", "contactId", "correlationId"],
+      "mapping": {
+        "accountName": "CustomerProfile.Account.Name",
+        "accountNumber": "CustomerProfile.Account.Number",
+        "primaryContactEmail": "CustomerProfile.PrimaryContact.Email",
+        "phone": "CustomerProfile.PrimaryContact.Phone",
+        "billingAddress": "CustomerProfile.BillingAddress",
+        "shippingAddress": "CustomerProfile.ShippingAddress",
+        "sourceSystem": "CustomerProfile.Source.System",
+        "sourceObjectId": "CustomerProfile.Source.ObjectId"
+      },
+      "validations": [
+        "Run duplicate check by account number, normalized name, email, and address.",
+        "Apply survivorship rule before publishing updates.",
+        "Block destructive merges in dry-run mode.",
+        "Return stewardship recommendation for conflicting records."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "CustomerProfile",
+        "recommendedAction": "Prepare account/contact synchronization with duplicate and survivorship evidence."
+      }
+    },
+    {
+      "id": "CX-OIC-003",
+      "name": "Opportunity to CPQ Quote",
+      "integrationCode": "AIOIC_CX_003_OPPORTUNITY_TO_CPQ_QUOTE",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_003_OPPORTUNITY_TO_CPQ_QUOTE/1.0/run",
+      "sourceSystems": ["Oracle Sales"],
+      "targetSystems": ["Oracle CPQ"],
+      "canonicalObject": "QuoteDraft",
+      "operation": "createCpqQuoteDraft",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["opportunityId", "accountNumber", "currency", "lineItems"],
+      "businessIdentifiers": ["requestId", "opportunityId", "quoteId", "accountNumber", "correlationId"],
+      "mapping": {
+        "opportunityId": "QuoteDraft.SourceOpportunityId",
+        "accountNumber": "QuoteDraft.Customer.AccountNumber",
+        "currency": "QuoteDraft.CurrencyCode",
+        "priceList": "QuoteDraft.PriceList",
+        "lineItems[].itemNumber": "QuoteDraft.Lines[].ItemNumber",
+        "lineItems[].quantity": "QuoteDraft.Lines[].Quantity",
+        "lineItems[].requestedStartDate": "QuoteDraft.Lines[].RequestedStartDate"
+      },
+      "validations": [
+        "Require opportunity to be qualified before quote creation.",
+        "Validate account and contact readiness.",
+        "Validate each line has itemNumber and positive quantity.",
+        "Return quote readiness blockers instead of creating a quote in dry-run mode."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "QuoteDraft",
+        "recommendedAction": "Create CPQ quote draft from qualified opportunity context."
+      }
+    },
+    {
+      "id": "CX-OIC-004",
+      "name": "CPQ Approval and Document Generation",
+      "integrationCode": "AIOIC_CX_004_CPQ_APPROVAL_AND_DOCUMENT_GENERATION",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_004_CPQ_APPROVAL_AND_DOCUMENT_GENERATION/1.0/run",
+      "sourceSystems": ["Oracle CPQ"],
+      "targetSystems": ["Oracle CPQ", "Approvals", "Document Repository", "Oracle Sales"],
+      "canonicalObject": "QuoteApproval",
+      "operation": "prepareQuoteApprovalPackage",
+      "riskLevel": "DRAFT",
+      "requiredFields": ["quoteId", "opportunityId", "approvalReason", "quoteTotal"],
+      "businessIdentifiers": ["requestId", "quoteId", "opportunityId", "approvalId", "correlationId"],
+      "mapping": {
+        "quoteId": "QuoteApproval.QuoteId",
+        "opportunityId": "QuoteApproval.OpportunityId",
+        "approvalReason": "QuoteApproval.Reason",
+        "quoteTotal": "QuoteApproval.TotalAmount",
+        "discountPercent": "QuoteApproval.DiscountPercent",
+        "documentTemplate": "QuoteApproval.Document.Template",
+        "approverGroup": "QuoteApproval.ApproverGroup"
+      },
+      "validations": [
+        "Require approval reason for non-standard discount, margin, or terms.",
+        "Require quote total and currency before document generation.",
+        "Generate document package only after approval evidence is complete.",
+        "Return approval packet draft in dry-run mode."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "QuoteApproval",
+        "recommendedAction": "Create approval packet and controlled quote document draft."
+      }
+    },
+    {
+      "id": "CX-OIC-005",
+      "name": "Quote to ERP Order",
+      "integrationCode": "AIOIC_CX_005_QUOTE_TO_ERP_ORDER",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_005_QUOTE_TO_ERP_ORDER/1.0/run",
+      "sourceSystems": ["Oracle CPQ"],
+      "targetSystems": ["ERP Order Management"],
+      "canonicalObject": "SalesOrderDraft",
+      "operation": "createErpSalesOrderDraft",
+      "riskLevel": "WRITE_RISK",
+      "requiredFields": ["quoteId", "accountNumber", "billToSite", "shipToSite", "lineItems"],
+      "businessIdentifiers": ["requestId", "quoteId", "orderNumber", "accountNumber", "correlationId"],
+      "mapping": {
+        "quoteId": "SalesOrderDraft.SourceQuoteId",
+        "accountNumber": "SalesOrderDraft.Customer.AccountNumber",
+        "billToSite": "SalesOrderDraft.BillToSite",
+        "shipToSite": "SalesOrderDraft.ShipToSite",
+        "paymentTerms": "SalesOrderDraft.PaymentTerms",
+        "lineItems[].itemNumber": "SalesOrderDraft.Lines[].ItemNumber",
+        "lineItems[].quantity": "SalesOrderDraft.Lines[].OrderedQuantity",
+        "lineItems[].unitPrice": "SalesOrderDraft.Lines[].UnitSellingPrice"
+      },
+      "validations": [
+        "Require approved quote status.",
+        "Require account, bill-to, ship-to, item, price, and tax readiness.",
+        "Use quoteId plus version as idempotency key.",
+        "Require human approval before production order creation."
+      ],
+      "dryRunResponse": {
+        "status": "APPROVAL_CONTROLLED_READY_FOR_BUILD",
+        "canonicalObject": "SalesOrderDraft",
+        "recommendedAction": "Prepare ERP sales order draft and approval evidence; do not submit without approval."
+      }
+    },
+    {
+      "id": "CX-OIC-006",
+      "name": "Order, Shipment, Invoice Visibility",
+      "integrationCode": "AIOIC_CX_006_ORDER_SHIPMENT_INVOICE_VISIBILITY",
+      "restPath": "/ic/api/integration/v1/flows/rest/AIOIC_CX_006_ORDER_SHIPMENT_INVOICE_VISIBILITY/1.0/run",
+      "sourceSystems": ["ERP Order Management", "SCM Fulfillment", "Receivables"],
+      "targetSystems": ["Oracle Sales", "Oracle Fusion Service", "Customer 360"],
+      "canonicalObject": "OrderVisibility",
+      "operation": "publishOrderVisibility",
+      "riskLevel": "READ_ONLY",
+      "requiredFields": ["orderNumber", "accountNumber"],
+      "businessIdentifiers": ["requestId", "orderNumber", "shipmentNumber", "invoiceNumber", "correlationId"],
+      "mapping": {
+        "orderNumber": "OrderVisibility.Order.Number",
+        "orderStatus": "OrderVisibility.Order.Status",
+        "accountNumber": "OrderVisibility.Customer.AccountNumber",
+        "shipmentNumber": "OrderVisibility.Shipment.Number",
+        "shipmentStatus": "OrderVisibility.Shipment.Status",
+        "invoiceNumber": "OrderVisibility.Invoice.Number",
+        "invoiceStatus": "OrderVisibility.Invoice.Status",
+        "amountDue": "OrderVisibility.Invoice.AmountDue"
+      },
+      "validations": [
+        "Return only role-authorized order, shipment, and invoice fields.",
+        "Mask financial detail for users without receivables visibility.",
+        "Attach source timestamps for stale-data detection.",
+        "Publish read-only visibility updates to CX workspaces."
+      ],
+      "dryRunResponse": {
+        "status": "READY_FOR_BUILD",
+        "canonicalObject": "OrderVisibility",
+        "recommendedAction": "Publish order, shipment, and invoice visibility summary to CX users."
+      }
+    }
+  ]
+}

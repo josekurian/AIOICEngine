@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "EPM_PROFITABILITY_AND_COST_MANAGEMENT_AGENT",
+  "module": "Profitability and Cost Management",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

@@ -1,0 +1,882 @@
+capabilities:
+  - code: DISCOVERY_WORKFLOW
+    name: Discovery Workflow
+    description: Discover OIC projects, integrations, packages, connections, lookups, schedules, and Fusion metadata.
+    primaryAgent: KnowledgeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - DiscoverOICMetadataTool
+      - DiscoverFusionMetadataTool
+  - code: METADATA_INGESTION
+    name: Metadata Ingestion
+    description: Normalize discovered metadata into JSONL, graph nodes, and RAG documents.
+    primaryAgent: KnowledgeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - NormalizeMetadataTool
+      - IngestMetadataTool
+  - code: KNOWLEDGE_GRAPH_POPULATION
+    name: Knowledge Graph Population
+    description: Create graph relationships across integrations, endpoints, mappings, faults, policies, and tools.
+    primaryAgent: KnowledgeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - PopulateKnowledgeGraphTool
+  - code: AGENT_COLLABORATION
+    name: Agent Collaboration
+    description: Route requests to specialized agents and combine results.
+    primaryAgent: AIOICRouterAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - RouteAgentRequestTool
+  - code: PAYROLL_VALIDATION
+    name: Payroll Validation
+    description: Validate payroll readiness, missing cards, time/absence issues, and blockers.
+    primaryAgent: ValidationAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - GetPayrollRelationshipTool
+      - GetCalculationCardsTool
+      - GetTimeCardStatusTool
+      - GetAbsencesTool
+  - code: PAYROLL_RECONCILIATION
+    name: Payroll Reconciliation
+    description: Compare payroll results against source inputs, prior periods, and ERP postings.
+    primaryAgent: ReconciliationAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - RunHCMExtractTool
+      - GetERPPostingTool
+      - CreateVarianceReportTool
+  - code: PAYROLL_COMPLIANCE
+    name: Payroll Compliance
+    description: Check payroll operations against policies, cutoffs, jurisdiction rules, and approvals.
+    primaryAgent: ComplianceAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - SearchPayrollKnowledgeBaseTool
+      - CreateComplianceFindingTool
+  - code: PAYROLL_AUDIT
+    name: Payroll Audit
+    description: Generate audit evidence, control summary, and approval trail.
+    primaryAgent: AuditAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - CreateAuditReportTool
+      - GetApprovalHistoryTool
+  - code: OIC_MAPPING_GENERATION
+    name: OIC Mapping Generation
+    description: Generate mapping recommendations and transformation logic from source/target schemas.
+    primaryAgent: MappingAgent
+    riskLevel: DRAFT
+    defaultMode: CREATE_DRAFT
+    tools:
+      - GetSchemaMetadataTool
+      - GenerateMappingSpecTool
+  - code: OIC_FAULT_REMEDIATION
+    name: OIC Fault Remediation
+    description: Classify failed OIC instances and recommend fixes.
+    primaryAgent: ExceptionAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - GetOICFaultTool
+      - SearchRunbookTool
+      - RecommendFixTool
+  - code: OIC_LOOKUP_OPTIMIZATION
+    name: OIC Lookup Optimization
+    description: Detect unused, duplicate, stale, or inconsistent lookup entries and suggest cleanup.
+    primaryAgent: MappingAgent
+    riskLevel: DRAFT
+    defaultMode: CREATE_DRAFT
+    tools:
+      - RetrieveLookupsTool
+      - AnalyzeLookupUsageTool
+  - code: EVENT_PROCESSING
+    name: Event Processing
+    description: Process Fusion/OIC events and trigger AI workflows.
+    primaryAgent: MonitoringAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - ReceiveEventTool
+      - ClassifyEventTool
+  - code: SCHEDULED_INTEGRATION_EXECUTION
+    name: Scheduled Integration Execution
+    description: Run scheduled control workflows and monitor outputs.
+    primaryAgent: MonitoringAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - SubmitScheduledIntegrationTool
+      - MonitorScheduleTool
+  - code: INTEGRATION_RETRY
+    name: Integration Retry
+    description: Retry or reprocess failed OIC integration instances when policy allows.
+    primaryAgent: ExceptionAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - RetryIntegrationTool
+  - code: AUTONOMOUS_RECOVERY
+    name: Autonomous Recovery
+    description: Apply pre-approved low-risk fixes and rerun failed flows.
+    primaryAgent: ExceptionAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - ApplyRemediationTool
+      - RetryIntegrationTool
+  - code: DATA_MIGRATION_EXECUTION
+    name: Data Migration Execution
+    description: Execute controlled HDL/FBDI/data migration workflows.
+    primaryAgent: MigrationAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - LoadHDLFileTool
+      - LoadFBDIFileTool
+      - MonitorDataLoadTool
+  - code: CONFIGURATION_MIGRATION
+    name: Configuration Migration
+    description: Migrate OIC packages, lookups, connections configuration, schedules, and environment-specific values.
+    primaryAgent: MigrationAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - ImportPackageTool
+      - UpdateLookupTool
+      - ActivateIntegrationTool
+  - code: SECURITY_MIGRATION
+    name: Security Migration
+    description: Migrate roles, access policies, certificates, and credential placeholders with approvals.
+    primaryAgent: MigrationAgent
+    riskLevel: CRITICAL
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - CreateSecurityMigrationPlanTool
+  - code: TESTING_WORKFLOW
+    name: Testing Workflow
+    description: Run smoke, regression, contract, and agent behavior tests.
+    primaryAgent: ValidationAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - RunPostmanCollectionTool
+      - RunPytestSuiteTool
+  - code: RELEASE_WORKFLOW
+    name: Release Workflow
+    description: Generate release plan, pre-checks, deployment steps, and go/no-go summary.
+    primaryAgent: ReleaseAgent
+    riskLevel: DRAFT
+    defaultMode: CREATE_DRAFT
+    tools:
+      - CreateReleasePlanTool
+      - CreateReleaseNotesTool
+  - code: AGENT_EVALUATION
+    name: Agent Evaluation
+    description: Score agent decisions against expected outputs and safety policies.
+    primaryAgent: ReleaseAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - EvaluateAgentRunTool
+  - code: AGENT_GOVERNANCE
+    name: Agent Governance
+    description: Enforce policies for tools, modes, approvals, logging, and sensitive data.
+    primaryAgent: ComplianceAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - EvaluateGovernancePolicyTool
+  - code: AI_ESCALATION
+    name: AI Escalation
+    description: Escalate low confidence, high risk, or policy conflicts to human owners.
+    primaryAgent: AIOICRouterAgent
+    riskLevel: DRAFT
+    defaultMode: CREATE_DRAFT
+    tools:
+      - CreateEscalationTool
+      - NotifyOwnerTool
+  - code: HUMAN_IN_THE_LOOP_APPROVAL
+    name: Human-in-the-loop Approval
+    description: Create approval requests with evidence and block writes until approved.
+    primaryAgent: HITLApprovalAgent
+    riskLevel: DRAFT
+    defaultMode: CREATE_DRAFT
+    tools:
+      - CreateApprovalTaskTool
+      - ReadApprovalDecisionTool
+  - code: EXECUTIVE_COPILOT_WORKFLOW
+    name: Executive Copilot Workflow
+    description: Generate executive summaries for payroll, release, incidents, and risk.
+    primaryAgent: ExecutiveCopilotAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - GenerateExecutiveSummaryTool
+  - code: ERP_PRIMAVERA_P6_INTEGRATION
+    name: ERP Primavera P6 Integration
+    description: Discover, validate, and govern Oracle Fusion ERP project controls integration with Oracle Primavera P6 EPPM or Primavera Cloud.
+    primaryAgent: ERPPrimaveraP6IntegrationAgent
+    riskLevel: WRITE_RISK
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - DiscoverERPProjectControlsTool
+      - DiscoverPrimaveraP6ProjectTool
+      - ValidateERPP6MappingTool
+      - AnalyzeP6ScheduleHealthTool
+      - SubmitERPP6SyncDraftTool
+  - code: KNOWLEDGE_RETRIEVAL
+    name: Knowledge Retrieval
+    description: Search graph and document knowledge sources for relevant context.
+    primaryAgent: KnowledgeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeGraphSearchTool
+      - KnowledgeBaseSearchTool
+  - code: RAG_QUERY
+    name: RAG Query
+    description: Run semantic, text, and hybrid RAG queries for policies, runbooks, mappings, and fault history.
+    primaryAgent: KnowledgeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - RAGQueryTool
+  - code: OBSERVABILITY_WORKFLOW
+    name: Observability Workflow
+    description: Collect telemetry, correlation ids, tool calls, latency, logs, and health status.
+    primaryAgent: MonitoringAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - CollectTelemetryTool
+      - CreateObservabilityReportTool
+  - code: ROOT_CAUSE_ANALYSIS
+    name: Root Cause Analysis
+    description: Use graph, RAG, logs, and history to determine likely root cause.
+    primaryAgent: ExceptionAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - AnalyzeRootCauseTool
+      - SearchSimilarFaultsTool
+  - code: SELF_HEALING_OPERATIONS
+    name: Self-Healing Operations
+    description: Combine monitoring, RCA, approved remediation, retry, and reporting.
+    primaryAgent: ExceptionAgent
+    riskLevel: WRITE_RISK
+    defaultMode: SUBMIT_WITH_APPROVAL
+    tools:
+      - ApplyRemediationTool
+      - RetryIntegrationTool
+      - CreateClosureReportTool
+  - code: INVOICE_INTAKE_AUTOMATION
+    name: Invoice Intake Automation
+    description: Capture supplier invoices from email, portal, EDI, scan, and API channels and normalize intake metadata.
+    primaryAgent: InvoiceIntakeAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: INVOICE_OCR_EXTRACTION
+    name: Invoice OCR Extraction
+    description: Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.
+    primaryAgent: InvoiceOCRExtractionAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: SUPPLIER_IDENTITY_VALIDATION
+    name: Supplier Identity Validation
+    description: Validate supplier identity, supplier site, remit-to details, tax registration, and bank account signals.
+    primaryAgent: SupplierIdentityValidationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PURCHASE_ORDER_MATCHING
+    name: Purchase Order Matching
+    description: Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.
+    primaryAgent: PurchaseOrderMatchAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: RECEIPT_ACCRUAL_RECONCILIATION
+    name: Receipt Accrual Reconciliation
+    description: Reconcile receipts, accruals, uninvoiced receipts, and AP invoice activity.
+    primaryAgent: ReceiptAccrualReconciliationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: DUPLICATE_INVOICE_DETECTION
+    name: Duplicate Invoice Detection
+    description: Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.
+    primaryAgent: DuplicateInvoiceDetectionAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: TAX_VALIDATION_AUTOMATION
+    name: Tax Validation Automation
+    description: Validate tax classification, tax rate, exemptions, withholding, and jurisdiction-specific invoice tax rules.
+    primaryAgent: TaxValidationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PAYMENT_TERMS_OPTIMIZATION
+    name: Payment Terms Optimization
+    description: Validate payment terms and identify early-payment discount or working-capital opportunities.
+    primaryAgent: PaymentTermsOptimizationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: INVOICE_EXCEPTION_TRIAGE
+    name: Invoice Exception Triage
+    description: Classify invoice exceptions, assign owners, suggest resolutions, and prepare approval evidence.
+    primaryAgent: InvoiceExceptionTriageAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: APPROVAL_ROUTING_AUTOMATION
+    name: Approval Routing Automation
+    description: Route invoices and exceptions to the right approvers using policy, amount, supplier, project, and cost center context.
+    primaryAgent: ApprovalRoutingAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: GL_CODING_RECOMMENDATION
+    name: GL Coding Recommendation
+    description: Recommend invoice distributions, GL code combinations, project/task coding, and allocation splits.
+    primaryAgent: GLCodingRecommendationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: SPEND_POLICY_COMPLIANCE
+    name: Spend Policy Compliance
+    description: Check invoice and purchase activity against spend policies, contract terms, limits, and approval rules.
+    primaryAgent: SpendPolicyComplianceAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: FRAUD_RISK_SCORING
+    name: Fraud Risk Scoring
+    description: Score invoices and suppliers for fraud indicators, anomalies, bank changes, and suspicious payment patterns.
+    primaryAgent: FraudRiskScoringAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CONTRACT_COMPLIANCE_VALIDATION
+    name: Contract Compliance Validation
+    description: Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.
+    primaryAgent: ContractComplianceAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CASH_FORECAST_IMPACT_ANALYSIS
+    name: Cash Forecast Impact Analysis
+    description: Estimate cash forecast impact of invoices, payment holds, discounts, and payment run timing.
+    primaryAgent: CashForecastImpactAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: SUPPLIER_STATEMENT_RECONCILIATION
+    name: Supplier Statement Reconciliation
+    description: Reconcile supplier statements with open invoices, payments, credits, holds, and disputes.
+    primaryAgent: SupplierStatementReconciliationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CREDIT_MEMO_MATCHING
+    name: Credit Memo Matching
+    description: Match credit memos to invoices, returns, rebates, and supplier disputes.
+    primaryAgent: CreditMemoMatchingAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PAYMENT_HOLD_REVIEW
+    name: Payment Hold Review
+    description: Review payment holds, required evidence, risk, owner, and approval readiness for release.
+    primaryAgent: PaymentHoldReviewAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: INVOICE_POSTING_READINESS
+    name: Invoice Posting Readiness
+    description: Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.
+    primaryAgent: InvoicePostingReadinessAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: AP_CLOSE_READINESS
+    name: AP Close Readiness
+    description: Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.
+    primaryAgent: APCloseReadinessAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: VENDOR_ONBOARDING_AUTOMATION
+    name: Vendor Onboarding Automation
+    description: Coordinate supplier onboarding, required documents, tax forms, banking evidence, and risk checks.
+    primaryAgent: VendorOnboardingAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: SUPPLIER_BANK_CHANGE_REVIEW
+    name: Supplier Bank Change Review
+    description: Assess bank account changes, fraud risk, verification evidence, and approval requirements.
+    primaryAgent: SupplierBankChangeAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: EXPENSE_RECEIPT_AUDIT
+    name: Expense Receipt Audit
+    description: Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.
+    primaryAgent: ExpenseReceiptAuditAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: TRAVEL_EXPENSE_POLICY_VALIDATION
+    name: Travel Expense Policy Validation
+    description: Validate travel and expense reports against policy, per diem, receipt, and approval rules.
+    primaryAgent: TAndEPolicyAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PROCUREMENT_REQUISITION_VALIDATION
+    name: Procurement Requisition Validation
+    description: Validate requisitions for supplier, category, budget, contract, and approval readiness.
+    primaryAgent: ProcurementRequisitionAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: SOURCING_EVENT_ANALYSIS
+    name: Sourcing Event Analysis
+    description: Analyze sourcing events, supplier responses, commercial differences, and award recommendations.
+    primaryAgent: SourcingEventAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CONTRACT_CLAUSE_REVIEW
+    name: Contract Clause Review
+    description: Extract clauses, detect risks, map obligations, and prepare review summaries.
+    primaryAgent: ContractClauseReviewAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: ORDER_TO_CASH_COLLECTIONS
+    name: Order-to-Cash Collections
+    description: Prioritize collections, explain overdue drivers, and draft customer outreach with account context.
+    primaryAgent: OrderToCashCollectionsAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CUSTOMER_CREDIT_RISK_REVIEW
+    name: Customer Credit Risk Review
+    description: Assess customer credit risk, limit changes, payment behavior, and order hold recommendations.
+    primaryAgent: CustomerCreditRiskAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: CASH_APPLICATION_AUTOMATION
+    name: Cash Application Automation
+    description: Match receipts to invoices, deductions, remittances, and customer accounts.
+    primaryAgent: CashApplicationAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: REVENUE_RECOGNITION_VALIDATION
+    name: Revenue Recognition Validation
+    description: Validate revenue events, performance obligations, billing data, and recognition exceptions.
+    primaryAgent: RevenueRecognitionAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PROJECT_COSTING_VALIDATION
+    name: Project Costing Validation
+    description: Validate project costs, commitments, budgets, and transaction controls.
+    primaryAgent: ProjectCostingAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PROJECT_BILLING_READINESS
+    name: Project Billing Readiness
+    description: Check project contracts, milestones, expenditure eligibility, billing events, and invoice readiness.
+    primaryAgent: ProjectBillingAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PRIMAVERA_SCHEDULE_RISK_REVIEW
+    name: Primavera Schedule Risk Review
+    description: Analyze P6 critical path, baseline drift, activity delays, float erosion, and ERP impact.
+    primaryAgent: PrimaveraScheduleRiskAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: INVENTORY_REPLENISHMENT_ANALYSIS
+    name: Inventory Replenishment Analysis
+    description: Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.
+    primaryAgent: InventoryReplenishmentAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: DEMAND_FORECAST_EXCEPTION_ANALYSIS
+    name: Demand Forecast Exception Analysis
+    description: Detect demand forecast outliers, bias, volatility, and planning exceptions.
+    primaryAgent: DemandForecastAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: MANUFACTURING_WORK_ORDER_READINESS
+    name: Manufacturing Work Order Readiness
+    description: Validate work orders, materials, resources, quality holds, and schedule readiness.
+    primaryAgent: ManufacturingWorkOrderAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: QUALITY_INSPECTION_TRIAGE
+    name: Quality Inspection Triage
+    description: Triage quality inspections, nonconformance records, CAPA evidence, and supplier quality issues.
+    primaryAgent: QualityInspectionAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: MAINTENANCE_WORK_ORDER_PRIORITIZATION
+    name: Maintenance Work Order Prioritization
+    description: Prioritize maintenance work orders using asset criticality, parts readiness, downtime, and risk.
+    primaryAgent: MaintenanceWorkOrderAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: HCM_DOCUMENT_INTAKE
+    name: HCM Document Intake
+    description: Classify HCM documents and employee cases, extract data, and route to the right owner.
+    primaryAgent: HCMDocumentIntakeAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: PAYROLL_ANOMALY_DETECTION
+    name: Payroll Anomaly Detection
+    description: Detect unusual payroll results, retro changes, missing inputs, and variance outliers.
+    primaryAgent: PayrollAnomalyAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: BENEFITS_ELIGIBILITY_REVIEW
+    name: Benefits Eligibility Review
+    description: Review benefits eligibility, life events, enrollment gaps, and carrier file exceptions.
+    primaryAgent: BenefitsEligibilityAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: RECRUITING_SCREENING_ASSIST
+    name: Recruiting Screening Assist
+    description: Summarize candidate fit, gaps, screening evidence, and compliance considerations.
+    primaryAgent: RecruitingScreeningAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: EMPLOYEE_HELP_DESK_TRIAGE
+    name: Employee Help Desk Triage
+    description: Triage employee service requests and draft policy-grounded responses.
+    primaryAgent: EmployeeHelpDeskAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: OIC_FAULT_PREDICTION
+    name: OIC Fault Prediction
+    description: Predict likely integration failures from payload, endpoint, schedule, credential, and mapping signals.
+    primaryAgent: IntegrationFaultPredictorAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: OIC_MAPPING_COPILOT
+    name: OIC Mapping Copilot
+    description: Recommend OIC mappings, transformations, lookups, and schema alignments.
+    primaryAgent: IntegrationMappingCopilotAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: DATA_QUALITY_STEWARD
+    name: Data Quality Steward
+    description: Profile master and transaction data quality, detect defects, and prepare remediation plans.
+    primaryAgent: DataQualityStewardAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: AUDIT_EVIDENCE_AUTOMATION
+    name: Audit Evidence Automation
+    description: Collect audit evidence, summarize control operation, and prepare review-ready narratives.
+    primaryAgent: AuditEvidenceAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: POLICY_CHANGE_IMPACT_ANALYSIS
+    name: Policy Change Impact Analysis
+    description: Assess downstream impact of policy, configuration, approval, and process changes.
+    primaryAgent: PolicyChangeImpactAgent
+    riskLevel: READ_ONLY
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool
+  - code: EXECUTIVE_OPS_BRIEFING
+    name: Executive Ops Briefing
+    description: Generate executive summaries for operational health, risks, exceptions, and recommended actions.
+    primaryAgent: ExecutiveOpsBriefingAgent
+    riskLevel: DRAFT
+    defaultMode: ANALYZE_ONLY
+    tools:
+      - KnowledgeBaseSearchTool
+      - KnowledgeGraphSearchTool
+      - GovernanceEvaluateTool
+      - ApprovalCreateTool
+      - ObservabilityLogTool

@@ -1,0 +1,11 @@
+{
+  "requestId": "REVENUE_RECOGNITION_VALIDATION-REQ-1001",
+  "capabilityCode": "REVENUE_RECOGNITION_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate revenue events, performance obligations, billing data, and recognition exceptions.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

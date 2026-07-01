@@ -1,0 +1,27 @@
+{
+  "requestId": "SCM_SUPPLIER_NEGOTIATION_SUMMARY-REQ-1001",
+  "capabilityCode": "SCM_SUPPLIER_NEGOTIATION_SUMMARY",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-SCM-002",
+    "domain": "SCM",
+    "agentType": "GENERATIVE",
+    "fusionObjects": [
+      "Negotiation",
+      "Supplier Response",
+      "Sourcing Event",
+      "Contract Clause"
+    ],
+    "requestedOutcome": "Summaries of complex supplier proposals, negotiations, concessions, obligations, and open decisions.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Strategic sourcing and procurement leadership",
+      "oicIntegrationPattern": "FUSION_SOURCING_ADAPTER + DOCUMENT_AI + RAG_CONTRACT_CONTEXT"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "requestId": "REQ-TEST_FAST_FORMULA-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "TEST_FAST_FORMULA",
+  "mode": "ANALYZE_ONLY",
+  "environment": "DEV",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Generate test cases for active, inactive, employee and contingent worker assignment statuses.",
+  "payload": {
+    "testCases": [
+      {
+        "PER_ASG_ASSIGNMENT_STATUS_TYPE": "ACTIVE",
+        "PER_ASG_WORKER_TYPE": "EMPLOYEE",
+        "expected": "Y"
+      },
+      {
+        "PER_ASG_ASSIGNMENT_STATUS_TYPE": "INACTIVE",
+        "PER_ASG_WORKER_TYPE": "EMPLOYEE",
+        "expected": "N"
+      }
+    ]
+  },
+  "artifactType": "FAST_FORMULA",
+  "formulaName": "AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES",
+  "formulaType": "Extract Criteria Rule"
+}

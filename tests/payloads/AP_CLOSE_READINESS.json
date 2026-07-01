@@ -1,0 +1,11 @@
+{
+  "requestId": "AP_CLOSE_READINESS-REQ-1001",
+  "capabilityCode": "AP_CLOSE_READINESS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

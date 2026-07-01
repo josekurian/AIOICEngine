@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0003",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "KNOWLEDGE_GRAPH_POPULATION",
+  "capabilityName": "Knowledge Graph Population",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Knowledge Graph Population in ANALYZE_ONLY mode for sample AIOICEngine testing. Create graph relationships across integrations, endpoints, mappings, faults, policies, and tools.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "KnowledgeAgent",
+    "expectedTools": [
+      "PopulateKnowledgeGraphTool"
+    ]
+  }
+}

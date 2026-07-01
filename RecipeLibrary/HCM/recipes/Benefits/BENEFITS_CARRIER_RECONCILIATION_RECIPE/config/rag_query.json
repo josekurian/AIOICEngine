@@ -1,0 +1,10 @@
+{
+  "recipeCode": "BENEFITS_CARRIER_RECONCILIATION_RECIPE",
+  "knowledgeBase": "HCM_BENEFITS_KB",
+  "query": {
+    "SemanticSearchQuery": "Find benefits policy, plan document, carrier, and configuration guidance for: Reconcile HCM benefits enrollments with carrier files",
+    "TextSearchQuery": "benefits enrollment carrier plan eligibility life event deduction",
+    "maxResults": 8,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

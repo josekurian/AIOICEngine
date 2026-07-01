@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "EXP_ONBOARDING_JOURNEY",
+      "query": {
+        "SemanticSearchQuery": "Launch and monitor onboarding journeys based on hire events and role/location context. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_ONBOARDING_JOURNEY Onboarding Journey Automation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "EXP_OFFBOARDING_JOURNEY",
+      "query": {
+        "SemanticSearchQuery": "Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_OFFBOARDING_JOURNEY Offboarding Journey Automation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "EXP_EMPLOYEE_COPILOT",
+      "query": {
+        "SemanticSearchQuery": "Answer employee questions and invoke safe self-service actions through OIC tools. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_EMPLOYEE_COPILOT Employee Experience Copilot",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "EXP_JOURNEY_ANALYTICS",
+      "query": {
+        "SemanticSearchQuery": "Analyze journey completion rates, bottlenecks, and overdue tasks. for Employee Experience (Journeys / ME) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "EMPLOYEE_EXPERIENCE EXP_JOURNEY_ANALYTICS Journey Completion Analytics",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

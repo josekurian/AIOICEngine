@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-BENEFITS_LIFE_EVENT_AUDIT_RECIPE-001",
+  "conversationId": "HCM-BENEFITS-DEMO-001",
+  "module": "BENEFITS",
+  "recipeCode": "BENEFITS_LIFE_EVENT_AUDIT_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "",
+  "payrollName": "",
+  "personNumber": "100245",
+  "userprompt": "Validate life events such as marriage, birth, divorce, and loss of coverage",
+  "payload": {
+    "personNumber": "100245",
+    "lifeEventType": "Birth",
+    "eventDate": "2026-06-01"
+  }
+}

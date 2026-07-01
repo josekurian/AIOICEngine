@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-HD_CASE_ROOT_CAUSE-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "HR_HELP_DESK",
+  "useCaseCode": "HD_CASE_ROOT_CAUSE",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Case Root Cause Analytics for HR Help Desk. Group cases by root cause and recommend automation opportunities.",
+  "payload": {
+    "moduleName": "HR Help Desk",
+    "sampleObject": "Service Requests",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Group cases by root cause and recommend automation opportunities. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "HR_HELP_DESK HD_CASE_ROOT_CAUSE Case Root Cause Analytics",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "InventoryReplenishmentAgent",
+  "capabilityCode": "INVENTORY_REPLENISHMENT_ANALYSIS",
+  "name": "Inventory Replenishment Analysis",
+  "endpoint": "/agent/aioic/inventory_replenishment/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Inventory exception, reorder, and supply risk analysis",
+  "description": "Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "INVENTORY_REPLENISHMENT_ANALYSIS-REQ-1001",
+    "capabilityCode": "INVENTORY_REPLENISHMENT_ANALYSIS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Analyze inventory shortages, reorder signals, reservations, and supply disruption risk.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Inventory Replenishment Analysis completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "InventoryReplenishmentAgent"
+  }
+}

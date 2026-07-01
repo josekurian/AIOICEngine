@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-WHS_COMPLIANCE_REPORT-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "useCaseCode": "WHS_COMPLIANCE_REPORT",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Safety Compliance Report for Workforce Health and Safety. Generate compliance summary across incidents, actions, and training completion.",
+  "payload": {
+    "moduleName": "Workforce Health and Safety",
+    "sampleObject": "Incidents",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Generate compliance summary across incidents, actions, and training completion. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_COMPLIANCE_REPORT Safety Compliance Report",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

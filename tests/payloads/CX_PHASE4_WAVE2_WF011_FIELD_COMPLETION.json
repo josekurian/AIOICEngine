@@ -1,0 +1,28 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-011",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Field Completion",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Field Service",
+  "targetSystem": "Oracle Fusion Service",
+  "businessObject": "FieldActivity",
+  "userprompt": "Dry-run field visit completion to service resolution.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-011",
+    "sourceObjectId": "ACT-WAVE2-011",
+    "customerId": "ACCT-WAVE2-011",
+    "requestedAction": "Summarize field completion",
+    "correlationId": "CX-CORR-PHASE4-WF011",
+    "integrationPayload": {
+      "serviceRequestNumber": "SR-WAVE2-011",
+      "customerId": "ACCT-WAVE2-011",
+      "address": "200 Service Loop, Austin, TX",
+      "activityType": "Completion Update",
+      "requestedDate": "2026-07-02",
+      "issueSummary": "Technician replaced battery module and cleared alarm."
+    }
+  }
+}

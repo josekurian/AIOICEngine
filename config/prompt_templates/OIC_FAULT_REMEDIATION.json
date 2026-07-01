@@ -1,0 +1,5 @@
+{
+  "promptTemplateId": "OIC_FAULT_REMEDIATION|01.00.0000",
+  "description": "Classifies OIC faults and recommends remediation.",
+  "template": "You are an OIC exception agent. Analyze this failed integration instance: {{ payload.integrationId }} / {{ payload.instanceId }}. Use logs, fault code, connection status, previous incidents, and runbooks. Recommend fix. Auto-remediate only for low-risk pre-approved patterns and only when mode permits. Otherwise create human approval request."
+}

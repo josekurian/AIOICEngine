@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-CAREER_PATH_RAG_QA-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "CAREER_DEVELOPMENT",
+  "useCaseCode": "CAREER_PATH_RAG_QA",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Career Policy RAG Assistant for Career Development. Answer employee career policy questions using curated HR knowledge.",
+  "payload": {
+    "moduleName": "Career Development",
+    "sampleObject": "Career Paths",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Answer employee career policy questions using curated HR knowledge. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_PATH_RAG_QA Career Policy RAG Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

@@ -1,0 +1,92 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine HCM Recipe Library API
+  version: 01.00.0000
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/AIOIC_HCM_RECIPE_WRAPPER/1.0
+paths:
+  /agent/hcm/payroll/run:
+    post:
+      summary: Run Payroll recipe AI automation
+      operationId: runPayrollRecipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HCMRecipeRequest'
+      responses:
+        '200':
+          description: Recipe result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HCMRecipeResponse'
+  /agent/hcm/benefits/run:
+    post:
+      summary: Run Benefits recipe AI automation
+      operationId: runBenefitsRecipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HCMRecipeRequest'
+      responses:
+        '200':
+          description: Recipe result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HCMRecipeResponse'
+  /agent/hcm/run:
+    post:
+      summary: Run GenericHCM recipe AI automation
+      operationId: runGenericHCMRecipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HCMRecipeRequest'
+      responses:
+        '200':
+          description: Recipe result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HCMRecipeResponse'
+components:
+  schemas:
+    HCMRecipeRequest:
+      type: object
+      required: [requestId, conversationId, module, recipeCode, mode, userprompt]
+      properties:
+        requestId: {type: string}
+        conversationId: {type: string}
+        module: {type: string, enum: [PAYROLL, BENEFITS]}
+        recipeCode: {type: string}
+        mode: {type: string, enum: [ANALYZE_ONLY, SUGGEST_ACTION, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK]}
+        businessUnit: {type: string}
+        legislativeDataGroup: {type: string}
+        payrollName: {type: string}
+        personNumber: {type: string}
+        userprompt: {type: string}
+        payload: {type: object}
+    HCMRecipeResponse:
+      type: object
+      properties:
+        requestId: {type: string}
+        conversationId: {type: string}
+        recipeCode: {type: string}
+        status: {type: string}
+        riskLevel: {type: string}
+        summary: {type: string}
+        agentActions:
+          type: array
+          items: {type: string}
+        findings:
+          type: array
+          items: {type: object}
+        recommendedNextAction: {type: string}
+        humanApprovalRequired: {type: boolean}

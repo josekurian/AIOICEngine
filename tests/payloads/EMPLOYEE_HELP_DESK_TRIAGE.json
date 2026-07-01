@@ -1,0 +1,11 @@
+{
+  "requestId": "EMPLOYEE_HELP_DESK_TRIAGE-REQ-1001",
+  "capabilityCode": "EMPLOYEE_HELP_DESK_TRIAGE",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Triage employee service requests and draft policy-grounded responses.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

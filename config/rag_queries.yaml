@@ -1,0 +1,25 @@
+queries:
+  - name: payroll_validation_semantic
+    request:
+      SemanticSearchQuery: "What validation checks are required before running payroll calculation?"
+      TextSearchQuery: "payroll validation pre-run tax card time card absence"
+      maxResults: 8
+      augmentResponseWithSurroundingTextChunksCount: 2
+  - name: oic_fault_remediation_hybrid
+    request:
+      SemanticSearchQuery: "How to fix integration failures caused by authentication expired credentials or endpoint timeout?"
+      TextSearchQuery: "OIC fault authentication timeout retry connection"
+      maxResults: 10
+      augmentResponseWithSurroundingTextChunksCount: 2
+  - name: mapping_generation_semantic
+    request:
+      SemanticSearchQuery: "Transformation rules for mapping Fusion HCM payroll data to ERP journal import format"
+      TextSearchQuery: "payroll ERP journal mapping transformation"
+      maxResults: 8
+      augmentResponseWithSurroundingTextChunksCount: 2
+  - name: release_governance_hybrid
+    request:
+      SemanticSearchQuery: "Controls required before migrating OIC integrations to production"
+      TextSearchQuery: "OIC release checklist production migration approval rollback"
+      maxResults: 8
+      augmentResponseWithSurroundingTextChunksCount: 2

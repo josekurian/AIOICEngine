@@ -1,0 +1,35 @@
+{
+  "agentName": "DemandForecastAgent",
+  "capabilityCode": "DEMAND_FORECAST_EXCEPTION_ANALYSIS",
+  "name": "Demand Forecast Exception Analysis",
+  "endpoint": "/agent/aioic/demand_forecast/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Demand forecast exception analysis and planning signals",
+  "description": "Detect demand forecast outliers, bias, volatility, and planning exceptions.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "DEMAND_FORECAST_EXCEPTION_ANALYSIS-REQ-1001",
+    "capabilityCode": "DEMAND_FORECAST_EXCEPTION_ANALYSIS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Detect demand forecast outliers, bias, volatility, and planning exceptions.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Demand Forecast Exception Analysis completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "DemandForecastAgent"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "requestId": "AIOIC-REQ-0013",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "SCHEDULED_INTEGRATION_EXECUTION",
+  "capabilityName": "Scheduled Integration Execution",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Scheduled Integration Execution in SUBMIT_WITH_APPROVAL mode for sample AIOICEngine testing. Run scheduled control workflows and monitor outputs.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "MonitoringAgent",
+    "expectedTools": [
+      "SubmitScheduledIntegrationTool",
+      "MonitorScheduleTool"
+    ]
+  }
+}

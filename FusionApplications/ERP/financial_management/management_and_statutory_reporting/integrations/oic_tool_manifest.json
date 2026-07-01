@@ -1,0 +1,21 @@
+{
+  "module": "Management and Statutory Reporting",
+  "application": "ERP",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "ERP_MANAGEMENT_AND_STATUTORY_REPORTING_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/erp/management_and_statutory_reporting/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

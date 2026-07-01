@@ -1,0 +1,49 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "PAYROLL_PRE_RUN_AUDIT",
+      "query": {
+        "SemanticSearchQuery": "Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PAYROLL PAYROLL_PRE_RUN_AUDIT Payroll Pre-run Readiness Audit",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PAYROLL_FLOW_SUBMIT",
+      "query": {
+        "SemanticSearchQuery": "Submit payroll flows only after validation and human approval gates. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PAYROLL PAYROLL_FLOW_SUBMIT Submit Payroll Flow with Approval",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PAYROLL_RECONCILIATION",
+      "query": {
+        "SemanticSearchQuery": "Reconcile payroll results, costing, payments, and GL posting extracts. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PAYROLL PAYROLL_RECONCILIATION Payroll-to-GL Reconciliation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PAYROLL_VARIANCE_ANALYSIS",
+      "query": {
+        "SemanticSearchQuery": "Explain earning, deduction, tax, net pay, and department-level variances. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PAYROLL PAYROLL_VARIANCE_ANALYSIS Payroll Variance Analysis",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PAYROLL_FAULT_REMEDIATION",
+      "query": {
+        "SemanticSearchQuery": "Diagnose failed payroll integrations and suggest or execute safe retries. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PAYROLL PAYROLL_FAULT_REMEDIATION Payroll Integration Fault Remediation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "APCloseReadinessAgent",
+  "capabilityCode": "AP_CLOSE_READINESS",
+  "name": "AP Close Readiness",
+  "endpoint": "/agent/aioic/a_p_close_readiness/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "AP period close readiness and blocker analysis",
+  "description": "Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "AP_CLOSE_READINESS-REQ-1001",
+    "capabilityCode": "AP_CLOSE_READINESS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Analyze AP close blockers, unmatched invoices, holds, accrual issues, and reconciliation gaps.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "AP Close Readiness completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "APCloseReadinessAgent"
+  }
+}

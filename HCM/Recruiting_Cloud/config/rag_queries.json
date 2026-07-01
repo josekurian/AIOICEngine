@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "REC_REQ_INTAKE",
+      "query": {
+        "SemanticSearchQuery": "Validate job requisition data, approvals, job/position alignment, and posting readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "RECRUITING REC_REQ_INTAKE Requisition Intake Validation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "REC_CANDIDATE_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Synchronize candidate and application updates with external job portals and assessment providers. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "RECRUITING REC_CANDIDATE_SYNC Candidate Integration Sync",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "REC_OFFER_VALIDATION",
+      "query": {
+        "SemanticSearchQuery": "Validate offer compensation, grade, location, approvals, and downstream hire readiness. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "RECRUITING REC_OFFER_VALIDATION Offer Validation Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "REC_HIRE_HANDOFF",
+      "query": {
+        "SemanticSearchQuery": "Coordinate conversion from accepted offer to worker creation and onboarding journeys. for Recruiting Cloud using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "RECRUITING REC_HIRE_HANDOFF Candidate-to-Hire Handoff",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

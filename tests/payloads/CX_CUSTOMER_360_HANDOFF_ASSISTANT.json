@@ -1,0 +1,28 @@
+{
+  "requestId": "CX_CUSTOMER_360_HANDOFF_ASSISTANT-REQ-1001",
+  "capabilityCode": "CX_CUSTOMER_360_HANDOFF_ASSISTANT",
+  "mode": "CREATE_DRAFT",
+  "riskLevel": "DRAFT",
+  "userprompt": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "marketplaceListingId": "MP-CX-004",
+    "domain": "CX",
+    "agentType": "AGENTIC",
+    "fusionObjects": [
+      "Account",
+      "Contact",
+      "Order",
+      "Service Request",
+      "Interaction"
+    ],
+    "requestedOutcome": "Instant customer history, orders, service requests, interactions, and escalation context for support handoff.",
+    "approvalRequired": true,
+    "sampleBusinessContext": {
+      "businessUnit": "Vision Operations",
+      "userRole": "Customer service, account management, support operations",
+      "oicIntegrationPattern": "FUSION_CX_ADAPTER + ORDER_MANAGEMENT_ADAPTER + RAG_CONTEXT"
+    }
+  }
+}

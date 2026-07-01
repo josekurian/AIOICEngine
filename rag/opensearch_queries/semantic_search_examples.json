@@ -1,0 +1,14 @@
+{
+  "semantic_search": {
+    "SemanticSearchQuery": "How should payroll validation detect missing tax cards and unapproved time cards before payroll calculation?",
+    "TextSearchQuery": "",
+    "maxResults": 5,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  },
+  "hybrid_fault_search": {
+    "SemanticSearchQuery": "Known fix for OIC integration authentication failure after password rotation",
+    "TextSearchQuery": "OIC authentication failure password rotation connection test",
+    "maxResults": 10,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

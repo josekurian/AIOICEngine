@@ -1,0 +1,11 @@
+{
+  "requestId": "EXPENSE_RECEIPT_AUDIT-REQ-1001",
+  "capabilityCode": "EXPENSE_RECEIPT_AUDIT",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Extract and audit expense receipts for policy, tax, duplicate, merchant, and amount compliance.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

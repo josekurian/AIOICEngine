@@ -1,0 +1,35 @@
+{
+  "code": "PAYROLL_EXECUTIVE_CONTROL_ACCELERATOR",
+  "type": "business-accelerator",
+  "name": "Payroll Executive Control Accelerator",
+  "packageName": "PKG_HCM_PAY_EXEC_CONTROL_AI",
+  "purpose": "Generate executive payroll status summaries from validation, reconciliation, audit, compliance, and monitoring signals.",
+  "riskLevel": "read-only",
+  "integrations": [
+    "HCM_PAY_EXEC_SUMMARY|01.00.0000",
+    "HCM_PAY_CONTROL_DASHBOARD|01.00.0000"
+  ],
+  "tools": [
+    "CollectPayrollMetrics",
+    "SummarizeControls",
+    "GenerateExecutiveBrief",
+    "SendNotification"
+  ],
+  "requiredResources": [
+    "connections",
+    "lookups",
+    "libraries",
+    "certificates"
+  ],
+  "configurationSteps": [
+    "Import package .par if available",
+    "Configure connections",
+    "Configure lookups and properties",
+    "Activate integrations",
+    "Register eligible REST integrations as AI tools",
+    "Run smoke tests"
+  ],
+  "testPayloads": [
+    "executive_summary"
+  ]
+}

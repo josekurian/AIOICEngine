@@ -1,0 +1,20 @@
+{
+  "integrationCode": "AIOIC_BEN_BIP_ENROLLMENT_REPORT",
+  "projectCode": "AIOIC_HCM_BENEFITS_OUTBOUND_PROJECT",
+  "package": "AIOIC_BENEFITS_CARRIER_OUTBOUND_PKG",
+  "type": "Scheduled Orchestration",
+  "direction": "Outbound",
+  "module": "Benefits",
+  "pattern": "Run benefits enrollment BIP report for audit and reconcile with carrier extract output.",
+  "risk": "MEDIUM",
+  "aiAgent": "Benefits Audit Agent",
+  "recommendedSteps": [
+    "Create OIC integration shell",
+    "Configure trigger/schedule and connections",
+    "Add HCM/REST/SFTP/BIP/Stage File actions",
+    "Create mapper and lookups",
+    "Add fault handler/retry/audit",
+    "Run unit/mock/e2e tests",
+    "Export as .par and store in packages/oic_par"
+  ]
+}

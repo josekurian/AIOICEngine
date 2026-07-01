@@ -1,0 +1,14 @@
+{
+  "requestId": "REQ-MONITOR_EXTRACT_RUN-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "MONITOR_EXTRACT_RUN",
+  "mode": "ANALYZE_ONLY",
+  "environment": "TEST",
+  "approvalStatus": "NOT_REQUIRED",
+  "userprompt": "Monitor the latest extract run and summarize status, diagnostics, row counts and delivery result.",
+  "payload": {
+    "flowInstanceName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_20260630"
+  },
+  "artifactType": "HCM_EXTRACT",
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT"
+}

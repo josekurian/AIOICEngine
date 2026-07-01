@@ -1,0 +1,35 @@
+{
+  "agentName": "ProcurementRequisitionAgent",
+  "capabilityCode": "PROCUREMENT_REQUISITION_VALIDATION",
+  "name": "Procurement Requisition Validation",
+  "endpoint": "/agent/aioic/procurement_requisition/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Requisition quality, supplier, category, and budget validation",
+  "description": "Validate requisitions for supplier, category, budget, contract, and approval readiness.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "PROCUREMENT_REQUISITION_VALIDATION-REQ-1001",
+    "capabilityCode": "PROCUREMENT_REQUISITION_VALIDATION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate requisitions for supplier, category, budget, contract, and approval readiness.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Procurement Requisition Validation completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ProcurementRequisitionAgent"
+  }
+}

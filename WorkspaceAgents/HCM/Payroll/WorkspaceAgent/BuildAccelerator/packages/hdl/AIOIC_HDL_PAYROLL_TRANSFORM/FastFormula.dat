@@ -1,0 +1,2 @@
+METADATA|FastFormula|SourceSystemOwner|SourceSystemId|EffectiveStartDate|FormulaName|FormulaTypeName|Description|FormulaText
+MERGE|FastFormula|AIOICENGINE|AIOIC_HDL_PAYROLL_TRANSFORM|1951/01/01|AIOIC HDL Payroll Transform|HCM Data Loader Transformation|Sample HDL transformation formula shell for payroll extract output.|AIOIC_HDL_PAYROLL_TRANSFORM.ff

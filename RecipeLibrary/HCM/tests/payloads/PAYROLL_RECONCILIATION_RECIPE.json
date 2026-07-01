@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-PAYROLL_RECONCILIATION_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_RECONCILIATION_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Reconcile payroll results to prior period, costing, GL, payments, and payslip totals",
+  "payload": {
+    "payrollName": "US Biweekly Payroll",
+    "payPeriod": "2026-06-01 to 2026-06-15",
+    "comparisonPeriod": "2026-05-16 to 2026-05-31"
+  }
+}

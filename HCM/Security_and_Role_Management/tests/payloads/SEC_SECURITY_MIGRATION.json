@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-SEC_SECURITY_MIGRATION-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+  "useCaseCode": "SEC_SECURITY_MIGRATION",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Security Migration Assistant for Security and Role Management. Compare source and target security roles and generate migration/reconciliation checklist.",
+  "payload": {
+    "moduleName": "Security and Role Management",
+    "sampleObject": "Job Roles",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Compare source and target security roles and generate migration/reconciliation checklist. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_SECURITY_MIGRATION Security Migration Assistant",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

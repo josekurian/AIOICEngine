@@ -1,0 +1,10 @@
+{
+  "formulaName": "AIOIC Extract Active Payroll Employees",
+  "formulaCode": "AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES",
+  "formulaType": "Extract Rule",
+  "generatedAt": "2026-06-18T04:20:55.489171Z",
+  "files": [
+    "FastFormula.dat",
+    "AIOIC_EXTRACT_ACTIVE_PAYROLL_EMPLOYEES.ff"
+  ]
+}

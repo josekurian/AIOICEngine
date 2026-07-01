@@ -1,0 +1,90 @@
+{
+  "agentName": "InterviewFeedbackNextStepAgent",
+  "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+  "name": "Recruiting Interview Feedback and Next Steps Agent",
+  "endpoint": "/agent/aioic/marketplace/interview_feedback_next_step/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-HCM-002",
+    "domain": "HCM",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Recruiting operations and hiring managers",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE",
+    "fusionObjects": [
+      "Candidate",
+      "Interview",
+      "Job Requisition",
+      "Offer"
+    ],
+    "kpis": [
+      "Candidate response cycle time",
+      "Recruiter drafting time saved",
+      "Feedback completeness score"
+    ]
+  },
+  "purpose": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+  "description": "Marketplace-ready HCM agent for Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+    "Summarize interview panel notes",
+    "Draft candidate update",
+    "Recommend next recruiting action",
+    "Escalate compliance-sensitive feedback"
+  ],
+  "sampleRequest": {
+    "requestId": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS-REQ-1001",
+    "capabilityCode": "HCM_INTERVIEW_FEEDBACK_NEXT_STEPS",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-HCM-002",
+      "domain": "HCM",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Candidate",
+        "Interview",
+        "Job Requisition",
+        "Offer"
+      ],
+      "requestedOutcome": "Candidate-facing interview summaries, feedback themes, and next-step drafts.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Recruiting operations and hiring managers",
+        "oicIntegrationPattern": "REST_TRIGGER_WRAPPER + FUSION_HCM_RECRUITING_ADAPTER + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Recruiting Interview Feedback and Next Steps Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "InterviewFeedbackNextStepAgent",
+    "marketplaceListingId": "MP-HCM-002",
+    "recommendedActions": [
+      "Summarize interview panel notes",
+      "Draft candidate update",
+      "Recommend next recruiting action",
+      "Escalate compliance-sensitive feedback"
+    ],
+    "kpis": [
+      "Candidate response cycle time",
+      "Recruiter drafting time saved",
+      "Feedback completeness score"
+    ]
+  }
+}

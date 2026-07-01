@@ -1,0 +1,21 @@
+{
+  "module": "Global Order Promising",
+  "application": "SCM",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "SCM_GLOBAL_ORDER_PROMISING_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/scm/global_order_promising/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

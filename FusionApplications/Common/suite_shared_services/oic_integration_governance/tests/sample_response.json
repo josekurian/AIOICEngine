@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "Common_OIC_INTEGRATION_GOVERNANCE_AGENT",
+  "module": "OIC Integration Governance",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

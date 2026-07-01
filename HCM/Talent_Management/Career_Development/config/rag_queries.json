@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "CAREER_SKILLS_GAP",
+      "query": {
+        "SemanticSearchQuery": "Compare target roles to worker skills and recommend learning/development steps. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_SKILLS_GAP Skills Gap Analysis",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CAREER_LEARNING_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Create learning recommendations from career goals and skills gaps. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_LEARNING_SYNC Career-to-Learning Sync",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CAREER_OPPORTUNITY_MATCH",
+      "query": {
+        "SemanticSearchQuery": "Match employees to gigs, mentors, roles, and development journeys. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_OPPORTUNITY_MATCH Opportunity Match Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CAREER_PATH_RAG_QA",
+      "query": {
+        "SemanticSearchQuery": "Answer employee career policy questions using curated HR knowledge. for Career Development using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CAREER_DEVELOPMENT CAREER_PATH_RAG_QA Career Policy RAG Assistant",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

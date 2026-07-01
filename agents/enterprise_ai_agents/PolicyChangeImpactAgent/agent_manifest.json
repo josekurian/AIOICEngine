@@ -1,0 +1,35 @@
+{
+  "agentName": "PolicyChangeImpactAgent",
+  "capabilityCode": "POLICY_CHANGE_IMPACT_ANALYSIS",
+  "name": "Policy Change Impact Analysis",
+  "endpoint": "/agent/aioic/policy_change_impact/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Policy, configuration, and process change impact analysis",
+  "description": "Assess downstream impact of policy, configuration, approval, and process changes.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "POLICY_CHANGE_IMPACT_ANALYSIS-REQ-1001",
+    "capabilityCode": "POLICY_CHANGE_IMPACT_ANALYSIS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Assess downstream impact of policy, configuration, approval, and process changes.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Policy Change Impact Analysis completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "PolicyChangeImpactAgent"
+  }
+}

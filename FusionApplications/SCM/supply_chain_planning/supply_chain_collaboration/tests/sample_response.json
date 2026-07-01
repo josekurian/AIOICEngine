@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "SCM_SUPPLY_CHAIN_COLLABORATION_AGENT",
+  "module": "Supply Chain Collaboration",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

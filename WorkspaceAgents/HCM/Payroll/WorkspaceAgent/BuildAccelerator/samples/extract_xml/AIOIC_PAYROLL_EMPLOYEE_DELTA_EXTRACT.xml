@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtractDefinition name="AIOIC Payroll Employee Delta Extract">
+  <Extract>
+    <Name>AIOIC Payroll Employee Delta Extract</Name>
+    <Type>HCM Extract</Type>
+    <Parameters>
+      <Parameter name="Effective Date" type="DATE" required="true" />
+      <Parameter name="Payroll Name" type="TEXT" required="true" />
+      <Parameter name="Changes Only" type="TEXT" required="false" />
+    </Parameters>
+    <DataGroups>
+      <DataGroup name="Employees" userEntity="PER_EXT_PAY_EMPLOYEES_UE" root="true">
+        <Record name="EmployeeRecord" sequence="1">
+          <Attribute name="PersonNumber" dbi="PER_PER_PERSON_NUMBER" />
+          <Attribute name="AssignmentNumber" dbi="PER_ASG_ASSIGNMENT_NUMBER" />
+        </Record>
+      </DataGroup>
+      <DataGroup name="PayrollRelationships" userEntity="PAY_PAYROLL_RELATIONSHIPS_UE" parent="Employees">
+        <Record name="PayrollRelationshipRecord" sequence="2">
+          <Attribute name="PayrollName" dbi="PAY_PAYROLL_NAME" />
+          <Attribute name="EffectiveDate" dbi="EFFECTIVE_DATE" />
+        </Record>
+      </DataGroup>
+    </DataGroups>
+    <DeliveryOptions>
+      <DeliveryOption name="WebCenter Content CSV" type="WebCenter Content" outputType="CSV" />
+    </DeliveryOptions>
+  </Extract>
+</ExtractDefinition>

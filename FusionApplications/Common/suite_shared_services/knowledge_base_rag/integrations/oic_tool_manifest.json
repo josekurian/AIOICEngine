@@ -1,0 +1,21 @@
+{
+  "module": "Knowledge Base RAG",
+  "application": "Common",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "Common_KNOWLEDGE_BASE_RAG_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/common/knowledge_base_rag/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

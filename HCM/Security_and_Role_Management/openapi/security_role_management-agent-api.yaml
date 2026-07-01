@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Security and Role Management AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Security and Role Management AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [SECURITY_ROLE_MANAGEMENT]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - SEC_ROLE_ACCESS_REVIEW
+                    - SEC_SECURITY_MIGRATION
+                    - SEC_SOD_DETECTION
+                    - SEC_ROLE_REQUEST_APPROVAL
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

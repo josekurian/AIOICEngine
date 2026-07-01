@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-SEC_ROLE_ACCESS_REVIEW-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+  "useCaseCode": "SEC_ROLE_ACCESS_REVIEW",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "HCM Role Access Review for Security and Role Management. Review role assignments, sensitive privileges, terminated users, and over-broad access.",
+  "payload": {
+    "moduleName": "Security and Role Management",
+    "sampleObject": "Job Roles",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Review role assignments, sensitive privileges, terminated users, and over-broad access. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_ROLE_ACCESS_REVIEW HCM Role Access Review",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

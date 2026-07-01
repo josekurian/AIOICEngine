@@ -1,0 +1,95 @@
+{
+  "project": "AIOIC_HCM_PAYROLL_WORKSPACE",
+  "tools": [
+    {
+      "toolCode": "SearchKnowledgeBaseTool",
+      "type": "OIC_AGENTIC_TOOL",
+      "risk": "LOW",
+      "description": "Search payroll extract, Fast Formula, HCM user entity, error, and runbook knowledge bases."
+    },
+    {
+      "toolCode": "DiscoverExtractMetadataTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Discover HCM Extract metadata including data groups, user entities, records, attributes, parameters, delivery options, schedules, and diagnostics."
+    },
+    {
+      "toolCode": "CreateExtractDesignSpecTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Generate an implementation design spec for an HCM Extract. Does not create the extract in Fusion."
+    },
+    {
+      "toolCode": "ValidateExtractDefinitionTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Validate extract definition metadata against standards, requirements, security, and performance guidelines."
+    },
+    {
+      "toolCode": "SubmitExtractFlowTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "HIGH",
+      "description": "Submit an HCM Extract flow for test or production. Requires human approval."
+    },
+    {
+      "toolCode": "GetExtractRunDetailsTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Retrieve extract flow status, logs, delivery result, diagnostics, and generated files metadata."
+    },
+    {
+      "toolCode": "DownloadExtractLogsTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "MEDIUM",
+      "description": "Download or summarize extract run logs and diagnostics. PII masking required."
+    },
+    {
+      "toolCode": "GetFastFormulaMetadataTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Retrieve formula metadata, type, effective dates, usage, called formulas, and compile status."
+    },
+    {
+      "toolCode": "CreateFastFormulaDraftTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "MEDIUM",
+      "description": "Create a draft formula in a workspace or source repository. Fusion update requires approval."
+    },
+    {
+      "toolCode": "StaticAnalyzeFastFormulaTool",
+      "type": "LOCAL_OR_OIC_TOOL",
+      "risk": "LOW",
+      "description": "Lint formula code for DEFAULT statements, inputs, return variables, loops, recursion, DBI risks, type conversion, and null-handling."
+    },
+    {
+      "toolCode": "CompileFastFormulaTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "MEDIUM",
+      "description": "Compile formula in test environment. Requires approval for environments above DEV."
+    },
+    {
+      "toolCode": "TestFastFormulaTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "MEDIUM",
+      "description": "Execute formula test cases or simulate expected formula outputs."
+    },
+    {
+      "toolCode": "DiagnoseFormulaExecutionErrorTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Classify execution errors such as uninitialized variable, divide by zero, no data found, too many rows, invalid number, recursive call, or too many iterations."
+    },
+    {
+      "toolCode": "CreateHumanApprovalTaskTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Create an approval task for artifact creation, deployment, rerun, or remediation."
+    },
+    {
+      "toolCode": "GenerateAuditReportTool",
+      "type": "OIC_REST_TOOL",
+      "risk": "LOW",
+      "description": "Generate audit evidence for extract/formula design, validation, tests, approvals, and release."
+    }
+  ]
+}

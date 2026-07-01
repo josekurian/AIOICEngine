@@ -1,0 +1,35 @@
+{
+  "moduleCode": "BENEFITS",
+  "name": "Benefits",
+  "domain": "Human Resources",
+  "criticality": "High",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Benefits",
+  "primaryObjects": [
+    "Programs",
+    "Plans",
+    "Options",
+    "Enrollments",
+    "Life Events",
+    "Eligibility",
+    "Carrier Files",
+    "Deductions"
+  ],
+  "agents": [
+    "Benefits Eligibility Agent",
+    "Open Enrollment Agent",
+    "Carrier Reconciliation Agent",
+    "Life Event Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

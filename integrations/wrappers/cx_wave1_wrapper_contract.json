@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "phase": "Phase 3 - Integration Build Wave 1",
+  "wrapper": "AIOIC_CX_WAVE1_WRAPPER",
+  "entryPoint": "/agent/aioic/run",
+  "integrationConfig": "config/cx_phase3_wave1_integrations.json",
+  "supportedIntegrations": [
+    "CX-OIC-001",
+    "CX-OIC-002",
+    "CX-OIC-003",
+    "CX-OIC-004",
+    "CX-OIC-005",
+    "CX-OIC-006"
+  ],
+  "requestEnvelope": {
+    "requestId": "Required request id",
+    "conversationId": "Required conversation id",
+    "mode": "ANALYZE_ONLY | SUGGEST_ACTION | CREATE_DRAFT | SUBMIT_WITH_APPROVAL",
+    "payload.workflowId": "CX-WF-001 through CX-WF-006",
+    "payload.sourceObjectId": "Lead, Account, Opportunity, Quote, or Order identifier",
+    "payload.customerId": "Customer/account identifier",
+    "payload.integrationPayload": "Integration-specific source payload"
+  },
+  "dryRunBehavior": [
+    "Resolve workflow route from CX catalog.",
+    "Load Wave 1 integration contract for each primary OIC tool.",
+    "Validate required field names against the supplied integrationPayload when present.",
+    "Return canonical mapping, operation, validation messages, and dry-run recommended action.",
+    "Do not call live Oracle endpoints in Phase 3."
+  ]
+}

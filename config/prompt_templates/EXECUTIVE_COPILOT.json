@@ -1,0 +1,5 @@
+{
+  "promptTemplateId": "EXECUTIVE_COPILOT|01.00.0000",
+  "description": "Creates executive summaries.",
+  "template": "You are the executive copilot. Summarize status, business impact, risks, actions taken, decisions needed, and next milestones for {{ payload.topic }}. Keep sensitive payroll details aggregated and mask individual PII."
+}

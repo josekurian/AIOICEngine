@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "HD_CASE_TRIAGE",
+      "query": {
+        "SemanticSearchQuery": "Classify HR help desk cases, suggest category, severity, ownership, and next actions. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "HR_HELP_DESK HD_CASE_TRIAGE HR Case Triage",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "HD_KNOWLEDGE_ANSWER",
+      "query": {
+        "SemanticSearchQuery": "Use RAG over HR policies and help desk articles to draft answers. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "HR_HELP_DESK HD_KNOWLEDGE_ANSWER Knowledge Article Answering",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "HD_SLA_ESCALATION",
+      "query": {
+        "SemanticSearchQuery": "Monitor breached or at-risk HR service requests and escalate appropriately. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "HR_HELP_DESK HD_SLA_ESCALATION SLA Escalation Monitor",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "HD_CASE_ROOT_CAUSE",
+      "query": {
+        "SemanticSearchQuery": "Group cases by root cause and recommend automation opportunities. for HR Help Desk using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "HR_HELP_DESK HD_CASE_ROOT_CAUSE Case Root Cause Analytics",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

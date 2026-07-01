@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "HCM_WORKFORCE_HEALTH_AND_SAFETY_AGENT",
+  "module": "Workforce Health and Safety",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

@@ -1,0 +1,19 @@
+{
+  "module": "Profitability and Cost Management",
+  "application": "EPM",
+  "entities": [
+    "Profitability and Cost ManagementBusinessObject",
+    "FusionUser",
+    "OICIntegration",
+    "Approval",
+    "AuditEvent",
+    "KnowledgeArticle"
+  ],
+  "relationships": [
+    "MODULE_HAS_BUSINESS_OBJECT",
+    "BUSINESS_OBJECT_USED_BY_INTEGRATION",
+    "ACTION_REQUIRES_APPROVAL",
+    "AGENT_LOGS_AUDIT_EVENT",
+    "MODULE_DEPENDS_ON_MODULE"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "CORE_HR_EMPLOYEE_360",
+      "query": {
+        "SemanticSearchQuery": "Audit worker, assignment, contact, document, and legislative data before downstream integration. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CORE_HR CORE_HR_EMPLOYEE_360 Employee 360 Data Quality Audit",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CORE_HR_NEW_HIRE_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Detect new-hire Atom events and synchronize validated employee data to payroll, IAM, service desk, and downstream apps. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CORE_HR CORE_HR_NEW_HIRE_SYNC New Hire Integration Orchestration",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CORE_HR_TERMINATION_EVENT",
+      "query": {
+        "SemanticSearchQuery": "Validate termination dates, active assignments, pending actions, access removal, and downstream notifications. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CORE_HR CORE_HR_TERMINATION_EVENT Termination Event Automation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "CORE_HR_DFF_EFF_MAPPING",
+      "query": {
+        "SemanticSearchQuery": "Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations. for Core HR (Global Human Resources) using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "CORE_HR CORE_HR_DFF_EFF_MAPPING DFF/EFF Mapping Recommendation",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "useCases": [
+    {
+      "moduleCode": "CORE_HR",
+      "useCaseCode": "CORE_HR_EMPLOYEE_360",
+      "name": "Employee 360 Data Quality Audit",
+      "description": "Audit worker, assignment, contact, document, and legislative data before downstream integration.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "CORE_HR",
+      "useCaseCode": "CORE_HR_NEW_HIRE_SYNC",
+      "name": "New Hire Integration Orchestration",
+      "description": "Detect new-hire Atom events and synchronize validated employee data to payroll, IAM, service desk, and downstream apps.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "CORE_HR",
+      "useCaseCode": "CORE_HR_TERMINATION_EVENT",
+      "name": "Termination Event Automation",
+      "description": "Validate termination dates, active assignments, pending actions, access removal, and downstream notifications.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "CORE_HR",
+      "useCaseCode": "CORE_HR_DFF_EFF_MAPPING",
+      "name": "DFF/EFF Mapping Recommendation",
+      "description": "Discover descriptive and extensible flexfields and recommend OIC mappings for downstream integrations.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_STRUCTURES",
+      "useCaseCode": "WF_STRUCT_HIERARCHY_AUDIT",
+      "name": "Organization Hierarchy Audit",
+      "description": "Validate legal entity, business unit, department, job, and position hierarchy consistency.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_STRUCTURES",
+      "useCaseCode": "WF_STRUCT_POSITION_SYNC",
+      "name": "Position Change Event Processing",
+      "description": "Process position changes and notify downstream workforce planning and finance systems.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "WORKFORCE_STRUCTURES",
+      "useCaseCode": "WF_STRUCT_SECURITY_IMPACT",
+      "name": "Security Impact Analysis",
+      "description": "Detect structure changes that impact data roles, person security profiles, and reporting scopes.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_STRUCTURES",
+      "useCaseCode": "WF_STRUCT_LOOKUP_OPTIMIZE",
+      "name": "Lookup and Crosswalk Optimization",
+      "description": "Analyze department/job/location crosswalk lookups and recommend consolidation or correction.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_LIFECYCLE",
+      "useCaseCode": "LIFECYCLE_HIRE_TO_PAYROLL",
+      "name": "Hire-to-Payroll Readiness",
+      "description": "Validate a newly hired worker is ready for payroll, benefits, IAM, and reporting integrations.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_LIFECYCLE",
+      "useCaseCode": "LIFECYCLE_TRANSFER_SYNC",
+      "name": "Transfer Synchronization",
+      "description": "Coordinate transfer updates across HCM, payroll costing, security roles, and external systems.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "WORKFORCE_LIFECYCLE",
+      "useCaseCode": "LIFECYCLE_PROMOTION_COMP",
+      "name": "Promotion Compensation Impact",
+      "description": "Analyze promotion transaction impact on grade, salary, bonus eligibility, benefits, and approvals.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_LIFECYCLE",
+      "useCaseCode": "LIFECYCLE_TERMINATION_CHECKLIST",
+      "name": "Termination Checklist Automation",
+      "description": "Generate termination workflow, final pay dependencies, access removal and downstream notifications.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "ABSENCE_MANAGEMENT",
+      "useCaseCode": "ABSENCE_ACCRUAL_AUDIT",
+      "name": "Accrual Balance Audit",
+      "description": "Compare expected and actual accrual balances and identify policy deviations.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "ABSENCE_MANAGEMENT",
+      "useCaseCode": "ABSENCE_PAYROLL_IMPACT",
+      "name": "Absence-to-Payroll Impact",
+      "description": "Identify approved and pending absences that affect payroll calculations.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "ABSENCE_MANAGEMENT",
+      "useCaseCode": "ABSENCE_POLICY_QA",
+      "name": "Leave Policy RAG Assistant",
+      "description": "Answer leave policy questions using RAG over absence policies and country rules.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "ABSENCE_MANAGEMENT",
+      "useCaseCode": "ABSENCE_EXCEPTION_REMEDIATION",
+      "name": "Absence Exception Remediation",
+      "description": "Recommend remediation for invalid absence duration, eligibility, schedule, or balance errors.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "PAYROLL",
+      "useCaseCode": "PAYROLL_PRE_RUN_AUDIT",
+      "name": "Payroll Pre-run Readiness Audit",
+      "description": "Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PAYROLL",
+      "useCaseCode": "PAYROLL_FLOW_SUBMIT",
+      "name": "Submit Payroll Flow with Approval",
+      "description": "Submit payroll flows only after validation and human approval gates.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "PAYROLL",
+      "useCaseCode": "PAYROLL_RECONCILIATION",
+      "name": "Payroll-to-GL Reconciliation",
+      "description": "Reconcile payroll results, costing, payments, and GL posting extracts.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PAYROLL",
+      "useCaseCode": "PAYROLL_VARIANCE_ANALYSIS",
+      "name": "Payroll Variance Analysis",
+      "description": "Explain earning, deduction, tax, net pay, and department-level variances.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PAYROLL",
+      "useCaseCode": "PAYROLL_FAULT_REMEDIATION",
+      "name": "Payroll Integration Fault Remediation",
+      "description": "Diagnose failed payroll integrations and suggest or execute safe retries.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "BENEFITS",
+      "useCaseCode": "BENEFITS_OPEN_ENROLLMENT_AUDIT",
+      "name": "Open Enrollment Readiness Audit",
+      "description": "Validate program setup, rates, eligibility, communications, and carrier file readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "BENEFITS",
+      "useCaseCode": "BENEFITS_LIFE_EVENT_SYNC",
+      "name": "Life Event Processing",
+      "description": "Review and synchronize life event updates to benefits, payroll deductions, and carriers.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "BENEFITS",
+      "useCaseCode": "BENEFITS_CARRIER_RECON",
+      "name": "Carrier File Reconciliation",
+      "description": "Compare HCM enrollments and carrier acknowledgments; detect missing, extra, or mismatched records.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "BENEFITS",
+      "useCaseCode": "BENEFITS_DEDUCTION_VALIDATION",
+      "name": "Benefits Deduction Validation",
+      "description": "Validate benefit deduction elements against enrollment elections and payroll deductions.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "COMPENSATION",
+      "useCaseCode": "COMP_CYCLE_READINESS",
+      "name": "Compensation Cycle Readiness",
+      "description": "Validate eligibility, budgets, performance ratings, manager hierarchy, and approval chain readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "COMPENSATION",
+      "useCaseCode": "COMP_SALARY_CHANGE_SYNC",
+      "name": "Salary Change Integration",
+      "description": "Validate approved salary changes and prepare payroll-effective handoff.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "COMPENSATION",
+      "useCaseCode": "COMP_BONUS_RECON",
+      "name": "Bonus Allocation Reconciliation",
+      "description": "Reconcile approved bonuses to payroll element entries and GL cost centers.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "COMPENSATION",
+      "useCaseCode": "COMP_PAY_EQUITY_REVIEW",
+      "name": "Pay Equity Exception Review",
+      "description": "Use AI-assisted analytics to flag anomalies and route sensitive findings for human review.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PERFORMANCE_MANAGEMENT",
+      "useCaseCode": "PERF_CYCLE_READINESS",
+      "name": "Performance Cycle Readiness",
+      "description": "Validate templates, eligibility, goals, manager assignments, and communication readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PERFORMANCE_MANAGEMENT",
+      "useCaseCode": "PERF_RATING_COMP_SYNC",
+      "name": "Rating-to-Compensation Sync",
+      "description": "Validate performance ratings for compensation planning integration.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "PERFORMANCE_MANAGEMENT",
+      "useCaseCode": "PERF_GOAL_QUALITY",
+      "name": "Goal Quality Review",
+      "description": "Evaluate goals for clarity, measurability, alignment, and policy compliance.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "PERFORMANCE_MANAGEMENT",
+      "useCaseCode": "PERF_EXCEPTION_MONITOR",
+      "name": "Performance Process Exception Monitor",
+      "description": "Track overdue reviews, missing participants, and approval bottlenecks.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TALENT_REVIEW",
+      "useCaseCode": "TALENT_REVIEW_PREP",
+      "name": "Talent Review Prep Assistant",
+      "description": "Prepare talent review packs using performance, skills, career, and learning signals.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TALENT_REVIEW",
+      "useCaseCode": "TALENT_SUCCESSION_GAP",
+      "name": "Succession Gap Analysis",
+      "description": "Find critical roles without successors and recommend actions based on skills and readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TALENT_REVIEW",
+      "useCaseCode": "TALENT_POOL_SYNC",
+      "name": "Talent Pool Synchronization",
+      "description": "Synchronize curated talent pools to learning campaigns and leadership programs.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "TALENT_REVIEW",
+      "useCaseCode": "TALENT_RETENTION_INSIGHTS",
+      "name": "Retention Insight Summary",
+      "description": "Summarize retention risk indicators and route sensitive recommendations to HR leaders.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "CAREER_DEVELOPMENT",
+      "useCaseCode": "CAREER_SKILLS_GAP",
+      "name": "Skills Gap Analysis",
+      "description": "Compare target roles to worker skills and recommend learning/development steps.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "CAREER_DEVELOPMENT",
+      "useCaseCode": "CAREER_LEARNING_SYNC",
+      "name": "Career-to-Learning Sync",
+      "description": "Create learning recommendations from career goals and skills gaps.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "CAREER_DEVELOPMENT",
+      "useCaseCode": "CAREER_OPPORTUNITY_MATCH",
+      "name": "Opportunity Match Assistant",
+      "description": "Match employees to gigs, mentors, roles, and development journeys.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "CAREER_DEVELOPMENT",
+      "useCaseCode": "CAREER_PATH_RAG_QA",
+      "name": "Career Policy RAG Assistant",
+      "description": "Answer employee career policy questions using curated HR knowledge.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "RECRUITING",
+      "useCaseCode": "REC_REQ_INTAKE",
+      "name": "Requisition Intake Validation",
+      "description": "Validate job requisition data, approvals, job/position alignment, and posting readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "RECRUITING",
+      "useCaseCode": "REC_CANDIDATE_SYNC",
+      "name": "Candidate Integration Sync",
+      "description": "Synchronize candidate and application updates with external job portals and assessment providers.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "RECRUITING",
+      "useCaseCode": "REC_OFFER_VALIDATION",
+      "name": "Offer Validation Assistant",
+      "description": "Validate offer compensation, grade, location, approvals, and downstream hire readiness.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "RECRUITING",
+      "useCaseCode": "REC_HIRE_HANDOFF",
+      "name": "Candidate-to-Hire Handoff",
+      "description": "Coordinate conversion from accepted offer to worker creation and onboarding journeys.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "LEARNING",
+      "useCaseCode": "LEARN_COMPLIANCE_ASSIGN",
+      "name": "Compliance Training Assignment",
+      "description": "Identify employees requiring compliance training and prepare assignment actions.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "LEARNING",
+      "useCaseCode": "LEARN_CERT_EXPIRY",
+      "name": "Certification Expiry Monitor",
+      "description": "Detect expiring certifications and notify employees/managers.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "LEARNING",
+      "useCaseCode": "LEARN_SKILL_RECOMMEND",
+      "name": "Skills-based Learning Recommendation",
+      "description": "Recommend learning based on skills gaps, role changes, and career goals.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "LEARNING",
+      "useCaseCode": "LEARN_CONTENT_RAG",
+      "name": "Learning Content RAG Assistant",
+      "description": "Answer course, certification, and policy questions from indexed learning documents.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TIME_AND_LABOR",
+      "useCaseCode": "TL_TIME_CARD_AUDIT",
+      "name": "Time Card Approval Audit",
+      "description": "Find missing, rejected, late, or unapproved time cards before payroll cutoff.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TIME_AND_LABOR",
+      "useCaseCode": "TL_OVERTIME_VALIDATION",
+      "name": "Overtime Policy Validation",
+      "description": "Validate overtime and shift premiums against policy and worker eligibility.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "TIME_AND_LABOR",
+      "useCaseCode": "TL_PAYROLL_TRANSFER",
+      "name": "Time-to-Payroll Transfer",
+      "description": "Prepare and validate approved time data for payroll transfer.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "TIME_AND_LABOR",
+      "useCaseCode": "TL_SCHEDULE_EXCEPTION",
+      "name": "Schedule Exception Analysis",
+      "description": "Detect scheduling profile issues, missed punches, and labor costing anomalies.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+      "useCaseCode": "WHS_INCIDENT_TRIAGE",
+      "name": "Safety Incident Triage",
+      "description": "Classify incidents, recommend next actions, and route severe cases to safety teams.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+      "useCaseCode": "WHS_CORRECTIVE_ACTION_MONITOR",
+      "name": "Corrective Action Monitor",
+      "description": "Track overdue corrective actions and escalate unresolved safety risks.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+      "useCaseCode": "WHS_TRAINING_LINK",
+      "name": "Safety Training Linkage",
+      "description": "Recommend or assign safety training based on incident category and policy.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+      "useCaseCode": "WHS_COMPLIANCE_REPORT",
+      "name": "Safety Compliance Report",
+      "description": "Generate compliance summary across incidents, actions, and training completion.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "EMPLOYEE_EXPERIENCE",
+      "useCaseCode": "EXP_ONBOARDING_JOURNEY",
+      "name": "Onboarding Journey Automation",
+      "description": "Launch and monitor onboarding journeys based on hire events and role/location context.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "EMPLOYEE_EXPERIENCE",
+      "useCaseCode": "EXP_OFFBOARDING_JOURNEY",
+      "name": "Offboarding Journey Automation",
+      "description": "Coordinate termination/offboarding tasks, access removal, final pay dependencies, and surveys.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "EMPLOYEE_EXPERIENCE",
+      "useCaseCode": "EXP_EMPLOYEE_COPILOT",
+      "name": "Employee Experience Copilot",
+      "description": "Answer employee questions and invoke safe self-service actions through OIC tools.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "EMPLOYEE_EXPERIENCE",
+      "useCaseCode": "EXP_JOURNEY_ANALYTICS",
+      "name": "Journey Completion Analytics",
+      "description": "Analyze journey completion rates, bottlenecks, and overdue tasks.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "HR_HELP_DESK",
+      "useCaseCode": "HD_CASE_TRIAGE",
+      "name": "HR Case Triage",
+      "description": "Classify HR help desk cases, suggest category, severity, ownership, and next actions.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "HR_HELP_DESK",
+      "useCaseCode": "HD_KNOWLEDGE_ANSWER",
+      "name": "Knowledge Article Answering",
+      "description": "Use RAG over HR policies and help desk articles to draft answers.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "HR_HELP_DESK",
+      "useCaseCode": "HD_SLA_ESCALATION",
+      "name": "SLA Escalation Monitor",
+      "description": "Monitor breached or at-risk HR service requests and escalate appropriately.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "HR_HELP_DESK",
+      "useCaseCode": "HD_CASE_ROOT_CAUSE",
+      "name": "Case Root Cause Analytics",
+      "description": "Group cases by root cause and recommend automation opportunities.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+      "useCaseCode": "SEC_ROLE_ACCESS_REVIEW",
+      "name": "HCM Role Access Review",
+      "description": "Review role assignments, sensitive privileges, terminated users, and over-broad access.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+      "useCaseCode": "SEC_SECURITY_MIGRATION",
+      "name": "Security Migration Assistant",
+      "description": "Compare source and target security roles and generate migration/reconciliation checklist.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+      "useCaseCode": "SEC_SOD_DETECTION",
+      "name": "Segregation of Duties Detection",
+      "description": "Detect incompatible role combinations and route exceptions to compliance owners.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+      "useCaseCode": "SEC_ROLE_REQUEST_APPROVAL",
+      "name": "Role Request Human Approval",
+      "description": "Evaluate requested role assignment and route high-risk changes for approval.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "REPORTING_ANALYTICS",
+      "useCaseCode": "RPT_REPORT_DISCOVERY",
+      "name": "Report and Extract Discovery",
+      "description": "Catalog reports, extracts, subject areas, parameters, owners, and downstream consumers.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "REPORTING_ANALYTICS",
+      "useCaseCode": "RPT_EXTRACT_EXECUTION",
+      "name": "HCM Extract Execution",
+      "description": "Run or monitor HCM extracts and summarize output, failures, or missing files.",
+      "riskLevel": "WRITE_RISK"
+    },
+    {
+      "moduleCode": "REPORTING_ANALYTICS",
+      "useCaseCode": "RPT_EXECUTIVE_SUMMARY",
+      "name": "Executive HCM Summary",
+      "description": "Generate HCM executive summaries from module KPIs, exceptions, and trends.",
+      "riskLevel": "READ_ONLY"
+    },
+    {
+      "moduleCode": "REPORTING_ANALYTICS",
+      "useCaseCode": "RPT_ANALYTICS_RECON",
+      "name": "Analytics Reconciliation",
+      "description": "Compare report outputs against source REST/API extracts and flag data mismatches.",
+      "riskLevel": "READ_ONLY"
+    }
+  ]
+}

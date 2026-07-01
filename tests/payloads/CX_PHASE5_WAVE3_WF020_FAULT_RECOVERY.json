@@ -1,0 +1,26 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-020",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Fault Recovery",
+  "riskLevel": "WRITE_RISK",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "sourceSystem": "Oracle Integration Cloud",
+  "targetSystem": "OIC Operations",
+  "businessObject": "IntegrationFault",
+  "userprompt": "Dry-run CX integration fault recovery with approval evidence.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-020",
+    "sourceObjectId": "OIC-FAULT-WAVE3-020",
+    "customerId": "ACCT-WAVE3-020",
+    "requestedAction": "production retry and remediation",
+    "correlationId": "CX-CORR-PHASE5-WF020",
+    "integrationPayload": {
+      "integrationId": "AIOIC_CX_005_QUOTE_TO_ERP_ORDER",
+      "instanceId": "OIC-INST-WAVE3-020",
+      "faultCode": "ERP_TIMEOUT",
+      "environment": "stage"
+    }
+  }
+}

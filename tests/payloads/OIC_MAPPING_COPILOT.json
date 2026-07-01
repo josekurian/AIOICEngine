@@ -1,0 +1,11 @@
+{
+  "requestId": "OIC_MAPPING_COPILOT-REQ-1001",
+  "capabilityCode": "OIC_MAPPING_COPILOT",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Recommend OIC mappings, transformations, lookups, and schema alignments.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

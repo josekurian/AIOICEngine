@@ -1,0 +1,40 @@
+{
+  "ragQueries": [
+    {
+      "useCaseCode": "PERF_CYCLE_READINESS",
+      "query": {
+        "SemanticSearchQuery": "Validate templates, eligibility, goals, manager assignments, and communication readiness. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PERFORMANCE_MANAGEMENT PERF_CYCLE_READINESS Performance Cycle Readiness",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PERF_RATING_COMP_SYNC",
+      "query": {
+        "SemanticSearchQuery": "Validate performance ratings for compensation planning integration. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PERFORMANCE_MANAGEMENT PERF_RATING_COMP_SYNC Rating-to-Compensation Sync",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PERF_GOAL_QUALITY",
+      "query": {
+        "SemanticSearchQuery": "Evaluate goals for clarity, measurability, alignment, and policy compliance. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PERFORMANCE_MANAGEMENT PERF_GOAL_QUALITY Goal Quality Review",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    },
+    {
+      "useCaseCode": "PERF_EXCEPTION_MONITOR",
+      "query": {
+        "SemanticSearchQuery": "Track overdue reviews, missing participants, and approval bottlenecks. for Performance Management using Oracle HCM configuration, policies, integrations, and runbooks",
+        "TextSearchQuery": "PERFORMANCE_MANAGEMENT PERF_EXCEPTION_MONITOR Performance Process Exception Monitor",
+        "maxResults": 8,
+        "augmentResponseWithSurroundingTextChunksCount": 2
+      }
+    }
+  ]
+}

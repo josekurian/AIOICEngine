@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-PAYROLL_FLOW_SUBMIT-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "PAYROLL",
+  "useCaseCode": "PAYROLL_FLOW_SUBMIT",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Submit Payroll Flow with Approval for Payroll. Submit payroll flows only after validation and human approval gates.",
+  "payload": {
+    "moduleName": "Payroll",
+    "sampleObject": "Payroll Flows",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Submit payroll flows only after validation and human approval gates. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "PAYROLL PAYROLL_FLOW_SUBMIT Submit Payroll Flow with Approval",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

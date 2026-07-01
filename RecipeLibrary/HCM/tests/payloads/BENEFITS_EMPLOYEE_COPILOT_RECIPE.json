@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-BENEFITS_EMPLOYEE_COPILOT_RECIPE-001",
+  "conversationId": "HCM-BENEFITS-DEMO-001",
+  "module": "BENEFITS",
+  "recipeCode": "BENEFITS_EMPLOYEE_COPILOT_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "",
+  "payrollName": "",
+  "personNumber": "100245",
+  "userprompt": "Answer employee benefits questions using plan documents and enrollment data",
+  "payload": {
+    "personNumber": "100245",
+    "question": "Why did my medical deduction change?"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "agentName": "ReconciliationResolutionWorkbenchAgent",
+  "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+  "name": "Reconciliation Resolution Workbench Agent",
+  "endpoint": "/agent/aioic/marketplace/reconciliation_resolution_workbench/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "WRITE_RISK",
+  "defaultMode": "SUBMIT_WITH_APPROVAL",
+  "marketplace": {
+    "listingId": "MP-ERP-003",
+    "domain": "ERP",
+    "agentType": "AGENTIC",
+    "priority": "P2",
+    "buyer": "Accounting close and reconciliation teams",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE",
+    "fusionObjects": [
+      "Subledger Transaction",
+      "GL Balance",
+      "Bank Statement",
+      "Reconciliation Exception"
+    ],
+    "kpis": [
+      "Close cycle reduction",
+      "Auto-match rate",
+      "Exception aging reduction"
+    ]
+  },
+  "purpose": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+  "description": "Marketplace-ready ERP agent for Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "FaultCaptureTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+    "Match transactions",
+    "Flag anomalies",
+    "Recommend resolution code",
+    "Create adjustment draft with approval"
+  ],
+  "sampleRequest": {
+    "requestId": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH-REQ-1001",
+    "capabilityCode": "ERP_RECONCILIATION_RESOLUTION_WORKBENCH",
+    "mode": "SUBMIT_WITH_APPROVAL",
+    "riskLevel": "WRITE_RISK",
+    "userprompt": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-ERP-003",
+      "domain": "ERP",
+      "agentType": "AGENTIC",
+      "fusionObjects": [
+        "Subledger Transaction",
+        "GL Balance",
+        "Bank Statement",
+        "Reconciliation Exception"
+      ],
+      "requestedOutcome": "Agentic reconciliation matching, anomaly triage, and resolution recommendation across subledgers.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Accounting close and reconciliation teams",
+        "oicIntegrationPattern": "FUSION_ERP_ADAPTER + MATCHING_ENGINE + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Reconciliation Resolution Workbench Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "ReconciliationResolutionWorkbenchAgent",
+    "marketplaceListingId": "MP-ERP-003",
+    "recommendedActions": [
+      "Match transactions",
+      "Flag anomalies",
+      "Recommend resolution code",
+      "Create adjustment draft with approval"
+    ],
+    "kpis": [
+      "Close cycle reduction",
+      "Auto-match rate",
+      "Exception aging reduction"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "fusionObjects": [
+    {
+      "name": "Account",
+      "systemOfRecord": "Oracle Sales/CDM",
+      "description": "Customer profile and relationship context"
+    },
+    {
+      "name": "Contact",
+      "systemOfRecord": "Oracle Sales/CDM",
+      "description": "Customer person and communication context"
+    },
+    {
+      "name": "Lead",
+      "systemOfRecord": "Oracle Sales",
+      "description": "Inbound demand and qualification state"
+    },
+    {
+      "name": "Opportunity",
+      "systemOfRecord": "Oracle Sales",
+      "description": "Pipeline, forecast, and quote readiness"
+    },
+    {
+      "name": "Quote",
+      "systemOfRecord": "Oracle CPQ",
+      "description": "Configuration, pricing, approval, and document output"
+    },
+    {
+      "name": "SalesOrder",
+      "systemOfRecord": "ERP Order Management",
+      "description": "Order creation and fulfillment handoff"
+    },
+    {
+      "name": "ServiceRequest",
+      "systemOfRecord": "Oracle Fusion Service",
+      "description": "Customer issue, severity, queue, and resolution"
+    },
+    {
+      "name": "KnowledgeArticle",
+      "systemOfRecord": "Knowledge Management",
+      "description": "Resolution content and service guidance"
+    },
+    {
+      "name": "Entitlement",
+      "systemOfRecord": "Oracle Service/Subscription",
+      "description": "Warranty, SLA, and billable service coverage"
+    },
+    {
+      "name": "FieldActivity",
+      "systemOfRecord": "Oracle Fusion Field Service",
+      "description": "Dispatch appointment and technician work"
+    },
+    {
+      "name": "InventoryAvailability",
+      "systemOfRecord": "SCM Inventory",
+      "description": "Parts availability and reservation status"
+    },
+    {
+      "name": "Subscription",
+      "systemOfRecord": "Subscription Management",
+      "description": "Activation, renewal, billing, and entitlement context"
+    },
+    {
+      "name": "PartnerDealRegistration",
+      "systemOfRecord": "PRM",
+      "description": "Channel conflict and partner ownership context"
+    },
+    {
+      "name": "IncentiveCredit",
+      "systemOfRecord": "Incentive Compensation",
+      "description": "Sales credit and attainment records"
+    },
+    {
+      "name": "CommerceCart",
+      "systemOfRecord": "Oracle Commerce",
+      "description": "Digital buying intent and cart context"
+    },
+    {
+      "name": "CampaignResponse",
+      "systemOfRecord": "Marketing",
+      "description": "Engagement signal and attribution context"
+    }
+  ]
+}

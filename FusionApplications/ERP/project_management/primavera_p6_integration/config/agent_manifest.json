@@ -1,0 +1,26 @@
+{
+  "agent_name": "ERP_PRIMAVERA_P6_INTEGRATION_AGENT",
+  "application": "ERP",
+  "group": "Project Management",
+  "module": "Primavera P6 Integration",
+  "endpoint": "/agent/fusion/erp/primavera_p6_integration/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "ERP_PROJECT_DISCOVERY",
+    "PRIMAVERA_P6_DISCOVERY",
+    "ERP_P6_MAPPING_VALIDATE",
+    "SCHEDULE_HEALTH_ANALYZE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No ERP or Primavera P6 write-back without role validation",
+    "Baseline, activity, CBS, commitment, actual cost, and forecast updates require approval",
+    "Mask project commercial terms, supplier identifiers, and worker PII before external model calls",
+    "Log every tool call with ERP project number, P6 project id, integration instance id, and correlation id",
+    "Prefer analyze-only mode for schedule and cost variance diagnostics"
+  ]
+}

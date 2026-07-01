@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "policySet": "AIOICEngine CX Runtime Governance",
+  "defaultDecision": {
+    "mode": "ANALYZE_ONLY",
+    "approvalRequired": false,
+    "recommendedNextAction": "Return read-only analysis with evidence."
+  },
+  "approvalRequiredFor": [
+    "customer merge",
+    "customer-master correction",
+    "quote submission",
+    "order creation",
+    "entitlement override",
+    "subscription activation",
+    "subscription renewal update",
+    "partner conflict override",
+    "incentive adjustment",
+    "production retry",
+    "reprocess",
+    "auto-remediation"
+  ],
+  "modePolicy": {
+    "ANALYZE_ONLY": {
+      "allowWrites": false,
+      "approvalRequired": false
+    },
+    "SUGGEST_ACTION": {
+      "allowWrites": false,
+      "approvalRequired": false
+    },
+    "CREATE_DRAFT": {
+      "allowWrites": false,
+      "approvalRequired": false
+    },
+    "SUBMIT_WITH_APPROVAL": {
+      "allowWrites": false,
+      "approvalRequired": true
+    },
+    "AUTO_EXECUTE_LOW_RISK": {
+      "allowWrites": true,
+      "approvalRequired": false,
+      "allowedOnlyWhenWorkflowRequiresApproval": false
+    }
+  },
+  "blockedActions": [
+    {
+      "condition": "workflowRequiresApproval == true and mode == AUTO_EXECUTE_LOW_RISK",
+      "decision": "BLOCK",
+      "reason": "The selected CX workflow has approval-required business impact and cannot auto-execute."
+    }
+  ],
+  "requiredEvidence": [
+    "requestId",
+    "conversationId",
+    "workflowId",
+    "agentId",
+    "supervisorWorkspace",
+    "primaryOicTools",
+    "businessObject",
+    "sourceObjectId",
+    "policyDecision",
+    "correlationId"
+  ],
+  "sensitiveDataControls": [
+    "Mask PII in observability events.",
+    "Do not log full payloads for customer communications, billing, or entitlement changes.",
+    "Store approval evidence as references and summaries unless explicit retention is approved."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "moduleCode": "PAYROLL",
+  "name": "Payroll",
+  "domain": "Payroll",
+  "criticality": "Critical",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Payroll",
+  "primaryObjects": [
+    "Payroll Flows",
+    "Element Entries",
+    "Calculation Cards",
+    "Payroll Relationships",
+    "Balances",
+    "Payslips",
+    "Costing",
+    "Payment Methods"
+  ],
+  "agents": [
+    "Payroll Validation Agent",
+    "Payroll Reconciliation Agent",
+    "Payroll Compliance Agent",
+    "Payroll Audit Agent",
+    "Payroll Exception Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

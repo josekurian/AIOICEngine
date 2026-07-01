@@ -1,0 +1,90 @@
+{
+  "agentName": "KnowledgeArticleDraftAgent",
+  "capabilityCode": "CX_KNOWLEDGE_ARTICLE_DRAFT",
+  "name": "Knowledge Article Draft Agent",
+  "endpoint": "/agent/aioic/marketplace/knowledge_article_draft/run",
+  "pattern": "MarketplaceAgentWithGovernedFusionContext",
+  "riskLevel": "DRAFT",
+  "defaultMode": "CREATE_DRAFT",
+  "marketplace": {
+    "listingId": "MP-CX-002",
+    "domain": "CX",
+    "agentType": "GENERATIVE",
+    "priority": "P1",
+    "buyer": "Knowledge managers and customer support leaders",
+    "approvalRequired": true,
+    "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + KNOWLEDGE_BASE_RAG + APPROVAL_GATE",
+    "fusionObjects": [
+      "Service Request",
+      "Knowledge Article",
+      "Product",
+      "Resolution"
+    ],
+    "kpis": [
+      "Article drafting time saved",
+      "Self-service deflection rate",
+      "Article approval rate"
+    ]
+  },
+  "purpose": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+  "description": "Marketplace-ready CX agent for Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "OICIntegrationInvokeTool",
+    "GovernanceEvaluateTool",
+    "ObservabilityLogTool"
+  ],
+  "responsibilities": [
+    "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+    "Cluster repeated service issues",
+    "Draft article title, symptoms, cause, and resolution",
+    "Suggest metadata and audience",
+    "Route knowledge manager approval"
+  ],
+  "sampleRequest": {
+    "requestId": "CX_KNOWLEDGE_ARTICLE_DRAFT-REQ-1001",
+    "capabilityCode": "CX_KNOWLEDGE_ARTICLE_DRAFT",
+    "mode": "CREATE_DRAFT",
+    "riskLevel": "DRAFT",
+    "userprompt": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "marketplaceListingId": "MP-CX-002",
+      "domain": "CX",
+      "agentType": "GENERATIVE",
+      "fusionObjects": [
+        "Service Request",
+        "Knowledge Article",
+        "Product",
+        "Resolution"
+      ],
+      "requestedOutcome": "Knowledge article drafts generated from common service requests and repeated inquiry patterns.",
+      "approvalRequired": true,
+      "sampleBusinessContext": {
+        "businessUnit": "Vision Operations",
+        "userRole": "Knowledge managers and customer support leaders",
+        "oicIntegrationPattern": "FUSION_CX_SERVICE_ADAPTER + KNOWLEDGE_BASE_RAG + APPROVAL_GATE"
+      }
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_APPROVAL",
+    "summary": "Knowledge Article Draft Agent completed a governed marketplace dry run.",
+    "approvalRequired": true,
+    "agent": "KnowledgeArticleDraftAgent",
+    "marketplaceListingId": "MP-CX-002",
+    "recommendedActions": [
+      "Cluster repeated service issues",
+      "Draft article title, symptoms, cause, and resolution",
+      "Suggest metadata and audience",
+      "Route knowledge manager approval"
+    ],
+    "kpis": [
+      "Article drafting time saved",
+      "Self-service deflection rate",
+      "Article approval rate"
+    ]
+  }
+}

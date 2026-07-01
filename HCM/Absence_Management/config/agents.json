@@ -1,0 +1,25 @@
+{
+  "moduleCode": "ABSENCE_MANAGEMENT",
+  "agents": [
+    {
+      "name": "Absence Policy Agent",
+      "toolScope": "ABSENCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Accrual Validation Agent",
+      "toolScope": "ABSENCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Payroll Impact Agent",
+      "toolScope": "ABSENCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Leave Compliance Agent",
+      "toolScope": "ABSENCE_MANAGEMENT",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

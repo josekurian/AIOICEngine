@@ -1,0 +1,11 @@
+{
+  "requestId": "CREDIT_MEMO_MATCHING-REQ-1001",
+  "capabilityCode": "CREDIT_MEMO_MATCHING",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Match credit memos to invoices, returns, rebates, and supplier disputes.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

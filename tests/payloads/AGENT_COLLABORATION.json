@@ -1,0 +1,19 @@
+{
+  "requestId": "AIOIC-REQ-0004",
+  "conversationId": "AIOIC-CONV-SMOKE-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "Agent Collaboration",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Apps",
+  "targetSystem": "Oracle Integration Cloud",
+  "businessObject": "Integration",
+  "userprompt": "Execute Agent Collaboration in ANALYZE_ONLY mode for sample AIOICEngine testing. Route requests to specialized agents and combine results.",
+  "payload": {
+    "sample": true,
+    "primaryAgent": "AIOICRouterAgent",
+    "expectedTools": [
+      "RouteAgentRequestTool"
+    ]
+  }
+}

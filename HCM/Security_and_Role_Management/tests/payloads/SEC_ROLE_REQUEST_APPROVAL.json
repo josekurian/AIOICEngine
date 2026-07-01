@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-SEC_ROLE_REQUEST_APPROVAL-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "SECURITY_ROLE_MANAGEMENT",
+  "useCaseCode": "SEC_ROLE_REQUEST_APPROVAL",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "riskLevel": "WRITE_RISK",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Role Request Human Approval for Security and Role Management. Evaluate requested role assignment and route high-risk changes for approval.",
+  "payload": {
+    "moduleName": "Security and Role Management",
+    "sampleObject": "Job Roles",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Evaluate requested role assignment and route high-risk changes for approval. for Security and Role Management using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "SECURITY_ROLE_MANAGEMENT SEC_ROLE_REQUEST_APPROVAL Role Request Human Approval",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

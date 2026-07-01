@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "CX_CPQ_CHANNEL_USER_AGENT",
+  "module": "CPQ Channel User",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

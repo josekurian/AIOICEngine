@@ -1,0 +1,35 @@
+{
+  "agentName": "InvoiceOCRExtractionAgent",
+  "capabilityCode": "INVOICE_OCR_EXTRACTION",
+  "name": "Invoice OCR Extraction",
+  "endpoint": "/agent/aioic/invoice_o_c_r_extraction/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "DRAFT",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "AI OCR extraction for invoice headers, lines, taxes, and attachments",
+  "description": "Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "INVOICE_OCR_EXTRACTION-REQ-1001",
+    "capabilityCode": "INVOICE_OCR_EXTRACTION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Invoice OCR Extraction completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "InvoiceOCRExtractionAgent"
+  }
+}

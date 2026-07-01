@@ -1,0 +1,11 @@
+{
+  "requestId": "RECRUITING_SCREENING_ASSIST-REQ-1001",
+  "capabilityCode": "RECRUITING_SCREENING_ASSIST",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Summarize candidate fit, gaps, screening evidence, and compliance considerations.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

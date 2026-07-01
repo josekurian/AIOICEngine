@@ -1,0 +1,30 @@
+openapi: 3.0.1
+info:
+  title: AIOICEngine HCM Integration Factory API
+  version: 1.0.0
+servers:
+  - url: https://<oic-host>/ic/api/integration/v1/flows/rest/AIOIC_HCM_AI_WORKSPACE_RUNNER/1.0
+paths:
+  /agent/hcm/integration-factory/run:
+    post:
+      summary: Run HCM Integration Factory AI action
+      operationId: runHcmIntegrationFactory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId, action, mode]
+              properties:
+                requestId: { type: string }
+                conversationId: { type: string }
+                action: { type: string }
+                projectCode: { type: string }
+                integrationCode: { type: string }
+                module: { type: string, enum: [Payroll, Benefits, Shared] }
+                mode: { type: string, enum: [ANALYZE_ONLY, CREATE_DRAFT, SUBMIT_WITH_APPROVAL, AUTO_EXECUTE_LOW_RISK] }
+                payload: { type: object }
+      responses:
+        '200':
+          description: AI automation response

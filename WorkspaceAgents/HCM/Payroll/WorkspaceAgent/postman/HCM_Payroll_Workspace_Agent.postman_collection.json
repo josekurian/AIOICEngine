@@ -1,0 +1,426 @@
+{
+  "info": {
+    "name": "AIOICEngine HCM Payroll Workspace Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8091"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "CREATE_EXTRACT_DESIGN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-CREATE_EXTRACT_DESIGN-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"CREATE_EXTRACT_DESIGN\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"DEV\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Create a changes-only HCM Extract design for active payroll employees with payroll assignment details and secure SFTP delivery.\",\n  \"payload\": {\n    \"effectiveDate\": \"2026-06-30\",\n    \"delivery\": \"SFTP_PGP\",\n    \"population\": \"Active payroll employees\",\n    \"format\": \"CSV\"\n  },\n  \"artifactType\": \"HCM_EXTRACT\",\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "VALIDATE_EXTRACT_DESIGN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-VALIDATE_EXTRACT_DESIGN-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"VALIDATE_EXTRACT_DESIGN\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"DEV\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Validate the extract design for data group hierarchy, parameters, changes-only design, performance and security.\",\n  \"payload\": {\n    \"specFile\": \"samples/extract_specs/AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT.json\"\n  },\n  \"artifactType\": \"HCM_EXTRACT\",\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TEST_EXTRACT_RUN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-TEST_EXTRACT_RUN-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"TEST_EXTRACT_RUN\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"PENDING\",\n  \"userprompt\": \"Prepare a test run plan for the extract and do not submit until approved.\",\n  \"payload\": {\n    \"effectiveDate\": \"2026-06-30\",\n    \"parameters\": {\n      \"Payroll Name\": \"US Biweekly Payroll\"\n    }\n  },\n  \"artifactType\": \"HCM_EXTRACT\",\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "MONITOR_EXTRACT_RUN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-MONITOR_EXTRACT_RUN-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"MONITOR_EXTRACT_RUN\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Monitor the latest extract run and summarize status, diagnostics, row counts and delivery result.\",\n  \"payload\": {\n    \"flowInstanceName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_20260630\"\n  },\n  \"artifactType\": \"HCM_EXTRACT\",\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TROUBLESHOOT_EXTRACT_FAILURE",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-TROUBLESHOOT_EXTRACT_FAILURE-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"TROUBLESHOOT_EXTRACT_FAILURE\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Troubleshoot why the extract delivery failed and recommend a safe fix.\",\n  \"payload\": {\n    \"flowInstanceName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_20260630\",\n    \"errorMessage\": \"Delivery option SFTP failed due to authentication error.\"\n  },\n  \"artifactType\": \"HCM_EXTRACT\",\n  \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GENERATE_FAST_FORMULA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-GENERATE_FAST_FORMULA-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"GENERATE_FAST_FORMULA\",\n  \"mode\": \"CREATE_DRAFT\",\n  \"environment\": \"DEV\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Generate an extract criteria Fast Formula to include active employee assignments and exclude inactive workers.\",\n  \"payload\": {\n    \"criteria\": \"active employees only\",\n    \"returnVariable\": \"l_include\"\n  },\n  \"artifactType\": \"FAST_FORMULA\",\n  \"formulaName\": \"AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES\",\n  \"formulaType\": \"Extract Criteria Rule\"\n}"
+        }
+      }
+    },
+    {
+      "name": "VALIDATE_FAST_FORMULA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-VALIDATE_FAST_FORMULA-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"VALIDATE_FAST_FORMULA\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"DEV\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Static analyze this Fast Formula and identify deployment risks.\",\n  \"payload\": {\n    \"formulaFile\": \"samples/fast_formulas/AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES.ff\"\n  },\n  \"artifactType\": \"FAST_FORMULA\",\n  \"formulaName\": \"AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES\",\n  \"formulaType\": \"Extract Criteria Rule\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TEST_FAST_FORMULA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-TEST_FAST_FORMULA-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"TEST_FAST_FORMULA\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"DEV\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Generate test cases for active, inactive, employee and contingent worker assignment statuses.\",\n  \"payload\": {\n    \"testCases\": [\n      {\n        \"PER_ASG_ASSIGNMENT_STATUS_TYPE\": \"ACTIVE\",\n        \"PER_ASG_WORKER_TYPE\": \"EMPLOYEE\",\n        \"expected\": \"Y\"\n      },\n      {\n        \"PER_ASG_ASSIGNMENT_STATUS_TYPE\": \"INACTIVE\",\n        \"PER_ASG_WORKER_TYPE\": \"EMPLOYEE\",\n        \"expected\": \"N\"\n      }\n    ]\n  },\n  \"artifactType\": \"FAST_FORMULA\",\n  \"formulaName\": \"AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES\",\n  \"formulaType\": \"Extract Criteria Rule\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DIAGNOSE_FORMULA_ERROR",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-DIAGNOSE_FORMULA_ERROR-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"DIAGNOSE_FORMULA_ERROR\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Diagnose this formula execution error and recommend code or data fix.\",\n  \"payload\": {\n    \"errorMessage\": \"No Data Found raised for PER_ASG_ASSIGNMENT_STATUS_TYPE\"\n  },\n  \"artifactType\": \"FAST_FORMULA\",\n  \"formulaName\": \"AIOIC_PAYROLL_SKIP_BONUS_ON_UNPAID_LEAVE\",\n  \"formulaType\": \"Payroll Skip Rule\"\n}"
+        }
+      }
+    },
+    {
+      "name": "AUDIT_EXTRACT_AND_FORMULA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-AUDIT_EXTRACT_AND_FORMULA-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"AUDIT_EXTRACT_AND_FORMULA\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Audit workspace artifacts and determine if they are release-ready.\",\n  \"payload\": {\n    \"extractName\": \"AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT\",\n    \"formulaName\": \"AIOIC_EXTRACT_ACTIVE_US_EMPLOYEES\"\n  },\n  \"artifactType\": \"BOTH\"\n}"
+        }
+      }
+    },
+    {
+      "name": "RELEASE_WORKSPACE_ARTIFACTS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-RELEASE_WORKSPACE_ARTIFACTS-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"RELEASE_WORKSPACE_ARTIFACTS\",\n  \"mode\": \"SUBMIT_WITH_APPROVAL\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"PENDING\",\n  \"userprompt\": \"Prepare release package after approvals and test evidence are complete.\",\n  \"payload\": {\n    \"releaseVersion\": \"01.00.0000\"\n  },\n  \"artifactType\": \"WORKSPACE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "EXECUTIVE_SUMMARY",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/agent/hcm/payroll/workspace/run",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agent",
+            "hcm",
+            "payroll",
+            "workspace",
+            "run"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"REQ-EXECUTIVE_SUMMARY-001\",\n  \"conversationId\": \"HCM-WS-001\",\n  \"actionCode\": \"EXECUTIVE_SUMMARY\",\n  \"mode\": \"ANALYZE_ONLY\",\n  \"environment\": \"TEST\",\n  \"approvalStatus\": \"NOT_REQUIRED\",\n  \"userprompt\": \"Generate an executive summary for this week's HCM Extract and Fast Formula automation activities.\",\n  \"payload\": {\n    \"period\": \"2026-W26\",\n    \"includeRisks\": true,\n    \"includeKPIs\": true\n  },\n  \"artifactType\": \"WORKSPACE\"\n}"
+        }
+      }
+    }
+  ]
+}

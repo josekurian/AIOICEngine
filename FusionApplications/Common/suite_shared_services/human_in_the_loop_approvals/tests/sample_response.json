@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "Common_HUMAN_IN_THE_LOOP_APPROVALS_AGENT",
+  "module": "Human in the Loop Approvals",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

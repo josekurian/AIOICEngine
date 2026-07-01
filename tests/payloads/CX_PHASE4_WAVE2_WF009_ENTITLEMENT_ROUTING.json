@@ -1,0 +1,29 @@
+{
+  "requestId": "CX-PHASE4-WAVE2-REQ-009",
+  "conversationId": "CX-PHASE4-WAVE2-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 4 Wave 2 Entitlement Routing",
+  "riskLevel": "READ_ONLY",
+  "mode": "ANALYZE_ONLY",
+  "sourceSystem": "Oracle Fusion Service",
+  "targetSystem": "Subscription Management",
+  "businessObject": "Entitlement",
+  "userprompt": "Dry-run entitlement-aware service request routing.",
+  "payload": {
+    "scope": "cx_phase4_wave2",
+    "workflowId": "CX-WF-009",
+    "sourceObjectId": "SR-WAVE2-009",
+    "customerId": "ACCT-WAVE2-009",
+    "requestedAction": "Validate entitlement coverage",
+    "correlationId": "CX-CORR-PHASE4-WF009",
+    "integrationPayload": {
+      "customerId": "ACCT-WAVE2-009",
+      "assetId": "ASSET-WAVE2-009",
+      "serviceRequestNumber": "SR-WAVE2-009",
+      "channel": "Phone",
+      "subject": "Warranty check",
+      "description": "Customer needs warranty check for field service visit.",
+      "severity": "Low"
+    }
+  }
+}

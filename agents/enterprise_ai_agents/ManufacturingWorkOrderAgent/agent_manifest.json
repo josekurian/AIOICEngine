@@ -1,0 +1,35 @@
+{
+  "agentName": "ManufacturingWorkOrderAgent",
+  "capabilityCode": "MANUFACTURING_WORK_ORDER_READINESS",
+  "name": "Manufacturing Work Order Readiness",
+  "endpoint": "/agent/aioic/manufacturing_work_order/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Manufacturing work order readiness and exception handling",
+  "description": "Validate work orders, materials, resources, quality holds, and schedule readiness.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "MANUFACTURING_WORK_ORDER_READINESS-REQ-1001",
+    "capabilityCode": "MANUFACTURING_WORK_ORDER_READINESS",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Validate work orders, materials, resources, quality holds, and schedule readiness.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Manufacturing Work Order Readiness completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "ManufacturingWorkOrderAgent"
+  }
+}

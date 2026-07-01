@@ -1,0 +1,34 @@
+{
+  "moduleCode": "LEARNING",
+  "name": "Learning Cloud",
+  "domain": "Talent Management",
+  "criticality": "Medium",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Learning_Cloud",
+  "primaryObjects": [
+    "Courses",
+    "Offerings",
+    "Learning Assignments",
+    "Certifications",
+    "Specializations",
+    "Skills",
+    "External Content"
+  ],
+  "agents": [
+    "Learning Compliance Agent",
+    "Skill-based Learning Agent",
+    "Certification Monitor Agent",
+    "Content Ingestion Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

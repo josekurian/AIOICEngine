@@ -1,0 +1,11 @@
+{
+  "requestId": "INVOICE_POSTING_READINESS-REQ-1001",
+  "capabilityCode": "INVOICE_POSTING_READINESS",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate invoice accounting, distributions, holds, tax, supplier, and approval readiness before posting.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

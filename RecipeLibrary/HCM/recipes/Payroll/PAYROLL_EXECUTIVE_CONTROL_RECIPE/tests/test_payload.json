@@ -1,0 +1,16 @@
+{
+  "requestId": "REQ-PAYROLL_EXECUTIVE_CONTROL_RECIPE-001",
+  "conversationId": "HCM-PAYROLL-DEMO-001",
+  "module": "PAYROLL",
+  "recipeCode": "PAYROLL_EXECUTIVE_CONTROL_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "businessUnit": "US Operations",
+  "legislativeDataGroup": "US Legislative Data Group",
+  "payrollName": "US Biweekly Payroll",
+  "personNumber": "",
+  "userprompt": "Generate daily payroll control dashboard and executive summary",
+  "payload": {
+    "runDate": "2026-06-17",
+    "payrollName": "US Biweekly Payroll"
+  }
+}

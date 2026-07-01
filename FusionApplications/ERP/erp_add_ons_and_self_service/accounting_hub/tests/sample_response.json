@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "ERP_ACCOUNTING_HUB_AGENT",
+  "module": "Accounting Hub",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

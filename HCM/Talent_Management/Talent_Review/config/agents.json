@@ -1,0 +1,25 @@
+{
+  "moduleCode": "TALENT_REVIEW",
+  "agents": [
+    {
+      "name": "Talent Review Agent",
+      "toolScope": "TALENT_REVIEW",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Succession Planning Agent",
+      "toolScope": "TALENT_REVIEW",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Skills Signal Agent",
+      "toolScope": "TALENT_REVIEW",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Retention Risk Agent",
+      "toolScope": "TALENT_REVIEW",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

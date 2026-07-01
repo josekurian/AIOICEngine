@@ -1,0 +1,1 @@
+{"requestId":"AIOIC-DELIVER-001","deliveryType":"SFTP","targetDirectory":"/inbound/payroll","fileName":"target_payroll_extract.json","approvalReference":"APPROVED-IN-DEV-ONLY"}

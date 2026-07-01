@@ -1,0 +1,15 @@
+{
+  "requestId": "PAY-ACC-004",
+  "conversationId": "PAYROLL-ACC-DEMO",
+  "acceleratorCode": "PAYROLL_KNOWLEDGEBASE_RAG_RECIPE",
+  "mode": "ANALYZE_ONLY",
+  "payrollName": "US Biweekly Payroll",
+  "payPeriod": "2026-06-01 to 2026-06-15",
+  "userprompt": "Search payroll policy knowledge base for late correction cutoff rules.",
+  "payload": {
+    "SemanticSearchQuery": "Can a late payroll correction be included after cutoff if payroll calculation already started?",
+    "TextSearchQuery": "late payroll correction cutoff",
+    "maxResults": 5,
+    "augmentResponseWithSurroundingTextChunksCount": 2
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "agentName": "DuplicateInvoiceDetectionAgent",
+  "capabilityCode": "DUPLICATE_INVOICE_DETECTION",
+  "name": "Duplicate Invoice Detection",
+  "endpoint": "/agent/aioic/duplicate_invoice_detection/run",
+  "pattern": "PlanAndExecute",
+  "riskLevel": "READ_ONLY",
+  "defaultMode": "ANALYZE_ONLY",
+  "purpose": "Duplicate invoice and payment risk detection",
+  "description": "Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.",
+  "tools": [
+    "KnowledgeBaseSearchTool",
+    "KnowledgeGraphSearchTool",
+    "GovernanceEvaluateTool",
+    "ApprovalCreateTool",
+    "ObservabilityLogTool"
+  ],
+  "sampleRequest": {
+    "requestId": "DUPLICATE_INVOICE_DETECTION-REQ-1001",
+    "capabilityCode": "DUPLICATE_INVOICE_DETECTION",
+    "mode": "ANALYZE_ONLY",
+    "userprompt": "Detect duplicate invoices, near-duplicates, split invoices, and duplicate payment risk.",
+    "payload": {
+      "sourceSystem": "Oracle Fusion Cloud",
+      "orchestration": "Oracle Integration Cloud",
+      "aiContext": "Oracle AI Database / RAG"
+    }
+  },
+  "sampleResponse": {
+    "status": "NEEDS_REVIEW",
+    "summary": "Duplicate Invoice Detection completed with findings and recommended next actions.",
+    "approvalRequired": false,
+    "agent": "DuplicateInvoiceDetectionAgent"
+  }
+}

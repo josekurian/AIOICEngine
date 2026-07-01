@@ -1,0 +1,25 @@
+{
+  "moduleCode": "EMPLOYEE_EXPERIENCE",
+  "agents": [
+    {
+      "name": "Journey Orchestration Agent",
+      "toolScope": "EMPLOYEE_EXPERIENCE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Employee Copilot Agent",
+      "toolScope": "EMPLOYEE_EXPERIENCE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Onboarding Agent",
+      "toolScope": "EMPLOYEE_EXPERIENCE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    },
+    {
+      "name": "Offboarding Agent",
+      "toolScope": "EMPLOYEE_EXPERIENCE",
+      "escalation": "Escalate when data is missing, risk is high, or update is requested."
+    }
+  ]
+}

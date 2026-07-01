@@ -1,0 +1,28 @@
+{
+  "requestId": "CX-PHASE5-WAVE3-REQ-015",
+  "conversationId": "CX-PHASE5-WAVE3-CONV-001",
+  "capabilityCode": "AGENT_COLLABORATION",
+  "capabilityName": "CX Phase 5 Wave 3 Incentive Credit",
+  "riskLevel": "READ_ONLY",
+  "mode": "CREATE_DRAFT",
+  "sourceSystem": "Oracle Sales",
+  "targetSystem": "Incentive Compensation",
+  "businessObject": "IncentiveCredit",
+  "userprompt": "Dry-run incentive credit exception review.",
+  "payload": {
+    "scope": "cx_phase5_wave3",
+    "workflowId": "CX-WF-015",
+    "sourceObjectId": "CREDIT-WAVE3-015",
+    "customerId": "ACCT-WAVE3-015",
+    "requestedAction": "Prepare incentive credit feed",
+    "correlationId": "CX-CORR-PHASE5-WF015",
+    "integrationPayload": {
+      "salespersonId": "SALES-WAVE3-015",
+      "transactionNumber": "BOOKING-WAVE3-015",
+      "creditAmount": 1500,
+      "creditDate": "2026-07-15",
+      "orderNumber": "ORDER-WAVE3-015",
+      "accountNumber": "ACCT-WAVE3-015"
+    }
+  }
+}

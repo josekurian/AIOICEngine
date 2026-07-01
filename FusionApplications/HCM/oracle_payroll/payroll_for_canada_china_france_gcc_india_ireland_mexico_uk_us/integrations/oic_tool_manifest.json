@@ -1,0 +1,21 @@
+{
+  "module": "Payroll for Canada China France GCC India Ireland Mexico UK US",
+  "application": "HCM",
+  "integration_patterns": [
+    "REST_TRIGGER_WRAPPER",
+    "FUSION_SAAS_ADAPTER",
+    "BIP_REPORT",
+    "FILE_IMPORT_EXPORT",
+    "ERROR_RETRY",
+    "APPROVAL_GATE"
+  ],
+  "tools": [
+    {
+      "name": "HCM_PAYROLL_FOR_CANADA_CHINA_FRANCE_GCC_INDIA_IRELAND_MEXICO_UK_US_AGENT_TOOL",
+      "method": "POST",
+      "path": "/agent/fusion/hcm/payroll_for_canada_china_france_gcc_india_ireland_mexico_uk_us/run",
+      "risk_level": "MEDIUM",
+      "approval_required": true
+    }
+  ]
+}

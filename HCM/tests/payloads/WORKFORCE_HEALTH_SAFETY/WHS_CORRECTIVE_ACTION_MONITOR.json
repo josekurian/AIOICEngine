@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-WHS_CORRECTIVE_ACTION_MONITOR-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "WORKFORCE_HEALTH_SAFETY",
+  "useCaseCode": "WHS_CORRECTIVE_ACTION_MONITOR",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Corrective Action Monitor for Workforce Health and Safety. Track overdue corrective actions and escalate unresolved safety risks.",
+  "payload": {
+    "moduleName": "Workforce Health and Safety",
+    "sampleObject": "Incidents",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Track overdue corrective actions and escalate unresolved safety risks. for Workforce Health and Safety using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "WORKFORCE_HEALTH_SAFETY WHS_CORRECTIVE_ACTION_MONITOR Corrective Action Monitor",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

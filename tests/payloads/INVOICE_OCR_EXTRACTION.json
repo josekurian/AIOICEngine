@@ -1,0 +1,11 @@
+{
+  "requestId": "INVOICE_OCR_EXTRACTION-REQ-1001",
+  "capabilityCode": "INVOICE_OCR_EXTRACTION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Extract invoice header, line, tax, freight, supplier, purchase order, and attachment data from documents.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

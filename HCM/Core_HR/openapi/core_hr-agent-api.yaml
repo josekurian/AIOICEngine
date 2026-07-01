@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Core HR (Global Human Resources) AIOICEngine API
+  version: 1.0.0
+paths:
+  /agent/hcm/run:
+    post:
+      summary: Run Core HR (Global Human Resources) AI automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [moduleCode, useCaseCode, userprompt]
+              properties:
+                moduleCode:
+                  type: string
+                  enum: [CORE_HR]
+                useCaseCode:
+                  type: string
+                  enum:
+                    - CORE_HR_EMPLOYEE_360
+                    - CORE_HR_NEW_HIRE_SYNC
+                    - CORE_HR_TERMINATION_EVENT
+                    - CORE_HR_DFF_EFF_MAPPING
+                mode:
+                  type: string
+                userprompt:
+                  type: string
+                payload:
+                  type: object
+      responses:
+        '200':
+          description: Agent response

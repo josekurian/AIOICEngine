@@ -1,0 +1,10 @@
+{
+  "formulaName": "AIOIC HDL Payroll Transform",
+  "formulaCode": "AIOIC_HDL_PAYROLL_TRANSFORM",
+  "formulaType": "HCM Data Loader Transformation",
+  "generatedAt": "2026-06-18T04:20:58.599168Z",
+  "files": [
+    "FastFormula.dat",
+    "AIOIC_HDL_PAYROLL_TRANSFORM.ff"
+  ]
+}

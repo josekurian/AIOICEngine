@@ -1,0 +1,121 @@
+application,group,module,module_slug,agent_name,endpoint,status
+ERP,Financial Management,Accounting,accounting,ERP_ACCOUNTING_AGENT,/agent/fusion/erp/accounting/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Accounts Payable,accounts_payable,ERP_ACCOUNTS_PAYABLE_AGENT,/agent/fusion/erp/accounts_payable/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Receivables and Advanced Collections,receivables_and_advanced_collections,ERP_RECEIVABLES_AND_ADVANCED_COLLECTIONS_AGENT,/agent/fusion/erp/receivables_and_advanced_collections/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Expense Management,expense_management,ERP_EXPENSE_MANAGEMENT_AGENT,/agent/fusion/erp/expense_management/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Cash Management,cash_management,ERP_CASH_MANAGEMENT_AGENT,/agent/fusion/erp/cash_management/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Revenue Management,revenue_management,ERP_REVENUE_MANAGEMENT_AGENT,/agent/fusion/erp/revenue_management/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Joint Venture Management,joint_venture_management,ERP_JOINT_VENTURE_MANAGEMENT_AGENT,/agent/fusion/erp/joint_venture_management/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Asset and Lease Management,asset_and_lease_management,ERP_ASSET_AND_LEASE_MANAGEMENT_AGENT,/agent/fusion/erp/asset_and_lease_management/run,PLANNED_SCAFFOLDED
+ERP,Financial Management,Management and Statutory Reporting,management_and_statutory_reporting,ERP_MANAGEMENT_AND_STATUTORY_REPORTING_AGENT,/agent/fusion/erp/management_and_statutory_reporting/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Plan Schedule and Forecast,plan_schedule_and_forecast,ERP_PLAN_SCHEDULE_AND_FORECAST_AGENT,/agent/fusion/erp/plan_schedule_and_forecast/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Resource Management,resource_management,ERP_RESOURCE_MANAGEMENT_AGENT,/agent/fusion/erp/resource_management/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Cost Management and Control,cost_management_and_control,ERP_COST_MANAGEMENT_AND_CONTROL_AGENT,/agent/fusion/erp/cost_management_and_control/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Billing and Revenue Management,billing_and_revenue_management,ERP_BILLING_AND_REVENUE_MANAGEMENT_AGENT,/agent/fusion/erp/billing_and_revenue_management/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Grant Management,grant_management,ERP_GRANT_MANAGEMENT_AGENT,/agent/fusion/erp/grant_management/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Program Management,program_management,ERP_PROGRAM_MANAGEMENT_AGENT,/agent/fusion/erp/program_management/run,PLANNED_SCAFFOLDED
+ERP,Project Management,Primavera P6 Integration,primavera_p6_integration,ERP_PRIMAVERA_P6_INTEGRATION_AGENT,/agent/fusion/erp/primavera_p6_integration/run,PLANNED_SCAFFOLDED
+ERP,Risk Management and Compliance,Risk Management and Compliance,risk_management_and_compliance,ERP_RISK_MANAGEMENT_AND_COMPLIANCE_AGENT,/agent/fusion/erp/risk_management_and_compliance/run,PLANNED_SCAFFOLDED
+ERP,Risk Management and Compliance,Financial Reporting Compliance,financial_reporting_compliance,ERP_FINANCIAL_REPORTING_COMPLIANCE_AGENT,/agent/fusion/erp/financial_reporting_compliance/run,PLANNED_SCAFFOLDED
+ERP,Risk Management and Compliance,Advanced Financial Controls,advanced_financial_controls,ERP_ADVANCED_FINANCIAL_CONTROLS_AGENT,/agent/fusion/erp/advanced_financial_controls/run,PLANNED_SCAFFOLDED
+ERP,Risk Management and Compliance,SoD and Access Certification,sod_and_access_certification,ERP_SOD_AND_ACCESS_CERTIFICATION_AGENT,/agent/fusion/erp/sod_and_access_certification/run,PLANNED_SCAFFOLDED
+ERP,ERP Add-ons and Self Service,Accounting Hub,accounting_hub,ERP_ACCOUNTING_HUB_AGENT,/agent/fusion/erp/accounting_hub/run,PLANNED_SCAFFOLDED
+ERP,ERP Add-ons and Self Service,Permitting and Licensing,permitting_and_licensing,ERP_PERMITTING_AND_LICENSING_AGENT,/agent/fusion/erp/permitting_and_licensing/run,PLANNED_SCAFFOLDED
+ERP,ERP Add-ons and Self Service,Student Management,student_management,ERP_STUDENT_MANAGEMENT_AGENT,/agent/fusion/erp/student_management/run,PLANNED_SCAFFOLDED
+ERP,ERP Add-ons and Self Service,ERP Self-Service,erp_self_service,ERP_ERP_SELF_SERVICE_AGENT,/agent/fusion/erp/erp_self_service/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Planning,planning,EPM_PLANNING_AGENT,/agent/fusion/epm/planning/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Profitability and Cost Management,profitability_and_cost_management,EPM_PROFITABILITY_AND_COST_MANAGEMENT_AGENT,/agent/fusion/epm/profitability_and_cost_management/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Financial Consolidation and Close,financial_consolidation_and_close,EPM_FINANCIAL_CONSOLIDATION_AND_CLOSE_AGENT,/agent/fusion/epm/financial_consolidation_and_close/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Account Reconciliation,account_reconciliation,EPM_ACCOUNT_RECONCILIATION_AGENT,/agent/fusion/epm/account_reconciliation/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Tax Reporting,tax_reporting,EPM_TAX_REPORTING_AGENT,/agent/fusion/epm/tax_reporting/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Narrative Reporting,narrative_reporting,EPM_NARRATIVE_REPORTING_AGENT,/agent/fusion/epm/narrative_reporting/run,PLANNED_SCAFFOLDED
+EPM,Enterprise Performance Management,Freeform,freeform,EPM_FREEFORM_AGENT,/agent/fusion/epm/freeform/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Planning,Supply Planning,supply_planning,SCM_SUPPLY_PLANNING_AGENT,/agent/fusion/scm/supply_planning/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Planning,Demand Management,demand_management,SCM_DEMAND_MANAGEMENT_AGENT,/agent/fusion/scm/demand_management/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Planning,Sales and Operations Planning,sales_and_operations_planning,SCM_SALES_AND_OPERATIONS_PLANNING_AGENT,/agent/fusion/scm/sales_and_operations_planning/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Planning,Supply Chain Collaboration,supply_chain_collaboration,SCM_SUPPLY_CHAIN_COLLABORATION_AGENT,/agent/fusion/scm/supply_chain_collaboration/run,PLANNED_SCAFFOLDED
+SCM,Procurement,Purchasing,purchasing,SCM_PURCHASING_AGENT,/agent/fusion/scm/purchasing/run,PLANNED_SCAFFOLDED
+SCM,Procurement,Procurement Contracts,procurement_contracts,SCM_PROCUREMENT_CONTRACTS_AGENT,/agent/fusion/scm/procurement_contracts/run,PLANNED_SCAFFOLDED
+SCM,Procurement,Self-Service Procurement,self_service_procurement,SCM_SELF_SERVICE_PROCUREMENT_AGENT,/agent/fusion/scm/self_service_procurement/run,PLANNED_SCAFFOLDED
+SCM,Procurement,Sourcing,sourcing,SCM_SOURCING_AGENT,/agent/fusion/scm/sourcing/run,PLANNED_SCAFFOLDED
+SCM,Procurement,Supplier Management,supplier_management,SCM_SUPPLIER_MANAGEMENT_AGENT,/agent/fusion/scm/supplier_management/run,PLANNED_SCAFFOLDED
+SCM,Order Management,Order Management,order_management,SCM_ORDER_MANAGEMENT_AGENT,/agent/fusion/scm/order_management/run,PLANNED_SCAFFOLDED
+SCM,Order Management,Global Order Promising,global_order_promising,SCM_GLOBAL_ORDER_PROMISING_AGENT,/agent/fusion/scm/global_order_promising/run,PLANNED_SCAFFOLDED
+SCM,Order Management,Pricing,pricing,SCM_PRICING_AGENT,/agent/fusion/scm/pricing/run,PLANNED_SCAFFOLDED
+SCM,Order Management,Enterprise Contracts,enterprise_contracts,SCM_ENTERPRISE_CONTRACTS_AGENT,/agent/fusion/scm/enterprise_contracts/run,PLANNED_SCAFFOLDED
+SCM,Order Management,Channel Revenue,channel_revenue,SCM_CHANNEL_REVENUE_AGENT,/agent/fusion/scm/channel_revenue/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Innovation Management,innovation_management,SCM_INNOVATION_MANAGEMENT_AGENT,/agent/fusion/scm/innovation_management/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Product Development,product_development,SCM_PRODUCT_DEVELOPMENT_AGENT,/agent/fusion/scm/product_development/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Product Master Data Management,product_master_data_management,SCM_PRODUCT_MASTER_DATA_MANAGEMENT_AGENT,/agent/fusion/scm/product_master_data_management/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Quality Management,quality_management,SCM_QUALITY_MANAGEMENT_AGENT,/agent/fusion/scm/quality_management/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Configurator Modeling,configurator_modeling,SCM_CONFIGURATOR_MODELING_AGENT,/agent/fusion/scm/configurator_modeling/run,PLANNED_SCAFFOLDED
+SCM,Product Lifecycle Management,Product Management Reviewer,product_management_reviewer,SCM_PRODUCT_MANAGEMENT_REVIEWER_AGENT,/agent/fusion/scm/product_management_reviewer/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Execution,Manufacturing,manufacturing,SCM_MANUFACTURING_AGENT,/agent/fusion/scm/manufacturing/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Execution,Maintenance,maintenance,SCM_MAINTENANCE_AGENT,/agent/fusion/scm/maintenance/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Execution,Inventory Management,inventory_management,SCM_INVENTORY_MANAGEMENT_AGENT,/agent/fusion/scm/inventory_management/run,PLANNED_SCAFFOLDED
+SCM,Supply Chain Execution,Advanced Inventory Management,advanced_inventory_management,SCM_ADVANCED_INVENTORY_MANAGEMENT_AGENT,/agent/fusion/scm/advanced_inventory_management/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Core HR,core_hr,HCM_CORE_HR_AGENT,/agent/fusion/hcm/core_hr/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Workforce Structures,workforce_structures,HCM_WORKFORCE_STRUCTURES_AGENT,/agent/fusion/hcm/workforce_structures/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Workforce Lifecycle Management,workforce_lifecycle_management,HCM_WORKFORCE_LIFECYCLE_MANAGEMENT_AGENT,/agent/fusion/hcm/workforce_lifecycle_management/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Benefits,benefits,HCM_BENEFITS_AGENT,/agent/fusion/hcm/benefits/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Work Life,work_life,HCM_WORK_LIFE_AGENT,/agent/fusion/hcm/work_life/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Advanced HCM Controls,advanced_hcm_controls,HCM_ADVANCED_HCM_CONTROLS_AGENT,/agent/fusion/hcm/advanced_hcm_controls/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Security and Role Management,security_and_role_management,HCM_SECURITY_AND_ROLE_MANAGEMENT_AGENT,/agent/fusion/hcm/security_and_role_management/run,PLANNED_SCAFFOLDED
+HCM,Oracle Human Resources,Reporting and Analytics,reporting_and_analytics,HCM_REPORTING_AND_ANALYTICS_AGENT,/agent/fusion/hcm/reporting_and_analytics/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Dynamic Skills,dynamic_skills,HCM_DYNAMIC_SKILLS_AGENT,/agent/fusion/hcm/dynamic_skills/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Compensation,compensation,HCM_COMPENSATION_AGENT,/agent/fusion/hcm/compensation/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Workforce Compensation,workforce_compensation,HCM_WORKFORCE_COMPENSATION_AGENT,/agent/fusion/hcm/workforce_compensation/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Recruiting and Recruiting Booster,recruiting_and_recruiting_booster,HCM_RECRUITING_AND_RECRUITING_BOOSTER_AGENT,/agent/fusion/hcm/recruiting_and_recruiting_booster/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Learning,learning,HCM_LEARNING_AGENT,/agent/fusion/hcm/learning/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Career Development,career_development,HCM_CAREER_DEVELOPMENT_AGENT,/agent/fusion/hcm/career_development/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Opportunity Marketplace,opportunity_marketplace,HCM_OPPORTUNITY_MARKETPLACE_AGENT,/agent/fusion/hcm/opportunity_marketplace/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Performance Management,performance_management,HCM_PERFORMANCE_MANAGEMENT_AGENT,/agent/fusion/hcm/performance_management/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Talent Review,talent_review,HCM_TALENT_REVIEW_AGENT,/agent/fusion/hcm/talent_review/run,PLANNED_SCAFFOLDED
+HCM,Oracle Talent Management,Succession Planning,succession_planning,HCM_SUCCESSION_PLANNING_AGENT,/agent/fusion/hcm/succession_planning/run,PLANNED_SCAFFOLDED
+HCM,Oracle Payroll,Payroll Core,payroll_core,HCM_PAYROLL_CORE_AGENT,/agent/fusion/hcm/payroll_core/run,PLANNED_SCAFFOLDED
+HCM,Oracle Payroll,Payroll Localizations,payroll_localizations,HCM_PAYROLL_LOCALIZATIONS_AGENT,/agent/fusion/hcm/payroll_localizations/run,PLANNED_SCAFFOLDED
+HCM,Oracle Payroll,Payroll for Canada China France GCC India Ireland Mexico UK US,payroll_for_canada_china_france_gcc_india_ireland_mexico_uk_us,HCM_PAYROLL_FOR_CANADA_CHINA_FRANCE_GCC_INDIA_IRELAND_MEXICO_UK_US_AGENT,/agent/fusion/hcm/payroll_for_canada_china_france_gcc_india_ireland_mexico_uk_us/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Connections,connections,HCM_CONNECTIONS_AGENT,/agent/fusion/hcm/connections/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Communicate,communicate,HCM_COMMUNICATE_AGENT,/agent/fusion/hcm/communicate/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Journeys,journeys,HCM_JOURNEYS_AGENT,/agent/fusion/hcm/journeys/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,HR Help Desk,hr_help_desk,HCM_HR_HELP_DESK_AGENT,/agent/fusion/hcm/hr_help_desk/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Touchpoints,touchpoints,HCM_TOUCHPOINTS_AGENT,/agent/fusion/hcm/touchpoints/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Celebrate,celebrate,HCM_CELEBRATE_AGENT,/agent/fusion/hcm/celebrate/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Grow,grow,HCM_GROW_AGENT,/agent/fusion/hcm/grow/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Digital Assistant,digital_assistant,HCM_DIGITAL_ASSISTANT_AGENT,/agent/fusion/hcm/digital_assistant/run,PLANNED_SCAFFOLDED
+HCM,Oracle ME,Employee Experience ME,employee_experience_me,HCM_EMPLOYEE_EXPERIENCE_ME_AGENT,/agent/fusion/hcm/employee_experience_me/run,PLANNED_SCAFFOLDED
+HCM,Oracle Workforce Management,Absence Management,absence_management,HCM_ABSENCE_MANAGEMENT_AGENT,/agent/fusion/hcm/absence_management/run,PLANNED_SCAFFOLDED
+HCM,Oracle Workforce Management,Time and Labor,time_and_labor,HCM_TIME_AND_LABOR_AGENT,/agent/fusion/hcm/time_and_labor/run,PLANNED_SCAFFOLDED
+HCM,Oracle Workforce Management,Workforce Scheduling,workforce_scheduling,HCM_WORKFORCE_SCHEDULING_AGENT,/agent/fusion/hcm/workforce_scheduling/run,PLANNED_SCAFFOLDED
+HCM,Oracle Workforce Management,Workforce Labor Optimization,workforce_labor_optimization,HCM_WORKFORCE_LABOR_OPTIMIZATION_AGENT,/agent/fusion/hcm/workforce_labor_optimization/run,PLANNED_SCAFFOLDED
+HCM,Oracle Workforce Management,Workforce Health and Safety,workforce_health_and_safety,HCM_WORKFORCE_HEALTH_AND_SAFETY_AGENT,/agent/fusion/hcm/workforce_health_and_safety/run,PLANNED_SCAFFOLDED
+CX,Sales,Sales Force Automation,sales_force_automation,CX_SALES_FORCE_AUTOMATION_AGENT,/agent/fusion/cx/sales_force_automation/run,PLANNED_SCAFFOLDED
+CX,Sales,Configure Price Quote CPQ,configure_price_quote_cpq,CX_CONFIGURE_PRICE_QUOTE_CPQ_AGENT,/agent/fusion/cx/configure_price_quote_cpq/run,PLANNED_SCAFFOLDED
+CX,Sales,Sales Intelligence,sales_intelligence,CX_SALES_INTELLIGENCE_AGENT,/agent/fusion/cx/sales_intelligence/run,PLANNED_SCAFFOLDED
+CX,Sales,Sales Performance Management,sales_performance_management,CX_SALES_PERFORMANCE_MANAGEMENT_AGENT,/agent/fusion/cx/sales_performance_management/run,PLANNED_SCAFFOLDED
+CX,Sales,Partner Relationship Management for Channel Manager,partner_relationship_management_for_channel_manager,CX_PARTNER_RELATIONSHIP_MANAGEMENT_FOR_CHANNEL_MANAGER_AGENT,/agent/fusion/cx/partner_relationship_management_for_channel_manager/run,PLANNED_SCAFFOLDED
+CX,Sales,Partner Relationship Management for Partners,partner_relationship_management_for_partners,CX_PARTNER_RELATIONSHIP_MANAGEMENT_FOR_PARTNERS_AGENT,/agent/fusion/cx/partner_relationship_management_for_partners/run,PLANNED_SCAFFOLDED
+CX,Sales,Sales Data Quality,sales_data_quality,CX_SALES_DATA_QUALITY_AGENT,/agent/fusion/cx/sales_data_quality/run,PLANNED_SCAFFOLDED
+CX,Sales,Incentive Compensation,incentive_compensation,CX_INCENTIVE_COMPENSATION_AGENT,/agent/fusion/cx/incentive_compensation/run,PLANNED_SCAFFOLDED
+CX,Sales,Subscription Management,subscription_management,CX_SUBSCRIPTION_MANAGEMENT_AGENT,/agent/fusion/cx/subscription_management/run,PLANNED_SCAFFOLDED
+CX,Sales,CPQ Channel User,cpq_channel_user,CX_CPQ_CHANNEL_USER_AGENT,/agent/fusion/cx/cpq_channel_user/run,PLANNED_SCAFFOLDED
+CX,Sales,CPQ External API Access,cpq_external_api_access,CX_CPQ_EXTERNAL_API_ACCESS_AGENT,/agent/fusion/cx/cpq_external_api_access/run,PLANNED_SCAFFOLDED
+CX,Sales,CPQ Connector for Salesforce,cpq_connector_for_salesforce,CX_CPQ_CONNECTOR_FOR_SALESFORCE_AGENT,/agent/fusion/cx/cpq_connector_for_salesforce/run,PLANNED_SCAFFOLDED
+CX,Sales,Commerce for CPQ,commerce_for_cpq,CX_COMMERCE_FOR_CPQ_AGENT,/agent/fusion/cx/commerce_for_cpq/run,PLANNED_SCAFFOLDED
+CX,Service,Service Center,service_center,CX_SERVICE_CENTER_AGENT,/agent/fusion/cx/service_center/run,PLANNED_SCAFFOLDED
+CX,Service,Knowledge Management,knowledge_management,CX_KNOWLEDGE_MANAGEMENT_AGENT,/agent/fusion/cx/knowledge_management/run,PLANNED_SCAFFOLDED
+CX,Service,Field Service,field_service,CX_FIELD_SERVICE_AGENT,/agent/fusion/cx/field_service/run,PLANNED_SCAFFOLDED
+CX,Service,Digital Customer Service,digital_customer_service,CX_DIGITAL_CUSTOMER_SERVICE_AGENT,/agent/fusion/cx/digital_customer_service/run,PLANNED_SCAFFOLDED
+CX,Service,Service Data Quality,service_data_quality,CX_SERVICE_DATA_QUALITY_AGENT,/agent/fusion/cx/service_data_quality/run,PLANNED_SCAFFOLDED
+CX,Utilities Industry CX,Utilities Sales,utilities_sales,CX_UTILITIES_SALES_AGENT,/agent/fusion/cx/utilities_sales/run,PLANNED_SCAFFOLDED
+CX,Utilities Industry CX,Utilities Agent Service,utilities_agent_service,CX_UTILITIES_AGENT_SERVICE_AGENT,/agent/fusion/cx/utilities_agent_service/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Document Recognition,document_recognition,Common_DOCUMENT_RECOGNITION_AGENT,/agent/fusion/common/document_recognition/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Fusion Analytics,fusion_analytics,Common_FUSION_ANALYTICS_AGENT,/agent/fusion/common/fusion_analytics/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,AI Agent Studio,ai_agent_studio,Common_AI_AGENT_STUDIO_AGENT,/agent/fusion/common/ai_agent_studio/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Digital Assistant,digital_assistant,Common_DIGITAL_ASSISTANT_AGENT,/agent/fusion/common/digital_assistant/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,OIC Integration Governance,oic_integration_governance,Common_OIC_INTEGRATION_GOVERNANCE_AGENT,/agent/fusion/common/oic_integration_governance/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Knowledge Base RAG,knowledge_base_rag,Common_KNOWLEDGE_BASE_RAG_AGENT,/agent/fusion/common/knowledge_base_rag/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,MCP Gateway,mcp_gateway,Common_MCP_GATEWAY_AGENT,/agent/fusion/common/mcp_gateway/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Human in the Loop Approvals,human_in_the_loop_approvals,Common_HUMAN_IN_THE_LOOP_APPROVALS_AGENT,/agent/fusion/common/human_in_the_loop_approvals/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Observability and Root Cause,observability_and_root_cause,Common_OBSERVABILITY_AND_ROOT_CAUSE_AGENT,/agent/fusion/common/observability_and_root_cause/run,PLANNED_SCAFFOLDED
+Common,Suite Shared Services,Data Security and Audit,data_security_and_audit,Common_DATA_SECURITY_AND_AUDIT_AGENT,/agent/fusion/common/data_security_and_audit/run,PLANNED_SCAFFOLDED

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "agent": "ERP_FINANCIAL_REPORTING_COMPLIANCE_AGENT",
+  "module": "Financial Reporting Compliance",
+  "summary": "Mock validation completed.",
+  "recommendations": [
+    "Configure real Fusion/OIC endpoint",
+    "Load module runbooks into RAG",
+    "Enable RBAC/approval policy"
+  ],
+  "approvalRequired": false
+}

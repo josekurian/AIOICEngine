@@ -1,0 +1,11 @@
+{
+  "requestId": "CONTRACT_COMPLIANCE_VALIDATION-REQ-1001",
+  "capabilityCode": "CONTRACT_COMPLIANCE_VALIDATION",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Validate invoices against contract terms, rate cards, milestones, retainage, and service periods.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}

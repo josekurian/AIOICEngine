@@ -1,0 +1,53 @@
+{
+  "moduleCode": "RECRUITING",
+  "nodes": [
+    {
+      "label": "Requisitions",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Candidates",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Applications",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Interviews",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Offers",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "JobBoards",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "OnboardingHandoff",
+      "source": "Fusion HCM or OIC metadata"
+    },
+    {
+      "label": "Integration",
+      "source": "OIC metadata"
+    },
+    {
+      "label": "PolicyDocument",
+      "source": "RAG corpus"
+    },
+    {
+      "label": "Fault",
+      "source": "OIC monitoring"
+    }
+  ],
+  "relationships": [
+    "USES_OBJECT",
+    "GOVERNS",
+    "HAS_EXCEPTION",
+    "REQUIRES_APPROVAL",
+    "SYNCED_TO",
+    "HAS_ROOT_CAUSE"
+  ]
+}

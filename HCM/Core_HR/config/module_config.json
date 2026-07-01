@@ -1,0 +1,34 @@
+{
+  "moduleCode": "CORE_HR",
+  "name": "Core HR (Global Human Resources)",
+  "domain": "Human Resources",
+  "criticality": "Foundation",
+  "endpoint": "/agent/hcm/run",
+  "directory": "Core_HR",
+  "primaryObjects": [
+    "Workers",
+    "Persons",
+    "Assignments",
+    "Work Relationships",
+    "Contacts",
+    "Documents of Record",
+    "Person Legislative Info"
+  ],
+  "agents": [
+    "CoreHR Data Quality Agent",
+    "Employee Lifecycle Agent",
+    "Person Data Compliance Agent",
+    "HCM Event Router Agent"
+  ],
+  "defaultMode": "ANALYZE_ONLY",
+  "requiresHumanApprovalFor": [
+    "WRITE_RISK",
+    "SUBMIT_WITH_APPROVAL",
+    "SECURITY",
+    "PAYROLL",
+    "COMPENSATION",
+    "BENEFITS",
+    "TERMINATION",
+    "EXTERNAL_FILE"
+  ]
+}

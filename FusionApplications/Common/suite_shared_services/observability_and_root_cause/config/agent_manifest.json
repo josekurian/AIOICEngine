@@ -1,0 +1,21 @@
+{
+  "agent_name": "Common_OBSERVABILITY_AND_ROOT_CAUSE_AGENT",
+  "application": "Common",
+  "group": "Suite Shared Services",
+  "module": "Observability and Root Cause",
+  "endpoint": "/agent/fusion/common/observability_and_root_cause/run",
+  "tools": [
+    "RAG_QUERY",
+    "KG_SEARCH",
+    "OIC_TOOL_INVOKE",
+    "GOVERNANCE_EVALUATE",
+    "APPROVAL_CREATE",
+    "OBSERVABILITY_LOG"
+  ],
+  "guardrails": [
+    "No write-back without role validation",
+    "High-risk actions require approval",
+    "Mask PII before external model calls",
+    "Log every tool call"
+  ]
+}

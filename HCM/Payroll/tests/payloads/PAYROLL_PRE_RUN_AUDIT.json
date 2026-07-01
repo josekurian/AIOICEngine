@@ -1,0 +1,25 @@
+{
+  "requestId": "HCM-PAYROLL_PRE_RUN_AUDIT-001",
+  "conversationId": "HCM-MODULE-TEST-2026-001",
+  "moduleCode": "PAYROLL",
+  "useCaseCode": "PAYROLL_PRE_RUN_AUDIT",
+  "mode": "ANALYZE_ONLY",
+  "riskLevel": "READ_ONLY",
+  "businessUnit": "US Operations",
+  "legalEmployer": "Vision Corporation",
+  "personNumber": "100245",
+  "assignmentNumber": "E100245-1",
+  "userprompt": "Payroll Pre-run Readiness Audit for Payroll. Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows.",
+  "payload": {
+    "moduleName": "Payroll",
+    "sampleObject": "Payroll Flows",
+    "includeWarnings": true,
+    "generateExecutiveSummary": true,
+    "ragQuery": {
+      "SemanticSearchQuery": "Check tax cards, payroll relationships, element entries, time cards, absences, and open payroll flows. for Payroll using Oracle HCM configuration, policies, integrations, and runbooks",
+      "TextSearchQuery": "PAYROLL PAYROLL_PRE_RUN_AUDIT Payroll Pre-run Readiness Audit",
+      "maxResults": 8,
+      "augmentResponseWithSurroundingTextChunksCount": 2
+    }
+  }
+}

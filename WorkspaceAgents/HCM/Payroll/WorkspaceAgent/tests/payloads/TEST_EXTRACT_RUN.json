@@ -1,0 +1,17 @@
+{
+  "requestId": "REQ-TEST_EXTRACT_RUN-001",
+  "conversationId": "HCM-WS-001",
+  "actionCode": "TEST_EXTRACT_RUN",
+  "mode": "SUBMIT_WITH_APPROVAL",
+  "environment": "TEST",
+  "approvalStatus": "PENDING",
+  "userprompt": "Prepare a test run plan for the extract and do not submit until approved.",
+  "payload": {
+    "effectiveDate": "2026-06-30",
+    "parameters": {
+      "Payroll Name": "US Biweekly Payroll"
+    }
+  },
+  "artifactType": "HCM_EXTRACT",
+  "extractName": "AIOIC_PAYROLL_EMPLOYEE_DELTA_EXTRACT"
+}

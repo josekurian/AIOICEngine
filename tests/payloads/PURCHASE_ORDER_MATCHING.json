@@ -1,0 +1,11 @@
+{
+  "requestId": "PURCHASE_ORDER_MATCHING-REQ-1001",
+  "capabilityCode": "PURCHASE_ORDER_MATCHING",
+  "mode": "ANALYZE_ONLY",
+  "userprompt": "Match invoices to purchase orders, receipts, schedules, quantities, prices, and tolerances.",
+  "payload": {
+    "sourceSystem": "Oracle Fusion Cloud",
+    "orchestration": "Oracle Integration Cloud",
+    "aiContext": "Oracle AI Database / RAG"
+  }
+}
